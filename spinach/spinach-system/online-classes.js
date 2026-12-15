@@ -36,6 +36,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
 document.addEventListener("change", function (e) {
   const input = e.target;
+  if (input.matches(".sn-report-drop input[type=file]")) {
+    const text = input.closest("label").querySelector("b");
+    text.dataset.initial ??= text.textContent;
+    text.textContent = input.files[0]?.name || text.dataset.initial;
+    input.setCustomValidity(input.files[0]?.size > 2097152 ? "حجم فایل بیشتر از ۲ مگابایت است." : "");
+    return;
+  }
   if (!input.matches("[data-sn-local-cover],[data-sn-local-pdf]")) return;
   let preview = input.parentElement.querySelector(".sn-local-preview");
   if (!preview) {
@@ -97,6 +104,59 @@ document.addEventListener("change", function (e) {
       values[4].textContent = fields.join.value || "ثبت نشده";
       const selected = editor.querySelector("[data-oc-count-selected]");
       selected.textContent = values[1].textContent;
+    }
+    const modes = editor.querySelector(".sn-roster-modes");
+    const message = editor.querySelector("[data-oc-message]");
+    const bulk = editor.querySelectorAll("[data-oc-bulk]");
+    modes.hidden = false;
+    for (const button of modes.querySelectorAll("button")) {
+      button.onclick = () => {
+        for (const item of modes.children) item.setAttribute("aria-pressed", String(item === button));
+        for (const row of bulk) row.hidden = row.dataset.ocBulk !== button.dataset.ocMode;
+        message.textContent = "";
+      };
+    }
+    for (const row of bulk) {
+      const add = row.querySelector("button");
+      add.onclick = async () => {
+        const value = row.querySelector("select").value;
+        if (!value) return;
+        const submit = editor.querySelector('[type="submit"]');
+        const buttons = [...modes.children, add, submit];
+        buttons.forEach((b) => (b.disabled = true));
+        message.textContent = "در حال دریافت فهرست…";
+        try {
+          let buyers;
+          if (row.dataset.ocBulk === "course") {
+            const result = await fetch(modes.dataset.ocEndpoint, {
+              method: "POST",
+              body: new URLSearchParams({
+                action: "sn_oc_buyers",
+                _ajax_nonce: modes.dataset.token,
+                course: value,
+              }),
+            });
+            const answer = await result.json();
+            if (!result.ok || !answer.success || !Array.isArray(answer.data)) throw Error();
+            buyers = new Set(answer.data);
+          }
+          let added = 0;
+          for (const box of editor.querySelectorAll('[name="students[]"]')) {
+            if (box.checked || !(buyers ? buyers.has(Number(box.value)) : box.dataset.group === value)) continue;
+            box.checked = true;
+            added++;
+          }
+          const search = editor.querySelector("[data-oc-search]");
+          search.value = "";
+          search.dispatchEvent(new Event("input"));
+          refresh();
+          message.textContent = added.toLocaleString("fa-IR") + " دانش‌آموز به انتخاب شما افزوده شد.";
+        } catch {
+          message.textContent = "فهرست دریافت نشد. دوباره تلاش کنید.";
+        } finally {
+          buttons.forEach((b) => (b.disabled = false));
+        }
+      };
     }
     editor.addEventListener("input", refresh);
     refresh();

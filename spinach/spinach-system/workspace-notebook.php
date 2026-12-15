@@ -33,6 +33,10 @@ $entries = new WP_Query($args);
                     <?php endforeach; ?>
                 </div>
                 <p><?php echo nl2br(esc_html($entry->post_content)); ?></p>
+                <?php if (metadata_exists('post', $entry->ID, '_sn_private_report')) :
+                    $download = add_query_arg(['action'=>'spinach_note_report','entry'=>$entry->ID,'_wpnonce'=>wp_create_nonce('spinach_note_report_'.$entry->ID)], $action); ?>
+                    <a class="sn-student-button sn-note-download" href="<?php echo esc_url($download); ?>"><?php spinach_system_admin_icon('media-document'); ?> دانلود کارنامه</a>
+                <?php endif; ?>
             </article>
         <?php endforeach; ?>
         <?php if (!$entries->posts && (!$note || $kind === 'score' || $page > 1)) : ?>
@@ -48,7 +52,7 @@ $entries = new WP_Query($args);
     <section class="sn-student-card sn-note-editor">
         <h2><?php spinach_system_admin_icon('edit'); ?> ثبت یادداشت یا نمرهٔ جدید</h2>
         <?php if (spinach_system_panel() === 'student') : ?>
-        <form class="sn-workspace-form" method="post" action="<?php echo esc_url($action); ?>">
+        <form class="sn-workspace-form" method="post" enctype="multipart/form-data" action="<?php echo esc_url($action); ?>">
             <?php wp_nonce_field('spinach_add_note_entry'); ?><input type="hidden" name="action" value="spinach_add_note_entry">
             <div class="sn-note-fields">
                 <label>عنوان <input name="title" maxlength="120" required></label>
@@ -59,6 +63,14 @@ $entries = new WP_Query($args);
                 <label>تعداد تست <input name="question_count" type="number" min="0" max="999999"></label>
             </div>
             <label>یادداشت من <textarea name="body" rows="6" maxlength="4000"></textarea></label>
+            <div>بارگذاری کارنامه</div>
+            <label class="sn-report-drop">
+                <?php spinach_system_admin_icon('media-document'); ?>
+                <b>فایل کارنامه را بکشید و اینجا رها کنید</b>
+                <span>یا برای انتخاب فایل کلیک کنید</span>
+                <small>PDF، JPG یا PNG تا ۲ مگابایت</small>
+                <input type="file" name="report_card" accept=".pdf,.jpg,.jpeg,.png" aria-label="انتخاب کارنامه">
+            </label>
             <button class="sn-workspace-primary">ذخیره در دفترچه</button>
         </form>
         <?php endif; ?>

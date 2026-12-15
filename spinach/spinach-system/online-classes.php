@@ -13,6 +13,7 @@ function sn_oc_back($id=0,$args=[]){wp_safe_redirect(add_query_arg($args+($id?['
 function sn_oc_form($action,$id=0){echo '<form method="post" action="'.esc_url(admin_url('admin-post.php')).'">';wp_nonce_field($action.'_'.$id);echo '<input type="hidden" name="action" value="'.esc_attr($action).'"><input type="hidden" name="id" value="'.esc_attr($id).'">';}
 add_action('admin_post_sn_oc_save',function(){
  if(!current_user_can('manage_options'))sn_oc_fail();$id=absint($_POST['id']??0);check_admin_referer('sn_oc_save_'.$id);if($id&&!sn_oc_class($id))sn_oc_fail();
+ if (sn_oc_text('roster_complete') !== '1') wp_die('فهرست ناقص دریافت شد. محدودیت تعداد ورودی‌های سرور را بررسی کنید.', '', ['response'=>400]);
  $title=sn_oc_text('title');$teacher=absint($_POST['teacher']??0);$link=esc_url_raw(sn_oc_text('join'),['https','http']);if(!$title||!sn_oc_teacher($teacher)||!wp_http_validate_url($link))wp_die('عنوان، استاد و لینک معتبر الزامی است.');
  $start=sn_oc_text('start'); if($start!=='' && (!preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/D',$start) || strtotime($start)===false)) wp_die('زمان شروع معتبر نیست.');
  $needs_approval = !$id || (int) get_post_meta($id, '_sn_oc_teacher', true) !== $teacher
@@ -55,4 +56,21 @@ add_action('admin_post_sn_oc_approve', function () {
         update_post_meta($id, '_sn_oc_approved_at', time());
     }
     sn_oc_back(0, ['saved'=>1]);
+});
+
+
+// Expand a selection once. The normal save handler verifies each student again.
+add_action('wp_ajax_sn_oc_buyers', function () {
+    if (!current_user_can('manage_options')) sn_oc_fail();
+    check_ajax_referer('sn_oc_buyers');
+    $course = absint(sn_oc_text('course'));
+    if (!function_exists('wc_customer_bought_product') || !$course ||
+        get_post_type($course) !== 'product' || get_post_status($course) !== 'publish' ||
+        (!in_array(get_post_meta($course, '_sn_catalog_kind', true), ['course','package'], true) &&
+        !has_term(['spinach-courses','spinach-free-courses'], 'product_cat', $course))) sn_oc_fail();
+    $ids = [];
+    foreach (get_users(['role'=>'spinach_student','fields'=>['ID','user_email']]) as $student) {
+        if (wc_customer_bought_product($student->user_email, $student->ID, $course)) $ids[] = (int)$student->ID;
+    }
+    wp_send_json_success($ids);
 });

@@ -2,6 +2,20 @@
 defined('ABSPATH') || exit;
 $teachers = get_users(['role'=>'spinach_teacher','orderby'=>'display_name']);
 $roster = get_users(['role'=>'spinach_student','orderby'=>'display_name']);
+$groups = [];
+foreach ($roster as $student) {
+    $group = get_user_meta($student->ID, 'spinach_exam_group', true);
+    if (is_string($group) && trim($group) !== '') $groups[$group] = $group;
+}
+$courses = function_exists('wc_get_product') ? get_posts([
+    'post_type'=>'product', 'post_status'=>'publish', 'numberposts'=>-1, 'orderby'=>'title', 'order'=>'ASC',
+    'meta_query'=>[['key'=>'_sn_catalog_kind','value'=>['course','package'],'compare'=>'IN']],
+]) : [];
+$legacy = function_exists('wc_get_product') ? get_posts([
+    'post_type'=>'product','post_status'=>'publish','numberposts'=>-1,
+    'tax_query'=>[['taxonomy'=>'product_cat','field'=>'slug','terms'=>['spinach-courses','spinach-free-courses']]],
+]) : [];
+$courses = wp_list_pluck(array_merge($courses, $legacy), 'post_title', 'ID');
 $class_field = static function ($key) use ($edit) {
     return $edit ? get_post_meta($edit, $key, true) : '';
 };
@@ -27,16 +41,34 @@ $class_field = static function ($key) use ($edit) {
         </div>
         <?php if (!$teachers): ?><a href="<?php echo esc_url(admin_url('user-new.php')); ?>">افزودن کاربر با نقش استاد اسپیناچ</a><?php endif; ?>
         <label>لینک ورود کلاس در فنوتک<input type="url" dir="ltr" name="join" required placeholder="https://" value="<?php echo esc_attr($class_field('spinach_class_join')); ?>"></label>
-        <fieldset class="sn-roster-box"><legend><?php spinach_system_admin_icon('groups'); ?> تخصیص دانش‌آموزان</legend>
+        <fieldset class="sn-roster-box"><legend><?php spinach_system_admin_icon('groups'); ?> نحوهٔ تخصیص دانش‌آموزان</legend>
+            <div class="sn-roster-modes" data-oc-endpoint="<?php echo esc_url(admin_url('admin-ajax.php')); ?>" data-token="<?php echo esc_attr(wp_create_nonce('sn_oc_buyers')); ?>" hidden>
+                <?php foreach (['individual'=>['انتخاب فردی','انتخاب مستقیم از فهرست'], 'group'=>['انتخاب گروهی','بر اساس گروه‌های تعریف‌شده'], 'course'=>['بر اساس دوره','دانش‌آموزان خریدار یک دوره']] as $key=>$mode): ?>
+                    <button type="button" data-oc-mode="<?php echo esc_attr($key); ?>" aria-pressed="<?php echo $key==='individual'?'true':'false'; ?>"><b><?php echo esc_html($mode[0]); ?></b><small><?php echo esc_html($mode[1]); ?></small></button>
+                <?php endforeach; ?>
+            </div>
+            <?php foreach (['group'=>$groups, 'course'=>$courses] as $mode=>$choices): ?>
+                <div data-oc-bulk="<?php echo esc_attr($mode); ?>" hidden>
+                    <select aria-label="<?php echo $mode==='group'?'انتخاب گروه':'انتخاب دوره'; ?>">
+                        <option value=""><?php echo $choices ? 'یک مورد را انتخاب کنید' : 'موردی ثبت نشده است'; ?></option>
+                        <?php foreach ($choices as $key=>$label): ?>
+                            <option value="<?php echo esc_attr($key); ?>"><?php echo esc_html($label); ?></option>
+                        <?php endforeach; ?>
+                    </select>
+                    <button type="button" class="sn-student-button">افزودن به فهرست</button>
+                </div>
+            <?php endforeach; ?>
+            <small role="status" data-oc-message></small>
             <label>جستجو<input type="search" data-oc-search placeholder="نام دانش‌آموز"></label>
             <div class="sn-oc-roster">
                 <?php foreach ($roster as $u): ?>
-                    <label><input type="checkbox" name="students[]" value="<?php echo esc_attr($u->ID); ?>" <?php checked(in_array($u->ID,$members,true)); ?>><?php echo esc_html($u->display_name); ?></label>
+                    <label><input type="checkbox" name="students[]" data-group="<?php echo esc_attr((string)get_user_meta($u->ID, 'spinach_exam_group', true)); ?>" value="<?php echo esc_attr($u->ID); ?>" <?php checked(in_array($u->ID,$members,true)); ?>><?php echo esc_html($u->display_name); ?></label>
                 <?php endforeach; ?>
             </div>
             <small><b data-oc-count-selected><?php echo esc_html(number_format_i18n(count($members))); ?></b> دانش‌آموز انتخاب شده</small>
         </fieldset>
-        <footer><button class="sn-workspace-primary">ذخیره و تخصیص کلاس</button><a class="sn-student-button" href="<?php echo esc_url($base); ?>">انصراف</a></footer>
+        <input type="hidden" name="roster_complete" value="1">
+        <footer><button type="submit" class="sn-workspace-primary">ذخیره و تخصیص کلاس</button><a class="sn-student-button" href="<?php echo esc_url($base); ?>">انصراف</a></footer>
         </form>
     </section>
     <aside class="sn-student-card sn-class-preview">

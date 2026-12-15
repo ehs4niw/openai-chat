@@ -20,7 +20,7 @@ if ($tab === 'exams' && ($_GET['sn_center'] ?? '') === '1' && spinach_system_pan
 }
 ?>
 <?php $planner = spinach_system_panel() === 'student' && in_array($tab, ['plan', 'study'], true); ?>
-<?php if (!$planner && !($tab === 'learning' && isset($_GET['course'])) && !in_array($tab,['manage-handouts','manage-textbooks','manage-classes','class-new','class-teachers','class-members','class-attendance','educational-content','add-resource','shop-facets','live'],true) && !(spinach_system_panel() === 'admin' && in_array($tab, ['manage-courses', 'manage-books'], true) && (isset($_GET['edit']) || ($_GET['new'] ?? '') === '1'))) : ?>
+<?php if (!$planner && !($tab === 'learning' && isset($_GET['course'])) && !in_array($tab,['notebook','manage-handouts','manage-textbooks','manage-classes','class-new','class-teachers','class-members','class-attendance','educational-content','add-resource','shop-facets','live'],true) && !(spinach_system_panel() === 'admin' && in_array($tab, ['manage-courses', 'manage-books'], true) && (isset($_GET['edit']) || ($_GET['new'] ?? '') === '1'))) : ?>
 <header class="sn-workspace-banner sn-workspace-<?php echo esc_attr($tab); ?>">
     <div><h1><?php spinach_system_admin_icon($view_icon); ?> <?php echo esc_html($tab === 'assign' ? 'اختصاص آزمون به دانش‌آموزان' : ($tab === 'advice' && spinach_system_panel() === 'admin' ? 'مدیریت رزروهای مشاوره' : $view_title)); ?></h1>
     <?php if (isset($subtitles[$tab]) && !($tab === 'advice' && spinach_system_panel() === 'admin')) : ?><p><?php echo esc_html($subtitles[$tab]); ?></p><?php endif; ?></div>
@@ -30,6 +30,7 @@ if ($tab === 'exams' && ($_GET['sn_center'] ?? '') === '1' && spinach_system_pan
 <?php if (($_GET['saved'] ?? '') === '1') : ?><p class="sn-workspace-status" role="status">تغییرات ذخیره شد.</p><?php endif; ?>
 
 <?php if (!$planner && in_array($tab, ['plan', 'study', 'notebook'], true)) : ?>
+<?php if ($tab === 'notebook'): ?><h1 class="sn-notebook-title"><?php spinach_system_admin_icon('media-document'); ?> دفترچهٔ شخصی من</h1><?php endif; ?>
 <nav class="sn-workspace-nav" aria-label="برنامه و مطالعه">
     <?php foreach (['plan', 'study', 'notebook'] as $target) : ?>
         <a class="sn-student-button" href="<?php echo esc_url(spinach_system_panel_url($target)); ?>" <?php if ($target === $tab) echo 'aria-current="page"'; ?>><?php echo esc_html($tab_info[$target][1]); ?></a>

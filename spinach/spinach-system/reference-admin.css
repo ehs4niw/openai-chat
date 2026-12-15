@@ -120,9 +120,9 @@
 }
 .sn-class-create-layout {
   display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(220px, 1fr);
-  gap: 16px;
-  align-items: start;
+  grid-template-columns: minmax(0, 1.65fr) minmax(220px, 1fr);
+  gap: 20px;
+  align-items: stretch;
 }
 .sn-class-preview dl div {
   display: flex;
@@ -750,6 +750,38 @@
 .sn-class-create-layout .sn-oc-form label,
 .sn-roster-box legend {
   font-weight: 750;
+}
+.sn-roster-modes:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: 8px;
+}
+.sn-roster-modes button {
+  color: #162a41;
+  border-radius: 10px;
+  border: 1px solid #bfcbdf;
+  padding: 10px 4px;
+  background: #f9fbff;
+  font: inherit;
+  cursor: pointer;
+  min-width: 0;
+}
+.sn-roster-modes button[aria-pressed="true"] {
+  background: #edf6ff;
+  border-color: #265ed0;
+}
+.sn-roster-modes small {display:block}
+.sn-oc-form [data-oc-bulk]:not([hidden]) {
+  display: grid;
+  gap: 8px;
+  margin-block: 10px;
+  grid-template-columns: minmax(0,1fr) auto;
+}
+.sn-oc-form [data-oc-message]:empty {display:none}
+@media(max-width:560px) {
+  .sn-roster-modes small {display:none}
+  .sn-roster-modes button {font-size:13px}
+  .sn-oc-form [data-oc-bulk]:not([hidden]) {grid-template-columns:minmax(0,1fr)}
 }
 .sn-oc-form .sn-roster-box {
   min-width: 0;

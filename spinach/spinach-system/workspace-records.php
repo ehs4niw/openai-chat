@@ -30,8 +30,57 @@ add_action('save_post_spinach_class', function ($id) {
     foreach (['start', 'teacher', 'join', 'recording'] as $key) {
         $value = isset($fields[$key]) && is_string($fields[$key]) ? $fields[$key] : '';
         $value = in_array($key, ['join', 'recording'], true) ? esc_url_raw($value, ['http','https']) : sanitize_text_field($value);
+        if ($key === 'join' && $value !== get_post_meta($id, 'spinach_class_join', true) && get_post_meta($id, '_sn_oc_teacher', true)) {
+            update_post_meta($id, '_sn_oc_approval', 'pending');
+            update_post_meta($id, '_sn_oc_active', 0);
+            delete_post_meta($id, '_sn_oc_approved_at');
+            delete_post_meta($id, '_sn_oc_approved_by');
+        }
         update_post_meta($id, 'spinach_class_' . $key, $value);
     }
+});
+
+// A report card belongs to the student. Never create a public uploads URL.
+function spinach_private_report_upload() {
+    $file = $_FILES['report_card'] ?? null;
+    if (!$file || ($file['error'] ?? null) === UPLOAD_ERR_NO_FILE) return null;
+    $tmp = $file['tmp_name'] ?? null;
+    if (!is_string($tmp) || ($file['error'] ?? null) !== UPLOAD_ERR_OK ||
+        !is_uploaded_file($tmp) || !filesize($tmp) || filesize($tmp) > 2 * MB_IN_BYTES) {
+        wp_die('فایل معتبر تا دو مگابایت انتخاب کنید.', '', ['response'=>400]);
+    }
+    $bytes = file_get_contents($tmp);
+    $image_header = strncmp($bytes, "\xff\xd8\xff", 3) === 0 || strncmp($bytes, "\x89PNG\r\n\x1a\n", 8) === 0;
+    $mime = $image_header && strlen($bytes) > 24 ? wp_get_image_mime($tmp) : false;
+    $types = ['image/jpeg'=>'jpg', 'image/png'=>'png'];
+    if (strncmp($bytes, '%PDF-', 5) === 0 && strpos(substr($bytes, -1024), '%%EOF') !== false) {
+        $type = 'pdf';
+    } elseif (isset($types[$mime]) && wp_getimagesize($tmp)) {
+        $type = $types[$mime];
+    } else {
+        wp_die('کارنامه باید از نوع PDF، JPG یا PNG باشد.', '', ['response'=>400]);
+    }
+    return ['type'=>$type, 'data'=>base64_encode($bytes)];
+}
+
+add_action('admin_post_spinach_note_report', function () {
+    $id = absint($_GET['entry'] ?? 0);
+    $note = $id ? get_post($id) : null;
+    if (!$note || $note->post_type !== 'spinach_note_entry' || $note->post_status !== 'private' ||
+        (int)$note->post_author !== get_current_user_id() || spinach_system_panel() !== 'student') {
+        wp_die('دسترسی محدود است.', '', ['response'=>403]);
+    }
+    check_admin_referer('spinach_note_report_'.$id);
+    $report = get_post_meta($id, '_sn_private_report', true);
+    if (!is_array($report) || !in_array($report['type'] ?? '', ['pdf','jpg','png'], true)) {
+        wp_die('فایل در دسترس نیست.', '', ['response'=>404]);
+    }
+    nocache_headers();
+    send_nosniff_header();
+    header('Content-Type: application/octet-stream');
+    header('Content-Disposition: attachment; filename="report-'.$id.'.'.$report['type'].'"');
+    echo base64_decode($report['data'], true);
+    exit;
 });
 
 add_action('admin_post_spinach_add_note_entry', function () {
@@ -49,6 +98,7 @@ add_action('admin_post_spinach_add_note_entry', function () {
         ($fields['percent'] !== '' && (!is_numeric($fields['percent']) || (float) $fields['percent'] < 0 || (float) $fields['percent'] > 100))) {
         wp_die('عنوان، تاریخ و درصد معتبر وارد کنید.', '', ['response' => 400]);
     }
+    $report = spinach_private_report_upload();
     $id = wp_insert_post(wp_slash([
         'post_type' => 'spinach_note_entry', 'post_status' => 'private',
         'post_author' => get_current_user_id(), 'post_title' => $fields['title'], 'post_content' => $fields['body'],
@@ -61,6 +111,10 @@ add_action('admin_post_spinach_add_note_entry', function () {
     ]), true);
     if (is_wp_error($id)) {
         wp_die('یادداشت ذخیره نشد.', '', ['response' => 500]);
+    }
+    if ($report && !add_post_meta($id, '_sn_private_report', $report, true)) {
+        wp_delete_post($id, true);
+        wp_die('ذخیرهٔ کارنامه انجام نشد. دوباره تلاش کنید.', '', ['response'=>500]);
     }
     wp_safe_redirect(add_query_arg('saved', '1', spinach_system_panel_url('notebook')), 303);
     exit;

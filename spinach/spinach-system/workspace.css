@@ -127,10 +127,25 @@
 .sn-workspace-banner:is(.sn-workspace-live,.sn-workspace-notebook,.sn-workspace-builder,.sn-workspace-admin-builder,.sn-workspace-library) {min-height:0;padding:.52rem .25rem 1rem;background:none;color:#10233e;}
 .sn-workspace-banner:is(.sn-workspace-live,.sn-workspace-notebook,.sn-workspace-builder,.sn-workspace-admin-builder,.sn-workspace-library) p {color:#38516c;}
 .sn-workspace-banner.sn-workspace-advice {background:linear-gradient(270deg,#e8f1fc 51%,transparent),url("workspace-advice.webp") left center / auto 100% no-repeat;color:#112944;}
-.sn-notebook-frame {display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:1rem;align-items:start;}
+.sn-notebook-title {display:flex;align-items:center;gap:10px;margin:0;font-weight:900;font-size:clamp(21px,2vw,30px)}
+.sn-notebook-title svg {width:30px;height:30px}
+.sn-notebook-frame {display:grid;grid-template-columns:minmax(0,1.86fr) minmax(0,1fr);gap:1rem;align-items:start;}
+.sn-notebook-frame > * {min-width:0}
+.sn-note-editor .sn-workspace-form {min-width:0;grid-template-columns:minmax(0,1fr)}
+.sn-note-editor .sn-workspace-form > * {min-width:0}
 .sn-note-fields,.sn-live-meta,.sn-advice-layout,.sn-reader-layout {display:grid;gap:.75rem;}
 .sn-note-fields,.sn-live-meta {grid-template-columns:repeat(2,minmax(0,1fr));}
 .sn-note-editor h2 {background:#dce6f4;padding:.57rem;border-radius:.55rem;}
+.sn-note-editor .sn-workspace-form .sn-report-drop {
+    display:grid; justify-items:center; text-align:center; gap:6px;
+    padding:14px 10px; border:1px dashed #7e99b8; border-radius:12px;
+    background:#f7faff; color:#112942; cursor:pointer; min-width:0; position:relative;
+}
+.sn-report-drop svg {width:38px;height:38px}
+.sn-report-drop small {background:#e0eaf6;border-radius:8px;padding:5px 10px}
+.sn-report-drop:focus-within {outline:2px solid #244961}
+.sn-note-editor .sn-report-drop input[type="file"] {position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.sn-report-drop b {overflow-wrap:anywhere;max-width:100%}
 .sn-note-record {margin-block:.7rem;border-inline-start:3px solid #75aa9b;}
 .sn-note-line,.sn-note-stats {display:flex;gap:.4rem;flex-wrap:wrap;align-items:center;}
 .sn-note-line {justify-content:space-between;margin-bottom:.4rem;}
