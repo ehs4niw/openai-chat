@@ -1,0 +1,89 @@
+.spinach-system {display:grid;grid-template-columns: 13rem minmax(0,1fr);gap:1rem;max-width:84rem;margin:1rem auto;padding-inline:1rem;color:#142940;}
+.spinach-system-sidebar,.spinach-system-banner {padding:1rem;background:linear-gradient(135deg,#0d2037,#193450);color:#fff;border-radius:.75rem;}
+.spinach-system-sidebar a {display:block;margin-block:.5rem;padding:.5rem .7rem;color:inherit;border-radius:.45rem;}
+.spinach-system-sidebar a[aria-current],.spinach-system-sidebar a:hover {background:#dce9f5;color:#142940;}
+.spinach-system-main {display:grid;align-content:start;gap:.85rem;}
+.spinach-system-banner h1,.spinach-system-banner p {margin:0;}
+.spinach-system-grid {display:grid;gap:.85rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));}
+.spinach-system-card {display:block;padding:1rem;color:inherit;background:#fff;border:1px solid #c6d7e8;border-radius:.7rem;}
+.spinach-system-card strong {display:block;font-size:1.4rem;}
+.spinach-system-card h2 {margin-top:0;}
+.spinach-system-form {display:grid;gap:.55rem;justify-items:start;}
+.spinach-system-form textarea {width:100%;box-sizing:border-box;}
+.spinach-system-form input,.spinach-system-form textarea,.spinach-system-form button {font:inherit;padding:.5rem .65rem;border-radius:.45rem;border:1px solid #89a4be;}
+.spinach-system-form button {background:#142940;color:#fff;cursor:pointer;}
+.spinach-study-history table {width:100%;border-collapse:collapse;table-layout:fixed;text-align:start;}
+.spinach-study-history :is(td,th) {padding:.4rem;border-bottom:1px solid #e0e9f2;text-align:start;}
+.spinach-study-history meter {width:100%;accent-color:#287553;}
+@media(max-width:650px) {
+    .spinach-system {grid-template-columns:minmax(0,1fr);padding-inline:.65rem;}
+    .spinach-system-sidebar {display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .5rem;}
+    .spinach-system-sidebar a {margin:0;}
+    .spinach-study-history {font-size:.8rem;}
+}
+.spinach-system {max-width:none;grid-template-columns: minmax(12rem,16%) minmax(0,1fr);background:#e6effa;padding-block:1rem;margin:0;min-height:70vh;}
+.spinach-system-sidebar {background:linear-gradient(155deg,#182e48,#0c1e35);padding-block:1.25rem;}
+.spinach-system-profile {display:flex;align-items:center;gap:.65rem;margin-bottom:1rem;font-size:.83rem;}
+.spinach-system-profile img {border-radius:50%;border:2px solid #b7c8dc;}
+.spinach-system-banner {background:linear-gradient(110deg,#204a51,#102d47);padding:1.35rem 1.5rem;}
+.spinach-role-student .spinach-system-banner,.spinach-role-advisor .spinach-system-banner {background:linear-gradient(130deg,#f8fbff,#dce9f8);color:#10263d;border:1px solid #bacde2;}
+.spinach-system-card {background:linear-gradient(120deg,#f8fbff,#edf4fc);box-shadow:0 4px 12px #1937530b;}
+.spinach-feature-dark {background:linear-gradient(135deg,#193953,#101e30);color:#fff;}
+.spinach-feature-purple {background:#eeebff;}
+.spinach-feature-green {background:#e4f6ee;}
+@media(max-width:650px) {
+    .spinach-system {grid-template-columns:minmax(0,1fr);}
+    .spinach-system-profile {width:100%;margin-bottom:.25rem;}
+}
+
+body.spinach-admin-body {margin:0;background:#edf3fb;color:#14263d;}
+.spinach-admin-top {display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.85rem clamp(1rem,3vw,2.5rem);background:#0c1c30;color:#fff;}
+.spinach-admin-top a,.spinach-admin-side a {color:inherit;}
+.spinach-admin-top a:first-child {font-weight:700;}
+.spinach-admin-layout {display:grid;grid-template-columns: minmax(11.5rem,17%) minmax(0,1fr);min-height:calc(100vh - 8rem);}
+.spinach-admin-side {background:linear-gradient(150deg,#172e48,#0d2036);color:#fff;padding:1rem;}
+.spinach-admin-profile {display:flex;align-items:center;gap:.7rem;padding:.45rem 0 1rem;overflow-wrap:anywhere;}
+.spinach-admin-profile img {border-radius:50%;}
+.spinach-admin-profile small {display:block;color:#c3d5e8;}
+.spinach-admin-side nav {display:grid;gap:.28rem;}
+.spinach-admin-side nav a {padding:.55rem .75rem;border-radius:.55rem;}
+.spinach-admin-side [aria-current],.spinach-admin-side nav a:hover {background:#314d6a;}
+.spinach-admin-main {display:grid;align-content:start;gap:1rem;padding:clamp(.8rem,2vw,1.6rem);}
+.spinach-admin-hero {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.6rem;padding:1.3rem 1.5rem;border-radius:1rem;background:linear-gradient(110deg,#22505d,#142d48);color:#fff;}
+.spinach-admin-hero :is(h1,p) {margin:0;}
+.spinach-admin-hero time {background:#ffffff19;padding:.45rem .75rem;border-radius:.5rem;}
+.spinach-admin-metrics,.spinach-admin-columns {display:grid;gap:.85rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));}
+.spinach-admin-columns {grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));}
+.spinach-admin-metric,.spinach-admin-card {display:block;padding:1rem;color:inherit;background:#fff;border:1px solid #c9d7e7;border-radius:.8rem;min-width:0;}
+.spinach-admin-metric strong {display:block;font-size:1.75rem;color:#1e4c73;}
+.spinach-admin-card h2 {font-size:1.05rem;margin:0;}
+.spinach-admin-card header {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem;}
+.spinach-admin-actions {display:flex;flex-wrap:wrap;gap:.55rem;margin-top:.75rem;}
+.spinach-admin-actions a {background:#193952;color:#fff;padding:.45rem .85rem;border-radius:.5rem;}
+.spinach-admin-list {padding:0;margin:.6rem 0 0;list-style:none;}
+.spinach-admin-list li {display:flex;justify-content:space-between;gap:.5rem;padding:.55rem 0;border-top:1px solid #e6edf5;overflow-wrap:anywhere;}
+@media (max-width:680px) {
+    .spinach-admin-layout {grid-template-columns:minmax(0,1fr);}
+    .spinach-admin-side nav {display:flex;flex-wrap:wrap;}
+    .spinach-admin-metrics {grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+.spinach-admin-body .spinach-admin-main {background:#e9f2ff;}
+.spinach-admin-body .spinach-admin-hero {background:linear-gradient(115deg,#edf4ff,#d9e7ff);color:#132747;border:1px solid #b6cbee;}
+.spinach-admin-body .spinach-admin-hero time {background:#edf4ff;border:1px solid #bacded;}
+.spinach-admin-side nav a {display:flex;align-items:center;gap:.6rem;}
+.spinach-admin-overview {display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:.85rem;}
+.spinach-admin-stack {display:grid;gap:.85rem;}
+.spinach-admin-body .spinach-admin-card {background:linear-gradient(130deg,#f9fbff,#eff5ff);border-color:#b9cbea;box-shadow:0 3px 8px #17345d12;scroll-margin-top:3rem;}
+.spinach-admin-card h2 .sn-icon {color:#675ad2;margin-inline-end:.3rem;}
+.spinach-admin-table {overflow-x:auto;margin-top:.8rem;}
+.spinach-admin-table table {width:100%;border-collapse:collapse;text-align:start;}
+.spinach-admin-table :is(td,th) {text-align:start;padding:.52rem .8rem;border-bottom:1px solid #d9e5f6;}
+.spinach-admin-table thead {background:#dee9fb;}
+.spinach-admin-time {display:inline-block;padding:.15rem .55rem;border-radius:.5rem;background:#cdf2de;color:#13482f;}
+.spinach-admin-empty {padding:.85rem;background:#e8f0fd;border:1px solid #d5e2f7;border-radius:.6rem;}
+.spinach-admin-edit {margin-top:.7rem;}
+.spinach-admin-edit form {margin-top:.6rem;}
+.spinach-admin-resources {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin-top:.75rem;}
+.spinach-admin-resources a {display:flex;align-items:center;gap:.5rem;padding:.65rem;background:#e1ecff;color:#152c51;border:1px solid #bdcff2;border-radius:.55rem;}
+.spinach-admin-body .spinach-admin-actions a {background:#dbebff;color:#14345f;border:1px solid #b9cff0;}
+@media(max-width:900px) { .spinach-admin-overview {grid-template-columns:minmax(0,1fr);} }

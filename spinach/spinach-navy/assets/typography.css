@@ -1,0 +1,15 @@
+/* Shared typography and layout tokens, version 2.23.2. No simulated font weights. */
+:root{--sn-font:Noto,Tahoma,sans-serif;--sn-bold:700;--sn-normal:400;--sn-surface:#f5f9fd;--sn-border:#d0dce8;--sn-navy:#102b49;--sn-teal:#087c7e;--sn-t-body:clamp(.8125rem,.79rem + .1vw,.9375rem);--sn-t-small:.75rem;--sn-t-card:1.02rem;--sn-t-section:1.22rem;--sn-t-page:clamp(1.45rem,2vw,2rem);--sn-t-price:1.32rem;--sn-line:1.75;--sn-heading-line:1.45;--sn-radius:12px;--sn-gap:16px;--sn-panel-bg:#edf4fc;--sn-panel-card:#f8fbff;--sn-panel-border:#d1dfec;--sn-ink:#10243a}
+body.sn-site,body.spinach-student-body,body.spinach-admin-body,body.spinach-signin{font-family:var(--sn-font,Noto,Tahoma,sans-serif);font-synthesis:none;line-height:var(--sn-line);font-size:var(--sn-t-body)}
+:is(.sn-content,.sn-student-main,.spinach-system-main,.spinach-admin-main) :is(button,input,select,textarea){font-family:inherit;line-height:1.5;min-width:0;max-width:100%}
+:is(.sn-content,.sn-student-main,.spinach-system-main,.spinach-admin-main) :is(h1,h2,h3,h4,legend){font-weight:700;line-height:var(--sn-heading-line);overflow-wrap:anywhere}
+:is(.sn-content,.sn-student-main,.spinach-system-main,.spinach-admin-main) :is(table,dl,progress,meter){max-width:100%}
+:is(.sn-content,.sn-student-main,.spinach-system-main,.spinach-admin-main) :is(input[type=checkbox],input[type=radio]){accent-color:#078172}
+:is(.sn-content,.sn-student-main,.spinach-system-main,.spinach-admin-main) :is(button,a,input,select,textarea):focus-visible{outline:2px solid #087c7e;outline-offset:3px}
+:where(.sn-content,.sn-student-main,.spinach-system-main,.spinach-admin-main,.spinach-auth) :where(h1,h2,h3,h4,strong,b,legend){font-weight:var(--sn-bold);line-height:var(--sn-heading-line)}
+:where(.sn-content,.sn-student-main,.spinach-system-main,.spinach-admin-main,.spinach-auth) :where(h1){font-size:var(--sn-t-page)}
+:where(.sn-content,.sn-student-main,.spinach-system-main,.spinach-admin-main,.spinach-auth) :where(h2){font-size:var(--sn-t-section)}
+:where(.sn-content,.sn-student-main,.spinach-system-main,.spinach-admin-main,.spinach-auth) :where(h3){font-size:var(--sn-t-card)}
+:where(.sn-content,.sn-student-main,.spinach-system-main,.spinach-admin-main,.spinach-auth) :where(button,input,textarea,select){font-family:var(--sn-font);font-size:inherit;line-height:1.55;max-width:100%}
+:where(.sn-content,.sn-student-main,.spinach-system-main,.spinach-admin-main,.spinach-auth) :where(small,caption,th){font-size:var(--sn-t-small)}
+:where(.sn-content,.sn-student-main,.spinach-system-main,.spinach-admin-main,.spinach-auth) :where(button,a,summary):focus-visible{outline:2px solid #087c7e;outline-offset:3px}
