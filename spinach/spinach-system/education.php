@@ -4,6 +4,8 @@ defined('ABSPATH') || exit;
 function spinach_system_admin_icon($icon) {
     if (function_exists('sn_home_icon')) {
         sn_home_icon($icon);
+    } elseif (in_array($icon,['edit','trash'],true)) {
+        echo $icon === 'edit' ? 'ویرایش' : 'حذف';
     }
 }
 

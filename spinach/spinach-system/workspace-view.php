@@ -14,6 +14,10 @@ $subtitles = [
     'study' => 'زمان مطالعهٔ امروز و سابقهٔ هفت روز گذشته',
     'live' => 'برنامهٔ کلاس‌های زنده و آرشیو جلسات',
 ];
+if ($tab === 'exams' && ($_GET['sn_center'] ?? '') === '1' && spinach_system_panel()==='student' && function_exists('sn_url')) {
+    require __DIR__.'/exam-center-view.php';
+    return;
+}
 ?>
 <?php $planner = spinach_system_panel() === 'student' && in_array($tab, ['plan', 'study'], true); ?>
 <?php if (!$planner && !($tab === 'learning' && isset($_GET['course'])) && !in_array($tab,['manage-handouts','manage-textbooks','manage-classes','class-new','class-teachers','class-members','class-attendance','educational-content','add-resource','shop-facets','live'],true) && !(spinach_system_panel() === 'admin' && in_array($tab, ['manage-courses', 'manage-books'], true) && (isset($_GET['edit']) || ($_GET['new'] ?? '') === '1'))) : ?>
@@ -80,6 +84,7 @@ $subtitles = [
 <?php elseif ($tab === 'exams' && isset($_GET['attempt'])) : require __DIR__ . '/personal-quiz-view.php'; ?>
 <?php elseif ($tab === 'exams' || $tab === 'reports') : ?>
     <div class="sn-workspace-nav">
+        <?php if ($tab==='exams' && function_exists('sn_url')): ?><a class="sn-student-button" href="<?php echo esc_url(add_query_arg('sn_center','1',spinach_system_panel_url('exams'))); ?>">مرکز آزمون</a><?php endif; ?>
         <?php foreach (['exams', 'mock-archive', 'builder', 'reports'] as $target) : ?><a class="sn-student-button" href="<?php echo esc_url($target === 'mock-archive' && function_exists('sn_url') ? sn_url('mock-exams') : spinach_system_panel_url($target)); ?>"><?php echo esc_html($tab_info[$target][1]); ?></a><?php endforeach; ?>
     </div>
     <?php if ($tab === 'exams') : ?>

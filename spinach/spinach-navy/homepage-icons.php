@@ -3,6 +3,12 @@ defined('ABSPATH') || exit;
 
 function sn_home_icon($name) {
     $icons = array(
+        'atom'=>'<ellipse cx="12" cy="12" rx="11" ry="4" transform="rotate(45 12 12)"/><ellipse cx="12" cy="12" rx="11" ry="4" transform="rotate(-45 12 12)"/><circle cx="12" cy="12" r="1"/>',
+        'dna'=>'<path d="M2 3c0 12 20 6 20 18M2 21C2 9 22 15 22 3M4 6h16M8 9h8m-8 6h8M4 18h16" transform="rotate(35 12 12)"/>',
+        'flask'=>'<path d="M9 2h6m-5 0v7L3 20q0 2 2 2h14q2 0 2-2L14 9V2M7 14h10m-8 4h1m4 0h1"/>',
+        'calculator'=>'<rect x="4" y="2" width="16" height="20" rx="3"/><path d="M7 6h10M8 11h.1m4 0h.1m4 0h.1M8 15h.1m4 0h.1m4 0v3M8 18h.1m4 0h.1"/>',
+        'trash'=>'<path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/>',
+        'upload'=>'<path d="M12 17V3M7 8l5-5 5 5M4 15v6h16v-6"/>',
         'plus' => '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 12h10m-5-5v10"/>',
         'download' => '<path d="M12 3v12m-5-5 5 5 5-5M3 16v5h18v-5"/>',
         'graduate' => '<path d="M2 8l10-5 10 5-10 5L2 8zm4 2v6q6 5 12 0v-6m4-2v8"/>',

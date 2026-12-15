@@ -11,12 +11,12 @@
 .sn-student-layout .sn-student-card,.sn-advisor-main .sn-student-card{border-color:#ceddeb;border-radius:15px;background-color:#f6faff;box-shadow:0 3px 8px #193a5c0a}
 .sn-student-layout :is(.sn-student-card,.sn-workspace-banner) h2,.spinach-system-main h2{font-weight:850;line-height:1.45}
 .sn-student-layout .sn-workspace-banner h1,.sn-student-layout .sn-student-welcome h1,.sn-planner-header h1{font-weight:900;letter-spacing:-.2px}
-.sn-student-body .sn-role-top{background:linear-gradient(110deg,#132c47,#0b192e);color:#fff}
+.spinach-student-body .sn-role-top{background:linear-gradient(110deg,#132c47,#0b192e);color:#fff}
 .sn-role-brand{font-size:22px;white-space:nowrap}
 .sn-role-tools,.sn-role-title{font-weight:600}
 .sn-student-sidebar .sn-panel-menu-content :is(a,summary){font-weight:600}
 .sn-student-sidebar .sn-panel-menu-content [aria-current=page]{font-weight:800}
-.sn-student-body .sn-student-sidebar .sn-icon{width:22px;height:22px;stroke-width:1.9}
+.spinach-student-body .sn-student-sidebar .sn-icon{width:22px;height:22px;stroke-width:1.9}
 .sn-layout-student.sn-panel-dashboard .sn-student-welcome{background:linear-gradient(105deg,#153a59,#0a1d36);padding:28px;min-height:160px;position:relative;isolation:isolate}
 .sn-layout-student.sn-panel-dashboard .sn-student-welcome:before{content:"";position:absolute;inset:0 auto 0 0;width:35%;background:url(student-books.webp) left center/auto 100% no-repeat;mask-image:linear-gradient(90deg,black,transparent);opacity:.6;z-index:-1}
 .sn-layout-student.sn-panel-dashboard .sn-student-last{background:linear-gradient(125deg,#0e8866,#0b5647);color:#fff}
@@ -38,12 +38,12 @@
 @media(min-width:1050px){
  .sn-panel-dashboard.sn-layout-student .sn-student-core .sn-student-row{gap:16px}
  .sn-panel-dashboard.sn-layout-student-alt .sn-student-core .sn-student-row:first-child{grid-template-columns:minmax(0,1.6fr) repeat(2,minmax(0,1fr))}
- .sn-student-body:is(.sn-panel-assign,.sn-panel-builder) .sn-role-top{display:grid;grid-template-columns:auto 1fr auto;padding:9px 24px;align-items:center}
+ .spinach-student-body:is(.sn-panel-assign,.sn-panel-builder) .sn-role-top{display:grid;grid-template-columns:auto 1fr auto;padding:9px 24px;align-items:center}
  .sn-panel-assign .sn-role-top .sn-role-brand,.sn-panel-builder .sn-role-top .sn-role-brand{position:static}
  .sn-panel-assign .sn-exam-sidebar-brand,.sn-panel-builder .sn-exam-sidebar-brand{display:none}
 }
 @media(max-width:760px){
- .sn-student-body .sn-role-top .sn-role-brand{font-size:17px}
+ .spinach-student-body .sn-role-top .sn-role-brand{font-size:17px}
  .sn-layout-student-third .sn-student-workspace{grid-template-columns:minmax(0,1fr)}
  .sn-panel-study .sn-planner-header{background-image:none;padding:12px}
  .sn-panel-dashboard .sn-student-welcome{flex-wrap:wrap;padding:14px}
@@ -106,3 +106,51 @@
 .sn-archive-row .sn-exam-file-questions{background:#ddf5e4;color:#156348}
 .sn-archive-row .sn-exam-file-video{background:#efe6ff;color:#562f90}
 @media(max-width:950px){.sn-report-v22 .sn-report-bottom,.sn-progress-overview{grid-template-columns:minmax(0,1fr)}}
+.sn-panel-search{display:flex;align-items:center;gap:5px;padding:2px 7px;border-radius:10px;border:1px solid #41566b;background:#283f58;color:white;width:min(100%,390px)}
+.sn-panel-search input,.sn-panel-search button{background:transparent;color:inherit;border:none;font:inherit;min-width:0;padding:4px}
+.sn-panel-search input{flex:1;font-size:14px;width:100%}
+.sn-panel-search input::placeholder{color:#cbd6e3}
+.sn-panel-search button{display:grid;cursor:pointer}
+.sn-panel-search svg{width:22px;height:22px}
+.sn-panel-exams .sn-exam-center-v22 .sn-public-exam-hero{padding:24px 32px;min-height:155px;background:linear-gradient(90deg,transparent 8%,#10253e 51%),url(workspace-assign.webp) left center/auto 100% no-repeat,#142b46}
+.sn-panel-exams .sn-public-exam-hero .sn-button{background:#f3f7ff;color:#10243a}
+.sn-panel-exams .sn-exam-center-layout aside{display:grid;gap:16px}
+.sn-panel-exams .sn-exam-center-layout h2{font-size:20px;font-weight:900;margin:0 0 14px}
+.sn-panel-exams .sn-exam-center-layout .sn-exam-tool{gap:9px;padding:15px 10px;text-align:center}
+.sn-exam-center-layout .sn-exam-tool h3,.sn-exam-center-layout .sn-exam-tool p{margin:0}
+.sn-panel-exams .sn-exam-tool .sn-button{margin-top:auto;width:100%;justify-content:center}
+.sn-panel-exams .sn-exam-tool:nth-child(even) .sn-exam-tool-icon{background:#e8e5fa;color:#6040a2}
+.sn-exam-published b{color:#147b4f}
+.sn-exam-center-layout .sn-exam-summary div:nth-child(2){background:#e2f5eb}
+.sn-exam-center-layout .sn-exam-summary div:nth-child(3){background:#ebe6fa}
+.sn-exam-center-layout .sn-exam-summary div:nth-child(4){background:#fff2dd}
+.sn-panel-builder :is(.sn-workspace-admin-builder,.sn-workspace-builder){min-height:0;padding:5px 8px;background:none;box-shadow:none}
+.sn-panel-builder .sn-workspace-banner h1{color:#10243a;font-size:29px;font-weight:900}
+.sn-panel-builder .sn-workspace-banner p{color:#354760;margin:0}
+.sn-panel-builder .sn-builder-summary{border-radius:15px;padding:15px}
+.sn-panel-builder .sn-builder-summary h2{display:flex;align-items:center;gap:8px}
+.sn-panel-builder .sn-builder-summary dt{font-weight:700}
+.sn-panel-builder .sn-builder-summary dd{font-weight:800;background:#e4edf7}
+.sn-panel-builder .sn-builder-steps a{padding:8px 5px;font-weight:800}
+.sn-panel-builder .sn-builder-steps a[aria-current]{background:#143153;color:white}
+.sn-panel-notebook .sn-note-line{font-size:13px;font-weight:700;color:#0e604c}
+.sn-panel-notebook .sn-note-record{border-radius:14px;border-inline-start:4px solid #168677}
+.sn-panel-notebook .sn-note-record h2{font-size:19px;font-weight:900;margin:5px 0}
+.sn-panel-notebook .sn-note-stats span:nth-child(2n){background:#e7eafa}
+.sn-panel-notebook .sn-note-editor h2{font-weight:900}
+.sn-panel-assign .sn-assignment-form{gap:9px}
+.sn-panel-assign .sn-assignment-form .sn-student-card{padding:12px}
+.sn-panel-assign .sn-assignment-form h2{margin:0 0 6px}
+.sn-panel-assign .sn-assign-choice{padding:6px;min-height:36px}
+.sn-panel-assign .sn-assign-people{margin-block:6px}
+.sn-panel-assign .sn-assign-schedule{gap:9px}
+.sn-panel-assign .sn-assign-toggles{margin-block:8px}
+@media(min-width:1001px){
+.sn-panel-class-new .sn-class-create-layout .sn-oc-form form{gap:10px}
+.sn-panel-class-new .sn-class-create-layout .sn-oc-form :is(input:not([type=checkbox]),select){min-height:39px}
+.sn-panel-class-new .sn-oc-roster{grid-template-columns:repeat(4,minmax(0,1fr))}
+.sn-panel-class-new .sn-class-create-layout .sn-roster-box{padding:8px 12px}
+.sn-resource-admin .sn-oc-hero.sn-resource-hero{min-height:115px}
+.sn-panel-manage-handouts .sn-resource-admin{gap:11px}
+}
+@media(max-width:760px){.sn-role-title:has(.sn-panel-search){display:none}.sn-panel-exams .sn-exam-center-v22 .sn-public-exam-hero{background:#10253e;padding:12px}}

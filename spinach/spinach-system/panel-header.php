@@ -17,7 +17,12 @@ $panel_profile = $panel_role === 'advisor' ? spinach_consultation_profile($panel
         <?php if (function_exists('sn_asset')) : ?><img src="<?php echo esc_url(sn_asset('logo.webp')); ?>" width="40" height="40" alt=""><?php endif; ?>
         <strong>اسپیناچ</strong>
     </a>
-    <div class="sn-role-title"><?php if ($panel_role==='student' && spinach_system_tab()==='learning' && !empty($_GET['course'])): ?><label class="sn-learning-search"><input type="search" data-sn-lesson-search aria-label="جستجوی درس و فصل" placeholder="جستجوی درس و فصل…"><?php spinach_system_admin_icon('search'); ?></label><?php else: ?><strong><?php echo esc_html($panel_title); ?></strong><?php endif; ?></div>
+    <div class="sn-role-title"><?php if ($panel_role==='student' && spinach_system_tab()==='learning' && !empty($_GET['course'])): ?><label class="sn-learning-search"><input type="search" data-sn-lesson-search aria-label="جستجوی درس و فصل" placeholder="جستجوی درس و فصل…"><?php spinach_system_admin_icon('search'); ?></label><?php elseif (in_array(spinach_system_tab(),['assign','builder','admin-builder','exams','manage-books','manage-courses','reports'],true)): ?>
+        <form class="sn-panel-search" role="search" action="<?php echo esc_url(home_url('/')); ?>" method="get">
+            <input type="search" name="s" aria-label="جستجو در سایت" placeholder="جستجو در اسپیناچ…" required>
+            <button aria-label="جستجو"><?php spinach_system_admin_icon('search'); ?></button>
+        </form>
+    <?php else: ?><strong><?php echo esc_html($panel_title); ?></strong><?php endif; ?></div>
     <div class="sn-role-tools">
         <?php foreach ($panel_links[$panel_role] ?? [] as [$href, $icon, $label]) : ?>
             <a href="<?php echo esc_url($href); ?>" aria-label="<?php echo esc_attr($label); ?>" title="<?php echo esc_attr($label); ?>"><?php spinach_system_admin_icon($icon); ?></a>

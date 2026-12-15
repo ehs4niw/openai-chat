@@ -516,3 +516,18 @@
 .sn-textbook-store .sn-listing-cover{aspect-ratio:3/4}.sn-textbook-store .sn-listing-details>.sn-button{width:100%;white-space:normal}.sn-textbook-store .sn-listing-details>.sn-button:last-child{background:#15344f;color:white}
 /* 2.0: visual hierarchy and compact official facet controls */
 .sn-listing-kind svg,.sn-listing-meta svg{width:17px;height:17px;vertical-align:middle}.sn-shop-facet{margin:10px 0;border-bottom:1px solid #d6e1eb;padding-bottom:7px}.sn-shop-facet summary{cursor:pointer;list-style:none;background:#dce7f1;border-radius:8px;padding:7px 10px;font-weight:700;display:flex;align-items:center;gap:6px}.sn-shop-facet summary:after{content:"⌄";margin-inline-start:auto}.sn-shop-facet[open] summary:after{content:"⌃"}.sn-shop-facet summary svg{width:18px;height:18px}.sn-shop-facet fieldset{margin-top:5px}.sn-shop-facet fieldset label{font-size:.87rem;padding:3px 4px;line-height:1.5}.sn-shop-facet input[type=checkbox]{flex-shrink:0}
+.sn-site .sn-booking-layout .sn-booking-profile-top{background:#f5f9ff;color:#10243a;grid-template-columns:auto minmax(0,1fr);border-bottom:1px solid #cbd9e8}
+.sn-site .sn-booking-profile-top :is(h2,p){color:#10243a;font-weight:800}
+.sn-site .sn-booking-profile-details h3{display:flex;gap:10px;font-size:17px;font-weight:800}
+.sn-site .sn-booking-profile-details ul{padding-inline-start:20px}
+.sn-site .sn-booking-main h1{font-size:clamp(21px,2.05vw,33px);font-weight:900}
+.sn-site .sn-consult-banner{border-radius:18px}
+.sn-site .sn-consult-banner h1{font-weight:900}
+@media(min-width:1100px){
+.sn-site .sn-workspace-main:has(:is(.sn-booking-layout,.sn-consult-banner)){width:min(calc(100% - 55px),1490px)}
+.sn-site .sn-booking-layout{grid-template-columns:minmax(295px,26%) minmax(0,1fr);gap:20px}
+.sn-site .sn-booking-layout .sn-booking-profile{align-self:stretch}
+.sn-site .sn-consult-banner img{height:206px;min-height:0}
+.sn-site .sn-consult-banner-copy{padding:20px 28px}
+.sn-site .sn-consult-banner ul{margin:5px 0}
+}

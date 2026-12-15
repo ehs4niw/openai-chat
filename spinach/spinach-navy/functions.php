@@ -40,6 +40,9 @@ add_filter('redirect_canonical', function ($redirect) {
 });
 
 function sn_url($key) {
+    if ($key === 'exam-center' && function_exists('spinach_system_panel') && spinach_system_panel()==='student') {
+        return add_query_arg('sn_center','1',spinach_system_panel_url('exams'));
+    }
     if ($key === 'book') {
         $key = 'spinach-books';
     }

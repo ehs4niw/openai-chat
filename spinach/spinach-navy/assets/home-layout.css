@@ -40,3 +40,21 @@
 .sn-academy-home .sn-footer.sn-footer-framed .sn-columns h2{font-size:14px;margin-bottom:4px}
 .sn-academy-home .sn-footer.sn-footer-framed :is(p,a){margin:0;font-size:11px;line-height:1.55}
 }
+@media(min-width:721px) and (max-width:1000px){
+.sn-academy-home .sn-home-top .sn-mentor-copy{width:50%;font-size:11px;line-height:1.45}
+.sn-academy-home .sn-home-top .sn-mentor-copy :is(p,ul){line-height:1.45;font-size:11px;margin-block:3px}
+.sn-academy-home .sn-home-top .sn-mentor-copy h2{font-size:15px}
+.sn-academy-home .sn-home-top .sn-weekly-schedule :is(th,td){font-size:11px;padding:4px}
+.sn-academy-home .sn-band.sn-tools,.sn-academy-home .sn-band.sn-proof{padding-block:7px}
+.sn-academy-home .sn-band.sn-proof :is(blockquote,.sn-card){margin-block:0;padding:7px}
+.sn-academy-home .sn-band.sn-proof .sn-card :is(p,small){margin:0;font-size:12px}
+.sn-academy-home .sn-band.sn-proof .sn-card .sn-laurel{height:55px}
+.sn-academy-home .sn-band.sn-proof .sn-quote-copy p{line-height:1.45;font-size:13px}
+.sn-academy-home .sn-band.sn-video-band,.sn-academy-home .sn-band.sn-book{padding-block:9px;gap:12px}
+.sn-academy-home .sn-band.sn-video-band .sn-collection-cover,.sn-academy-home .sn-band.sn-book .sn-collection-cover{height:80px;min-height:0}
+.sn-academy-home .sn-band.sn-home-bottom :is(summary,p){font-size:12px;line-height:1.4;margin-block:3px}
+.sn-academy-home .sn-band.sn-home-bottom :is(summary,details){padding-block:2px}
+.sn-academy-home .sn-band.sn-home-bottom .sn-consultation img{width:35%;max-height:100px}
+.sn-academy-home .sn-footer.sn-footer-framed{padding:5px 0}
+.sn-academy-home .sn-footer.sn-footer-framed .sn-frame{margin-block:0;padding-block:6px}
+}

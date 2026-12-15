@@ -282,10 +282,10 @@
 .sn-book-media-stage .sn-media-item-label {min-width:32px;}
 .sn-book-media-stage .sn-product-preview-block {background:#edf5fb;border:1px solid #b6cbdc;border-radius:10px;padding:7px;min-width:0;}
 .sn-book-media-stage [data-sn-reader] {overflow:visible;}
-.sn-book-media-stage .sn-reader-stage {padding:17px 48px 22px;background:linear-gradient(125deg,#c7d8e5,#dce8f1 52%,#b9cddc);border-radius:7px;min-height:260px;}
+.sn-book-media-stage .sn-reader-stage {padding:10px 38px 12px;background:linear-gradient(125deg,#c7d8e5,#dce8f1 52%,#b9cddc);border-radius:7px;min-height:260px;}
 .sn-book-media-stage .sn-reader-spread {position:relative;direction:rtl;border:3px double #91989d;border-bottom:5px double #91989d;border-radius:4px 4px 8px 8px;box-shadow:0 4px 10px #263d4e50;background:#fffefa;}
 .sn-book-media-stage .sn-reader-spread:has(img:nth-child(2):not([hidden])):after {content:"";position:absolute;inset-block:0;left:50%;width:18px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,#182b3926 48%,#182b3940 50%,transparent);pointer-events:none;}
-.sn-book-media-stage .sn-reader-spread img {height:clamp(220px,26vw,420px);padding:3px;object-fit:contain;background:#fffefa;box-shadow:none;border:0;}
+.sn-book-media-stage .sn-reader-spread img {height:clamp(210px,22vw,380px);padding:3px;object-fit:contain;background:#fffefa;box-shadow:none;border:0;}
 .sn-book-media-stage [data-sn-reader].is-zoomed .sn-reader-spread img {height:auto;max-height:75vh;}
 .sn-book-media-stage .sn-reader-stage [data-sn-page] {width:36px;height:36px;border-radius:50%;background:#274b5a;color:#fff;border:2px solid #fff;font-size:28px;display:grid;place-items:center;}
 .sn-book-media-stage .sn-reader-stage [data-sn-page="-1"] {right:6px;}
@@ -372,4 +372,13 @@
 @media(max-width:1000px){
 .sn-product-workflow .sn-course-builder .sn-note-fields{grid-template-columns:minmax(0,1fr)}
 .sn-product-workflow .sn-note-fields>label{grid-column:1}
+}
+@media(min-width:851px){
+.sn-book-workflow .sn-book-media-stage{gap:5px!important}
+.sn-book-media-stage .sn-media-title{font-size:18px;font-weight:900;padding:7px 14px}
+.sn-book-media-stage .sn-media-tabs button{font-weight:800;padding:5px}
+.sn-book-media-stage .sn-media-actions button{padding:6px 14px}
+.sn-book-media-stage .sn-reader-navigation{margin:2px 0 0}
+.sn-book-media-stage .sn-reader-stage{padding:10px 32px 12px;min-height:0}
+.sn-book-media-stage .sn-reader-navigation [data-sn-zoom]{padding-block:3px}
 }

@@ -92,12 +92,6 @@ function sn_collection_cards($key, $preview = false) {
         <?php else : ?>
             <p class="sn-collection-empty"><?php echo esc_html(($key === 'courses' && $preview ? 'هنوز دورهٔ فروشگاهی منتشر نشده است.' : $collection['empty'])); ?></p>
         <?php endif; ?>
-        <?php if ($preview && in_array($key, ['free-videos', 'spinach-books'], true)) :
-            $filled = $products ? count($products->posts) : 0;
-            for ($slot = $filled; $slot < 3; $slot++) : ?>
-                <div class="sn-collection-cover sn-collection-placeholder" aria-hidden="true"><?php sn_home_icon($collection['icon']); ?></div>
-            <?php endfor;
-        endif; ?>
     </div>
     <?php if ($products && $products->max_num_pages > 1) : ?>
         <nav class="sn-collection-pagination" aria-label="صفحه‌های فهرست">

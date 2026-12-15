@@ -47,10 +47,6 @@ if (isset($shortcuts['library']) && function_exists('sn_url')) {
 <?php require __DIR__ . '/panel-header.php'; ?>
 <div class="sn-student-layout">
     <aside class="sn-student-sidebar">
-            <a class="sn-exam-sidebar-brand" href="<?php echo esc_url(spinach_system_panel_url()); ?>">
-                <?php if (function_exists('sn_asset')) : ?><img src="<?php echo esc_url(sn_asset('logo.webp')); ?>" width="44" height="44" alt=""><?php endif; ?>
-                <strong>آکادمی اسپیناچ</strong>
-            </a>
         <?php require __DIR__ . '/workspace-menu.php'; ?>
     </aside>
     <main class="sn-student-main">

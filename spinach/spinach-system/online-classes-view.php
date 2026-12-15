@@ -6,31 +6,70 @@ $creating = $admin && ($tab==='class-new'||isset($_GET['new'])||isset($_GET['edi
 $pending = count(array_filter($classes, static function($class){ return sn_oc_pending($class->ID); }));
 ?>
 <div class="sn-oc">
+<?php if ($admin && !isset($_GET['attendance'])): ?>
+<nav class="sn-class-crumb" aria-label="مسیر">
+    <a href="<?php echo esc_url(spinach_system_panel_url()); ?>">داشبورد مدیرکل</a>
+    <a href="<?php echo esc_url($base); ?>">کلاس‌های آنلاین</a>
+    <?php if ($creating): ?><span><?php echo isset($_GET['edit_class'])?'ویرایش کلاس':'تعریف کلاس جدید'; ?></span><?php endif; ?>
+</nav>
+<?php endif; ?>
 <?php if(!$creating && !isset($_GET['attendance'])): ?>
 <header class="sn-oc-hero"><span class="sn-hero-symbol"><?php spinach_system_admin_icon('video-alt3'); ?></span><h2><?php echo $admin?'مدیریت کلاس‌های آنلاین':($teacher?'پنل استاد — کلاس‌های من':'کلاس‌های آنلاین من'); ?></h2><p>کلاس‌های اختصاصی، استاد و جلسات آموزشی</p></header>
-<div class="sn-oc-stats"><div><?php spinach_system_admin_icon('archive'); ?> کل کلاس‌ها <b><?php echo count($classes); ?></b></div><div><?php spinach_system_admin_icon('play'); ?> فعال <b><?php echo $active; ?></b></div><div><?php spinach_system_admin_icon('lock'); ?> غیرفعال <b><?php echo count($classes)-$active-$pending; ?></b></div>
+<div class="sn-oc-stats"><div><?php spinach_system_admin_icon('archive'); ?> کل کلاس‌ها <b><?php echo esc_html(number_format_i18n(count($classes))); ?></b></div><div><?php spinach_system_admin_icon('play'); ?> فعال <b><?php echo $active; ?></b></div><div><?php spinach_system_admin_icon('lock'); ?> غیرفعال <b><?php echo count($classes)-$active-$pending; ?></b></div>
 <?php if($admin || $pending): ?><div><?php spinach_system_admin_icon('calendar-alt'); ?> در انتظار تأیید استاد <b><?php echo $pending; ?></b></div><?php endif; ?></div>
 <?php endif; ?>
 
 <?php if($creating): $edit=absint($_GET['edit_class']??0);$p=$edit?sn_oc_class($edit):null;if($edit&&!$p)sn_oc_fail();$members=sn_oc_members($edit); ?>
-<div class="sn-class-create-layout"><section class="sn-student-card sn-oc-form"><h2><?php echo $edit ? "ویرایش و تخصیص کلاس" : "تعریف کلاس آنلاین جدید"; ?></h2><?php sn_oc_form('sn_oc_save',$edit); ?><label>عنوان کلاس<input name="title" required value="<?php echo esc_attr($p->post_title??''); ?>"></label><div class="sn-oc-fields"><?php foreach(['subject'=>'درس','grade'=>'پایه','join'=>'لینک مستقل فنوتک'] as $k=>$label): ?><label><?php echo esc_html($label); ?><input name="<?php echo esc_attr($k); ?>" <?php if($k==='join')echo 'type="url" required'; ?> value="<?php echo esc_attr(get_post_meta($edit,$k==='join'?'spinach_class_join':'_sn_oc_'.$k,true)); ?>"></label><?php endforeach; ?><label>زمان شروع کلاس<input type="datetime-local" name="start" value="<?php echo esc_attr(get_post_meta($edit,'spinach_class_start',true)); ?>"></label><label>استاد<select name="teacher" required><option value="">انتخاب استاد</option><?php foreach(get_users(['role'=>'spinach_teacher','orderby'=>'display_name']) as $u): ?><option value="<?php echo $u->ID; ?>" <?php selected(get_post_meta($edit,'_sn_oc_teacher',true),$u->ID); ?>><?php echo esc_html($u->display_name); ?></option><?php endforeach; ?></select></label></div><p>نقش استاد اسپیناچ را ابتدا در کاربران وردپرس تعیین کنید.</p><label>جستجوی دانش‌آموز<input type="search" data-oc-search placeholder="نام دانش‌آموز"></label><div class="sn-oc-roster"><?php foreach(get_users(['role'=>'spinach_student','orderby'=>'display_name']) as $u): ?><label><input type="checkbox" name="students[]" value="<?php echo $u->ID; ?>" <?php checked(in_array($u->ID,$members,true)); ?>><?php echo esc_html($u->display_name); ?></label><?php endforeach; ?></div><button class="sn-workspace-primary">ذخیره کلاس</button> <a href="<?php echo esc_url($base); ?>">انصراف</a></form></section><aside class="sn-student-card sn-class-preview"><h2>پیش‌نمایش کلاس</h2><div class="sn-class-cover"><?php spinach_system_admin_icon('video-alt3'); ?></div><strong><?php echo esc_html($p->post_title??'کلاس جدید'); ?></strong><dl><div><dt>استاد</dt><dd><?php echo esc_html(get_post_meta($edit,'spinach_class_teacher',true)?:'انتخاب نشده'); ?></dd></div><div><dt>دانش‌آموزان تخصیص‌یافته</dt><dd><?php echo esc_html(number_format_i18n(count($members))); ?></dd></div><div><dt>پایه و درس</dt><dd><?php echo esc_html(implode(' · ',array_filter([get_post_meta($edit,'_sn_oc_grade',true),get_post_meta($edit,'_sn_oc_subject',true)]))); ?></dd></div></dl><p>کلاس جدید و تغییر استاد یا لینک، پیش از فعال شدن به تأیید استاد نیاز دارد.</p></aside></div>
+<?php require __DIR__.'/class-editor.php'; ?>
 <?php echo '</div>'; return; endif; ?>
 <?php if($id&&isset($_GET['attendance'])): require __DIR__.'/attendance-view.php'; echo '</div>'; return; endif; ?>
 <?php if($admin && $tab==='class-teachers'): ?><section class="sn-student-card"><h2>مدیریت استادان</h2><a class="sn-student-button" href="<?php echo esc_url(admin_url('user-new.php')); ?>">افزودن استاد (کاربران وردپرس)</a><?php foreach(get_users(['role'=>'spinach_teacher','orderby'=>'display_name']) as $u): ?><p class="sn-workspace-record"><?php echo esc_html($u->display_name); ?> — <?php echo count(array_filter($classes,function($c)use($u){return (int)get_post_meta($c->ID,'_sn_oc_teacher',true)===$u->ID;})); ?> کلاس <a href="<?php echo esc_url(get_edit_user_link($u->ID)); ?>">ویرایش حساب</a></p><?php endforeach; ?></section><?php elseif($admin && in_array($tab,['class-members','class-attendance'],true)): ?><section class="sn-student-card"><h2><?php echo $tab==='class-members'?'انتخاب کلاس برای تخصیص':'انتخاب کلاس برای حضور و غیاب'; ?></h2><?php foreach($classes as $c): ?><p><a class="sn-student-button" href="<?php echo esc_url(add_query_arg($tab==='class-members'?['edit_class'=>$c->ID]:['class_id'=>$c->ID,'attendance'=>1],$base)); ?>"><?php echo esc_html($c->post_title); ?></a></p><?php endforeach; ?></section><?php endif; ?>
 <?php if($admin): ?>
 <section class="sn-student-card sn-class-list"><header class="sn-class-list-header"><h2><?php echo esc_html(['class-members'=>'تخصیص دانش‌آموزان','class-attendance'=>'گزارش حضور و غیاب'][$tab]??'فهرست کلاس‌های آنلاین'); ?></h2>
 <a class="sn-workspace-primary" href="<?php echo esc_url(spinach_system_panel_url('class-new')); ?>">＋ تعریف کلاس جدید</a>
+<select data-sn-class-teacher aria-label="فیلتر استاد">
+    <option value="">همهٔ استادان</option>
+    <?php foreach (get_users(['role'=>'spinach_teacher','orderby'=>'display_name']) as $person): ?>
+        <option value="<?php echo esc_attr($person->ID); ?>"><?php echo esc_html($person->display_name); ?></option>
+    <?php endforeach; ?>
+</select>
 <select data-sn-class-state aria-label="وضعیت کلاس"><option value="">همه وضعیت‌ها</option><option value="on">فعال</option><option value="off">غیرفعال</option><option value="pending">در انتظار تأیید</option></select><label>جستجوی کلاس <input type="search" data-sn-class-filter placeholder="عنوان، استاد، درس یا پایه"></label></header>
 <div class="sn-class-table-scroll" tabindex="0" role="region" aria-label="جدول کلاس‌ها"><table class="sn-class-table"><thead><tr><th>عنوان کلاس</th><th>پایه و درس</th><th>استاد</th><th>زمان شروع</th><th>دانش‌آموزان</th><th>وضعیت</th><th>عملیات</th></tr></thead><tbody>
 <?php foreach($classes as $c): $cid=$c->ID;$on=(bool)get_post_meta($cid,'_sn_oc_active',true); ?>
-<tr data-sn-class-row data-state="<?php echo sn_oc_pending($cid)?'pending':($on?'on':'off'); ?>"><td><strong><?php echo esc_html($c->post_title); ?></strong></td><td><?php echo esc_html(implode(' · ',array_filter([get_post_meta($cid,'_sn_oc_grade',true),get_post_meta($cid,'_sn_oc_subject',true)]))); ?></td><td><?php echo esc_html(get_post_meta($cid,'spinach_class_teacher',true)); ?></td><td><?php echo esc_html(get_post_meta($cid,'spinach_class_start',true)?:'تعیین نشده'); ?></td><td><?php echo esc_html(number_format_i18n(count(sn_oc_members($cid)))); ?></td><td><span class="sn-oc-state <?php echo $on?'on':''; ?>"><?php echo sn_oc_pending($cid)?'در انتظار تأیید':($on?'فعال':'غیرفعال'); ?></span></td><td><div class="sn-class-actions">
-<a class="sn-student-button" href="<?php echo esc_url(add_query_arg('edit_class',$cid,$base)); ?>">ویرایش و تخصیص</a>
+<tr data-sn-class-row data-teacher="<?php echo esc_attr(get_post_meta($cid,'_sn_oc_teacher',true)); ?>" data-state="<?php echo sn_oc_pending($cid)?'pending':($on?'on':'off'); ?>"><td><strong><?php echo esc_html($c->post_title); ?></strong></td><td><?php echo esc_html(implode(' · ',array_filter([get_post_meta($cid,'_sn_oc_grade',true),get_post_meta($cid,'_sn_oc_subject',true)]))); ?></td><td><span class="sn-class-instructor"><?php
+$teacher_id = absint(get_post_meta($cid,'_sn_oc_teacher',true));
+if ($teacher_id) echo get_avatar($teacher_id,34);
+echo esc_html(get_post_meta($cid,'spinach_class_teacher',true)); ?></span></td><td><?php echo esc_html(str_replace('T',' ',get_post_meta($cid,'spinach_class_start',true)?:'تعیین نشده')); ?></td><td><?php echo esc_html(number_format_i18n(count(sn_oc_members($cid)))); ?></td><td><span class="sn-oc-state <?php echo $on?'on':''; ?>"><?php echo sn_oc_pending($cid)?'در انتظار تأیید':($on?'فعال':'غیرفعال'); ?></span></td><td><div class="sn-class-actions">
+<a class="sn-student-button" href="<?php echo esc_url(add_query_arg('edit_class',$cid,$base)); ?>"><?php spinach_system_admin_icon('edit'); ?> ویرایش و تخصیص</a>
 <a class="sn-student-button" href="<?php echo esc_url(add_query_arg(['class_id'=>$cid,'attendance'=>1],$base)); ?>">حضور و غیاب</a>
 <?php if(!sn_oc_pending($cid)): sn_oc_form('sn_oc_toggle',$cid); ?><button class="sn-student-button"><?php echo $on?'پایان دسترسی':'فعال‌سازی ورود'; ?></button></form>
 <?php sn_oc_form('sn_oc_join',$cid); ?><button class="sn-oc-join">ورود</button></form><?php endif; ?></div></td></tr>
 <?php endforeach; ?></tbody></table></div><p data-sn-class-empty hidden>کلاسی با این عبارت پیدا نشد.</p></section>
 <?php else: ?>
-<div class="sn-oc-grid sn-oc-student-grid"><?php foreach($classes as $c): $cid=$c->ID;$on=(bool)get_post_meta($cid,'_sn_oc_active',true); ?><article class="sn-student-card sn-oc-card"><header><span class="sn-oc-icon"><?php spinach_system_admin_icon('book'); ?></span><span class="sn-oc-state <?php echo $on?'on':''; ?>"><?php echo sn_oc_pending($cid)?'در انتظار تأیید':($on?'فعال':'غیرفعال'); ?></span></header><h2><?php echo esc_html($c->post_title); ?></h2><p>استاد: <?php echo esc_html(get_post_meta($cid,'spinach_class_teacher',true)); ?></p><?php if($start=get_post_meta($cid,'spinach_class_start',true)): ?><p>زمان شروع: <?php echo esc_html(str_replace('T',' ',$start)); ?></p><?php endif; ?><p><?php echo esc_html(get_post_meta($cid,'_sn_oc_subject',true).' · '.get_post_meta($cid,'_sn_oc_grade',true)); ?></p><?php if($admin||$teacher): ?><p><?php echo count(sn_oc_members($cid)); ?> دانش‌آموز</p><?php if($admin): ?><a class="sn-student-button" href="<?php echo esc_url(add_query_arg('edit_class',$cid,$base)); ?>">ویرایش و تخصیص دانش‌آموزان</a><?php endif; ?><?php if(!sn_oc_pending($cid)): sn_oc_form('sn_oc_toggle',$cid); ?><button class="sn-student-button"><?php echo $on?'پایان دسترسی':'فعال‌سازی ورود'; ?></button></form>
+<div class="sn-oc-grid sn-oc-student-grid"><?php foreach($classes as $c): $cid=$c->ID;$on=(bool)get_post_meta($cid,'_sn_oc_active',true); ?><?php
+$subject = get_post_meta($cid,'_sn_oc_subject',true);
+$grade = get_post_meta($cid,'_sn_oc_grade',true);
+$symbol = 'book';
+foreach (['زیست'=>'dna','شیمی'=>'flask','ریاضی'=>'calculator','فیزیک'=>'atom'] as $word=>$glyph) {
+    if (strpos($subject.' '.$c->post_title,$word)!==false) { $symbol=$glyph; break; }
+}
+?>
+<article class="sn-student-card sn-oc-card">
+    <header class="sn-live-heading">
+        <span class="sn-oc-icon"><?php spinach_system_admin_icon($symbol); ?></span>
+        <div>
+            <h2><?php echo esc_html($c->post_title); ?></h2>
+            <p><?php echo esc_html(get_post_meta($cid,'spinach_class_teacher',true)); ?></p>
+        </div>
+        <span class="sn-oc-state <?php echo $on?'on':''; ?>"><?php echo sn_oc_pending($cid)?'در انتظار تأیید':($on?'فعال':'غیرفعال'); ?></span>
+    </header>
+    <p class="sn-live-time">
+        <?php if ($start=get_post_meta($cid,'spinach_class_start',true)): ?>
+            <?php spinach_system_admin_icon('calendar-alt'); ?> <?php echo esc_html(str_replace('T',' ',$start)); ?>
+        <?php endif; ?>
+        <?php echo esc_html(implode(' · ',array_filter([$subject,$grade]))); ?>
+    </p>
+<?php if($admin||$teacher): ?><p><?php echo count(sn_oc_members($cid)); ?> دانش‌آموز</p><?php if($admin): ?><a class="sn-student-button" href="<?php echo esc_url(add_query_arg('edit_class',$cid,$base)); ?>">ویرایش و تخصیص دانش‌آموزان</a><?php endif; ?><?php if(!sn_oc_pending($cid)): sn_oc_form('sn_oc_toggle',$cid); ?><button class="sn-student-button"><?php echo $on?'پایان دسترسی':'فعال‌سازی ورود'; ?></button></form>
 <?php elseif($teacher): sn_oc_form('sn_oc_approve',$cid); ?><button class="sn-workspace-primary">تأیید کلاس</button></form><?php endif; ?>
 <a class="sn-student-button" href="<?php echo esc_url(add_query_arg(['class_id'=>$cid,'attendance'=>1],$base)); ?>">حضور و غیاب</a><?php endif; ?><?php if(!sn_oc_pending($cid)&&($on||$admin||$teacher)): sn_oc_form('sn_oc_join',$cid); ?><button class="sn-oc-join"><?php spinach_system_admin_icon('play'); ?> ورود به کلاس آنلاین</button></form><?php else: ?><p class="sn-oc-locked"><?php spinach_system_admin_icon('lock'); ?> کلاس هنوز فعال نیست</p><?php endif; ?><?php if(!$admin&&!$teacher): ?><details><summary>سوابق حضور من</summary><?php foreach(get_post_meta($cid) as $key=>$val): if(!preg_match('/^_sn_oc_att_(\d+)$/D',$key,$m))continue;$r=sn_oc_record($cid,(int)$m[1]);$s=$r['rows'][get_current_user_id()]??'';if($s): ?><p><?php echo esc_html('جلسه '.$m[1].' · '.($r['date']??'').' · '.(sn_oc_statuses()[$s]??'')); ?></p><?php endif; endforeach; ?></details><?php endif; ?></article><?php endforeach; ?></div><?php endif; ?>
 <?php if(!$classes): ?><p><?php echo $admin?'هنوز کلاسی تعریف نشده است.':'هنوز کلاسی برای شما اختصاص داده نشده است.'; ?></p><?php endif; ?></div>
