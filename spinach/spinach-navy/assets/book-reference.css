@@ -1,4 +1,7 @@
 /* Book purchase 02: canonical book-only rules, replacing accumulated book overrides. */
+@media (min-width: 1024px) {
+  .sn-content.sn-commerce:has(.sn-book-detail) {padding-top:9px}
+}
 .sn-book-detail {
   --sn-book-ink: #102238;
   --sn-book-line: #c1d1df;
@@ -6,7 +9,7 @@
   --sn-book-panel: #eff5fa;
   color: var(--sn-book-ink);
   display: grid;
-  max-width: 1080px;
+  max-width: 1056px;
   margin-inline: auto;
   overflow-wrap: anywhere;
   direction: rtl;
@@ -919,6 +922,7 @@
   margin-bottom: 0;
 }
 .sn-book-detail .sn-product-hero {
+  margin-inline:clamp(0px,1.45vw,17px);
   gap: clamp(16px, 2vw, 24px);
 }
 .sn-book-detail .sn-product-summary h1 {
@@ -947,7 +951,7 @@
   color: #e9aa17;
 }
 .sn-book-detail .sn-product-features {
-  margin: 5px 0 9px;
+  margin: 4px 0 6px;
 }
 .sn-book-detail .sn-product-features li {
   font-size: clamp(13px, 1.22vw, 15px);
@@ -961,7 +965,7 @@
   margin: 2px 0 0;
 }
 .sn-book-detail .sn-book-cover-stage {
-  min-height: clamp(210px, 22.3vw, 260px);
+  min-height: clamp(206px, 20.9vw, 244px);
   padding: 0 16px;
 }
 .sn-book-detail .sn-book-cover-stage::before {
@@ -982,7 +986,7 @@
   transform: rotate(-5deg);
 }
 .sn-book-detail .sn-book-cover-stage [data-sn-product-image] {
-  height: clamp(198px, 21vw, 253px);
+  height: clamp(198px, 20vw, 237px);
   filter: drop-shadow(7px 8px 6px #142a3948);
 }
 .sn-book-detail .sn-book-gallery {
@@ -1004,8 +1008,8 @@
   box-shadow: 0 2px 4px #142b421a;
 }
 .sn-book-detail .sn-product-buy {
-  gap: 7px;
-  padding: 9px;
+  gap: 5px;
+  padding: 6px 9px;
   border-radius: 12px;
   box-shadow: 0 2px 6px #142b4210;
 }
@@ -1050,7 +1054,7 @@
   font-size: 12px;
 }
 .sn-book-detail .sn-book-samples {
-  padding: 10px;
+  padding: 4px 10px;
   gap: 10px;
   border-radius: 13px;
 }
@@ -1075,7 +1079,7 @@
   line-height: 1.55;
 }
 .sn-book-detail .sn-book-reader-pages figure {
-  aspect-ratio: 1.18;
+  aspect-ratio: 1.39;
   padding: 3px;
   border-radius: 9px;
 }

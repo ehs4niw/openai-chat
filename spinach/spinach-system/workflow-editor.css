@@ -946,7 +946,7 @@
   pointer-events: none;
 }
 .sn-book-media-stage .sn-reader-spread img {
-  height: clamp(210px, 22vw, 380px);
+  height: clamp(210px, 18.8vw, 350px);
   padding: 3px;
   object-fit: contain;
   background: #fffefa;

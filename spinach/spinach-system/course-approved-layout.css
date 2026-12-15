@@ -1620,8 +1620,19 @@
 }
 /* Second comparison pass: reserve independent header columns and compact checklist. */
 @media (min-width: 1051px) {
+  .sn-course-design-three .sn-detail-cover.sn-course-reference {
+    min-height: clamp(320px,24.48vw,376px);
+    padding: 17px 20px;
+    grid-template-columns: minmax(0,36%) minmax(0,1fr);
+    align-items: start;
+  }
+  .sn-course-design-three .sn-detail-cover.sn-course-reference .sn-detail-cover-photo {
+    aspect-ratio: 1.32;
+  }
+  .sn-course-design-three .sn-course-facts {min-height:clamp(300px,22.92vw,352px)}
+  .sn-course-design-three .sn-course-main {gap:16px}
   .sn-course-design-three .sn-detail-title-copy h1 {
-    max-width: 480px;
+    max-width: 475px;
     font-size: clamp(30px, 2.4vw, 36px);
   }
   .sn-course-design-three .sn-detail-action .sn-detail-secondary {
@@ -1854,10 +1865,10 @@
     height: 31px;
   }
   body.sn-panel-learning .sn-student-main:has(.sn-learning-design-five) {
-    padding-top: 14px;
+    padding: 10px 16px 14px;
   }
   .sn-learning-layout.sn-learning-design-five {
-    gap: 7px;
+    gap: 8px;
   }
   .sn-learning-design-five .sn-course-heading h2 {
     font-size: 18px;
@@ -1875,8 +1886,11 @@
     padding-block: 3px;
     line-height: 1.45;
   }
+  .sn-learning-design-five .sn-learning-chapters details summary {
+    padding-block: 3px;
+  }
   .sn-learning-design-five .sn-learning-chapters details {
-    margin-block: 2px;
+    margin-block: 1px;
   }
   .sn-learning-design-five .sn-learning-progress {
     display: grid;

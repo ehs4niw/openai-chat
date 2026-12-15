@@ -9,7 +9,7 @@
   --card: #f4f8fd;
   --gutter: 12px;
   direction: rtl;
-  padding-block: 16px;
+  padding-block: 18px;
   color: #0d1b30;
   line-height: 1.55;
   font-size: 16px;
@@ -17,7 +17,7 @@
 .sn-store .sn-shop-banner {
   display: block;
   min-height: 140px;
-  margin: 0 0 18px;
+  margin: 0 0 20px;
   padding: 20px 32px;
   background:
     linear-gradient(90deg, transparent 34%, #102b49 49%, #0a1d37 86%),
@@ -57,8 +57,8 @@
 }
 .sn-store-layout {
   display: grid;
-  grid-template-columns: minmax(230px, 20.5%) minmax(0, 1fr);
-  gap: 20px;
+  grid-template-columns: minmax(230px, 20.34%) minmax(0, 1fr);
+  gap: 18px;
   align-items: start;
 }
 .sn-store-layout > section,
@@ -187,7 +187,7 @@
 }
 .sn-store-toolbar {
   justify-content: space-between;
-  margin-bottom: 20px;
+  margin-bottom: 26px;
   font-size: 15px;
   font-weight: 600;
 }
@@ -221,6 +221,9 @@
   border-radius: 18px;
   background: var(--card);
   box-shadow: 0 6px 16px #173a6021;
+}
+@media (min-width: 1200px) {
+  .sn-store .sn-listing-card { min-height: clamp(510px,39vw,565px); }
 }
 .sn-store .sn-listing-cover {
   position: relative;
