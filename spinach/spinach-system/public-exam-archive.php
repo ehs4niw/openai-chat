@@ -1,6 +1,7 @@
 <?php
 defined('ABSPATH') || exit;
-$archive_url = function_exists('sn_url') ? sn_url('mock-exams') : spinach_system_panel_url('mock-archive');
+$panel_archive = ($_GET['spinach_panel'] ?? '') === '1' || !function_exists('sn_url');
+$archive_url = $panel_archive ? spinach_system_panel_url('mock-archive') : sn_url('mock-exams');
 ?>
     <?php
     $source = isset($_GET['source']) && is_string($_GET['source']) ? sanitize_title(wp_unslash($_GET['source'])) : '';
@@ -33,7 +34,7 @@ $archive_url = function_exists('sn_url') ? sn_url('mock-exams') : spinach_system
     </nav>
     <section class="sn-student-card">
         <form class="sn-workspace-filter" method="get" action="<?php echo esc_url(home_url('/')); ?>">
-            <?php if (function_exists('sn_url')) : ?>
+            <?php if (!$panel_archive) : ?>
                 <input type="hidden" name="spinach_view" value="mock-exams">
             <?php else : ?>
                 <input type="hidden" name="spinach_panel" value="1"><input type="hidden" name="sn_tab" value="mock-archive">
@@ -44,10 +45,21 @@ $archive_url = function_exists('sn_url') ? sn_url('mock-exams') : spinach_system
     </section>
     <?php if (!$archive->posts) : ?><section class="sn-student-card"><p class="sn-student-empty">آزمون منتشرشده‌ای برای نمایش پیدا نشد.</p></section><?php endif; ?>
     <?php foreach ($archive->posts as $exam) : ?>
-        <details class="sn-student-card sn-workspace-record sn-archive-record"><summary><span class="sn-archive-exam-title"><?php spinach_system_admin_icon('clipboard'); ?> <?php echo esc_html($exam->post_title); ?><small><?php echo esc_html(get_the_date('j F Y', $exam)); ?></small></span><span class="sn-archive-tags"><?php foreach(['sn_exam_grade'=>'پایه','sn_exam_year'=>'سال','sn_exam_count'=>'سؤال','sn_exam_minutes'=>'دقیقه'] as $meta=>$caption): $v=get_post_meta($exam->ID,$meta,true); if($v!==''): ?><span><?php echo esc_html($v.' '.$caption); ?></span><?php endif; endforeach; ?></span><span class="sn-student-button">دفترچه و پاسخ‌نامه</span></summary>
-            <?php echo wp_kses_post(wpautop($exam->post_content)); ?>
+        <article class="sn-student-card sn-archive-row">
+            <header>
+                <?php spinach_system_admin_icon('clipboard'); ?>
+                <div><h2><?php echo esc_html($exam->post_title); ?></h2>
+                    <time><?php echo esc_html(get_the_date('j F Y',$exam)); ?></time>
+                    <?php foreach (['sn_exam_grade'=>'پایه','sn_exam_year'=>'سال','sn_exam_count'=>'سؤال','sn_exam_minutes'=>'دقیقه'] as $meta=>$caption):
+                        $v = get_post_meta($exam->ID,$meta,true);
+                        if ($v!==''): ?><small><?php echo esc_html($v.' '.$caption); ?></small><?php endif; endforeach; ?>
+                </div>
+            </header>
             <div class="sn-workspace-nav"><?php $row = $exam; require __DIR__ . '/simulator-links.php'; ?></div>
-        </details>
+            <?php if (trim($exam->post_content)!==''): ?>
+                <details><summary>توضیحات آزمون</summary><?php echo wp_kses_post(wpautop($exam->post_content)); ?></details>
+            <?php endif; ?>
+        </article>
     <?php endforeach; ?>
     <nav class="sn-workspace-nav" aria-label="صفحه‌های آزمون‌ها">
         <?php if ($page > 1) : ?><a class="sn-student-button" href="<?php echo esc_url(add_query_arg(['sn_page' => $page - 1, 'source' => $source, 'exam_search' => $search], $archive_url)); ?>">قبلی</a><?php endif; ?>

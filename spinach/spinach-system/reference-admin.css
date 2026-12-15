@@ -82,3 +82,9 @@
  .sn-class-table td:last-child{grid-column:1/-1}
  .sn-class-table td:nth-child(5):before{content:'دانش‌آموزان '}.sn-class-table td:nth-child(3):before{content:'استاد '}
 }
+.sn-panel-live .sn-oc-student-grid .sn-oc-card{padding:20px;position:relative;gap:6px}
+.sn-panel-live .sn-oc-card header{display:flex;justify-content:space-between;align-items:center}
+.sn-panel-live .sn-oc-card p{margin:1px 0;line-height:1.55}
+.sn-panel-live .sn-oc-card .sn-oc-state{padding:5px 14px;align-self:start;font-weight:800}
+.sn-panel-live .sn-oc-card .sn-oc-join,.sn-panel-live .sn-oc-card .sn-oc-locked{margin:6px 0;border-radius:10px}
+@media(min-width:1080px){.sn-panel-live .sn-oc-student-grid .sn-oc-card h2{margin:-60px 72px 0 110px;line-height:1.5}.sn-panel-live .sn-oc-card h2+p{margin-inline-start:72px;min-height:31px}}

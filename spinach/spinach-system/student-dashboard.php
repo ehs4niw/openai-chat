@@ -17,6 +17,7 @@ if ($dashboard) {
         $id = $course->get_id();
         $lesson = get_user_meta($user->ID, 'spinach_course_last_' . $id, true);
         if ($lesson && isset(spinach_catalog_lessons($course)[$lesson]) && (!$resume || $id === $last_course)) {
+            $resume_label = $course->get_name().' · '.spinach_catalog_lessons($course)[$lesson]['title'];
             $resume = add_query_arg(['course' => $id, 'lesson' => $lesson], spinach_system_panel_url('learning'));
         }
     }
@@ -58,12 +59,36 @@ if (isset($shortcuts['library']) && function_exists('sn_url')) {
             <div><h1>سلام <?php echo esc_html($user->first_name ?: $user->display_name); ?>!</h1><p>برنامه و مطالعه‌ات را از همین‌جا دنبال کن.</p></div>
             <time datetime="<?php echo esc_attr(wp_date('Y-m-d')); ?>"><?php spinach_system_admin_icon('calendar-alt'); ?> <?php echo esc_html(wp_date('l j F Y')); ?></time>
         </header>
+        <?php if ($dashboard_layout==='student') :
+            $completed = $enrolled = 0;
+            $course_progress = [];
+            foreach ($courses as $item) {
+                $course_lessons = spinach_catalog_lessons($item);
+                $finished = 0;
+                foreach ($course_lessons as $lesson_key=>$row) {
+                    $finished += (bool) get_user_meta($user->ID,'spinach_lesson_done_'.$item->get_id().'_'.$lesson_key,true);
+                }
+                $enrolled += count($course_lessons);
+                $completed += $finished;
+                $course_progress[$item->get_id()] = round(100*$finished/max(1,count($course_lessons)));
+            }
+            $ratio = round(100*$completed/max(1,$enrolled));
+            ?>
+            <div class="sn-progress-overview">
+                <?php require __DIR__.'/student-courses.php'; ?>
+                <section class="sn-student-card">
+                    <h2><?php spinach_system_admin_icon('chart'); ?> پیشرفت یادگیری</h2>
+                    <div class="sn-dashboard-progress"><span class="sn-analysis-ring" style="--sn-score:<?php echo esc_attr($ratio); ?>%"><?php echo esc_html($enrolled ? number_format_i18n($ratio).'٪' : '—'); ?></span>
+                    <div>دوره‌های من <b><?php echo esc_html(number_format_i18n(count($courses))); ?></b><br>جلسات تکمیل‌شده <b><?php echo esc_html(number_format_i18n($completed).' از '.number_format_i18n($enrolled)); ?></b></div></div>
+                </section>
+            </div>
+        <?php endif; ?>
         <div class="sn-student-workspace">
             <div class="sn-student-core">
                 <div class="sn-student-row">
                     <section class="sn-student-card sn-student-last" aria-labelledby="sn-student-last-title">
                         <h2 id="sn-student-last-title"><?php spinach_system_admin_icon('play'); ?> ادامهٔ آخرین درس</h2>
-                        <?php if (!$resume) : ?><p>هنوز آخرین درس برای این حساب ثبت نشده است.</p><?php endif; ?>
+                        <?php if ($resume): ?><p><?php echo esc_html($resume_label); ?></p><?php else: ?><p>هنوز آخرین درس برای این حساب ثبت نشده است.</p><?php endif; ?>
                         <a class="sn-student-button" href="<?php echo esc_url($resume ?: $links['courses'][0]); ?>"><?php echo $resume ? 'ادامهٔ مطالعه' : 'دوره‌های من'; ?></a>
                     </section>
                     <section class="sn-student-card sn-student-exam">
@@ -104,7 +129,19 @@ if (isset($shortcuts['library']) && function_exists('sn_url')) {
                     </section>
                     <section class="sn-student-card">
                         <h2><?php spinach_system_admin_icon('clipboard'); ?> عملکرد دروس</h2>
-                        <p class="sn-student-empty">پس از انتشار نتیجهٔ آزمون، عملکرد درس‌ها اینجا نمایش داده می‌شود.</p>
+                        <?php
+                        $recent_scores = [];
+                        foreach (get_posts(['post_type'=>'spinach_attempt','author'=>$user->ID,'post_status'=>'private','numberposts'=>15]) as $attempt) {
+                            $r = get_post_meta($attempt->ID,'_sn_quiz_result',true);
+                            if (!is_array($r) || !empty($r['expired']) || isset($recent_scores[$attempt->post_title])) continue;
+                            $count = (int)($r['correct']??0)+(int)($r['wrong']??0)+(int)($r['blank']??0);
+                            if ($count) $recent_scores[$attempt->post_title] = round(100*$r['correct']/$count);
+                            if (count($recent_scores)>=3) break;
+                        }
+                        if (!$recent_scores): ?><p class="sn-student-empty">هنوز نتیجه‌ای ثبت نشده است.</p><?php endif; ?>
+                        <?php foreach ($recent_scores as $subject=>$score): ?>
+                            <p class="sn-family-line"><?php echo esc_html($subject); ?><b><?php echo esc_html(number_format_i18n($score)); ?>٪</b></p>
+                        <?php endforeach; ?>
                         <?php if (function_exists('sn_url')) : ?><a class="sn-student-button" href="<?php echo esc_url($links['reports'][0]); ?>">کارنامه و تحلیل</a><?php endif; ?>
                     </section>
                 </div>
@@ -125,19 +162,7 @@ if (isset($shortcuts['library']) && function_exists('sn_url')) {
             </div>
         </div>
         <div class="sn-student-bottom">
-            <section class="sn-student-card" id="sn-student-courses">
-                <h2><?php spinach_system_admin_icon('archive'); ?> دوره‌های خریداری‌شده</h2>
-                <?php if ($courses) : ?>
-                    <div class="sn-student-course-list">
-                        <?php foreach ($courses as $course) : ?>
-                            <a href="<?php echo esc_url(add_query_arg('course', $course->get_id(), spinach_system_panel_url('learning'))); ?>">
-                                <?php echo wp_kses_post($course->get_image('woocommerce_thumbnail')); ?>
-                                <strong><?php echo esc_html($course->get_name()); ?></strong>
-                            </a>
-                        <?php endforeach; ?>
-                    </div>
-                <?php else : ?><p class="sn-student-empty">دوره‌ای برای نمایش در خریدهای این حساب پیدا نشد.</p><?php endif; ?>
-            </section>
+            <?php if ($dashboard_layout!=='student') require __DIR__.'/student-courses.php'; ?>
             <section class="sn-student-card sn-student-library">
                 <h2><?php spinach_system_admin_icon('book'); ?> کتاب‌خوان و منابع درسی</h2>
                 <p>جزوه‌ها، کتاب‌خوان و آموزش‌های رایگان را ببین.</p>

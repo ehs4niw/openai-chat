@@ -5,7 +5,7 @@
 .sn-store{--edge:#ccdbea;--card:#f4f8fd;--gutter:12px;direction:rtl;padding-block:16px;color:#0d1b30;line-height:1.55;font-size:16px}
 .sn-store .sn-shop-banner{
  display:block;min-height:140px;margin:0 0 18px;padding:20px 32px;
- background:var(--shop-image) left center/auto 100% no-repeat,linear-gradient(110deg,#113961,#0a1d37 68%);
+ background:linear-gradient(90deg,transparent 34%,#102b49 49%,#0a1d37 86%),var(--shop-image) left center/auto 100% no-repeat,#102b49;
  border-radius:20px;overflow:hidden;color:white
 }
 .sn-store .sn-shop-banner-icon{float:right;margin-inline:0 26px;width:100px;height:100px;display:grid;place-items:center;background:#24456878;border:1px solid #ffffff20;border-radius:24px}
@@ -66,7 +66,7 @@
  .sn-store-layout{gap:12px;grid-template-columns:215px minmax(0,1fr)}
  .sn-store .sn-store-tabs a{padding:6px 9px}
  .sn-store-tabs{gap:7px}
- .sn-store .sn-shop-banner{background-size:50% 100%,cover}
+ .sn-store .sn-shop-banner{background-size:cover,50% 100%}
 }
 @media(max-width:850px){
  .sn-site .sn-frame.sn-store{width:calc(100% - 20px)}
