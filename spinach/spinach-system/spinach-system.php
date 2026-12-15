@@ -205,7 +205,7 @@ add_action('template_redirect', function () {
         wp_safe_redirect(add_query_arg('sn_dashboard_layout', $view, spinach_system_panel_url())); exit;
     }
     if ($panel === 'advisor' && $view === 'advisor-requests') {
-        wp_safe_redirect(spinach_system_panel_url() . '#advisor-requests'); exit;
+        wp_safe_redirect(add_query_arg('sn_section','requests',spinach_system_panel_url())); exit;
     }
     if ($view === $panel) {
         wp_safe_redirect(spinach_system_panel_url());

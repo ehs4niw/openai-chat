@@ -23,7 +23,9 @@ $user = wp_get_current_user();
         <?php
         $links = ['dashboard' => [spinach_system_panel_url(), 'laptop', 'پیشخوان']];
         if ($panel === 'parent') {
-            $links['report'] = ['#spinach-student-report', 'list', 'گزارش مطالعه'];
+            $links['report'] = ['#sn-family-week', 'list', 'گزارش مطالعه'];
+            $links['results'] = ['#sn-family-results', 'clipboard', 'نتایج آزمون‌ها'];
+            $links['plan'] = ['#sn-family-plan', 'calendar-alt', 'برنامهٔ هفتگی'];
         }
         require __DIR__ . '/workspace-menu.php';
         ?>
@@ -79,9 +81,7 @@ $user = wp_get_current_user();
         <?php elseif (in_array($panel, ['parent', 'advisor'], true)) :
             $students = get_users(['role' => 'spinach_student', 'meta_key' => 'spinach_' . $panel . '_id', 'meta_value' => get_current_user_id()]);
             ?>
-            <div class="sn-parent-kpis"><?php $parent_total=0;$parent_today=0;foreach($students as $student){$week=spinach_system_study_days($student->ID);$parent_total+=array_sum($week);$parent_today+=(int)reset($week);}foreach(['دانش‌آموزان مرتبط'=>count($students),'مطالعهٔ امروز (دقیقه)'=>$parent_today,'مطالعهٔ هفتگی (دقیقه)'=>$parent_total] as $label=>$value):?><section class="sn-student-card"><p><?php echo esc_html($label);?></p><strong><?php echo esc_html(number_format_i18n($value));?></strong></section><?php endforeach;?></div>
-            <section id="spinach-student-report"><h2>گزارش مطالعهٔ دانش‌آموزان</h2><?php if(!$students):?><p class="sn-student-empty">مدیر سامانه هنوز دانش‌آموزی به این حساب متصل نکرده است.</p><?php endif;?>
-            <div class="sn-parent-grid"><?php foreach($students as $student):$week=spinach_system_study_days($student->ID);$max=max(1,max($week));?><article class="sn-student-card"><header class="sn-parent-profile"><?php echo get_avatar($student->ID,48);?><div><h2><?php echo esc_html($student->display_name);?></h2><p>مجموع مطالعه: <?php echo esc_html(number_format_i18n(array_sum($week)));?> دقیقه</p></div></header><div class="sn-student-chart" aria-label="مطالعه هفتگی"><?php foreach(array_reverse($week,true) as $date=>$minutes):?><div><span><?php echo esc_html(number_format_i18n($minutes));?></span><i style="--level:<?php echo esc_attr(round(100*$minutes/$max));?>%"></i><time><?php echo esc_html(wp_date('D',strtotime($date.'T12:00:00+00:00')));?></time></div><?php endforeach;?></div><details><summary>جزئیات مطالعه</summary><?php spinach_system_study_history($week);?></details></article><?php endforeach;?></div></section>
+            <?php require __DIR__.'/parent-report.php'; ?>
         <?php else : ?>
             <p>هنوز نقشی برای حساب شما تعیین نشده است. برای فعال‌شدن پنل با مدیر سایت تماس بگیرید.</p>
         <?php endif; ?>

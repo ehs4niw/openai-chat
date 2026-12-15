@@ -58,10 +58,13 @@ foreach ($sessions as $session) {
 }
 $progress = $tasks ? round(100 * $done / $tasks) : null;
 $locale_status = spinach_system_advice_statuses();
-$tab = 'advisor-overview';
+$request_view = isset($_GET['request_page']) || isset($_GET['request_state']) || ($_GET['sn_section'] ?? '') === 'requests';
+$tab = $request_view ? 'advisor-requests' : 'advisor-overview';
+$overview_url = $manager ? add_query_arg('advisor_id', $advisor_id, spinach_system_panel_url('advisor-overview')) : spinach_system_advisor_url();
+$request_url = add_query_arg('sn_section','requests',$overview_url);
 $links = [
     'advisor-overview' => [spinach_system_advisor_url(), 'laptop', 'داشبورد'],
-    'advisor-requests' => ['#advisor-requests', 'calendar-alt', 'درخواست‌های معارفه'],
+    'advisor-requests' => [$request_url, 'calendar-alt', 'درخواست‌های معارفه'],
     'advisor-students' => ['#advisor-students', 'groups', 'دانش‌آموزان من'],
     'advisor-plan' => ['#advisor-study', 'list', 'برنامه و گزارش مطالعه'],
     'advisor-sessions' => ['#advisor-sessions', 'video-alt3', 'جلسات مشاوره'],
@@ -79,15 +82,15 @@ $links = [
 <?php require __DIR__ . '/panel-header.php'; ?>
 <div class="sn-student-layout">
     <aside class="sn-student-sidebar"><?php require __DIR__ . '/workspace-menu.php'; ?></aside>
-    <main class="sn-student-main sn-advisor-main">
+    <main class="sn-student-main sn-advisor-main <?php if ($request_view) echo 'sn-request-view'; ?>">
         <header class="sn-advisor-heading">
-            <div><h1>داشبورد مشاور</h1><?php if ($advisor) : ?><p><?php echo esc_html($advisor->display_name); ?></p><?php endif; ?></div>
+            <div><h1><?php echo $request_view ? 'درخواست‌های جلسهٔ معارفه' : 'داشبورد مشاور'; ?></h1><?php if ($advisor) : ?><p><?php echo esc_html($advisor->display_name); ?></p><?php endif; ?></div>
             <time datetime="<?php echo esc_attr($today); ?>"><?php spinach_system_admin_icon('calendar-alt'); ?> <?php echo esc_html(wp_date('l j F Y')); ?></time>
         </header>
         <?php if ($manager) : ?>
             <section class="sn-student-card sn-advisor-switch"><a class="sn-student-button" href="<?php echo esc_url(spinach_system_panel_url('manage-advisors')); ?>">فهرست مشاوران</a>
                 <form method="get" action="<?php echo esc_url(home_url('/')); ?>">
-                    <input type="hidden" name="spinach_panel" value="1"><input type="hidden" name="sn_tab" value="advisor-overview">
+                    <input type="hidden" name="spinach_panel" value="1"><input type="hidden" name="sn_tab" value="advisor-overview"><input type="hidden" name="sn_section" value="requests">
                     <label for="advisor_id">انتخاب مشاور</label>
                     <?php wp_dropdown_users(['role'=>'spinach_advisor','name'=>'advisor_id','show_option_none'=>'انتخاب کنید','option_none_value'=>0,'selected'=>$advisor_id]); ?>
                     <button class="sn-student-button">نمایش</button>
@@ -116,16 +119,16 @@ $links = [
                     ['calendar-alt', 'انجام برنامهٔ امروز', $progress === null ? '—' : number_format_i18n($progress) . '٪', '#advisor-study'],
                     ['groups', 'دانش‌آموزان مرتبط', number_format_i18n(count($students)), '#advisor-students'],
                     ['video-alt3', 'جلسات امروز', number_format_i18n($today_count), '#advisor-sessions'],
-                    ['comment', 'درخواست‌های در انتظار', number_format_i18n($pending ? $pending->found_posts : 0), '#advisor-requests'],
+                    ['comment', 'درخواست‌های در انتظار', number_format_i18n($pending ? $pending->found_posts : 0), $request_url],
                 ] as [$icon, $label, $value, $anchor]) : ?>
                     <a class="sn-student-card sn-advisor-metric" href="<?php echo esc_url($anchor); ?>"><span><?php spinach_system_admin_icon($icon); ?></span><div><strong><?php echo esc_html($value); ?></strong><small><?php echo esc_html($label); ?></small></div></a>
                 <?php endforeach; ?>
             </div>
-            <div class="sn-advisor-pair">
+            <div class="sn-advisor-pair sn-request-pair">
                 <section class="sn-student-card" id="advisor-requests">
                     <h2><?php spinach_system_admin_icon('comment'); ?> درخواست‌های جلسهٔ معارفه</h2>
                     <form class="sn-admin-filter" method="get" action="<?php echo esc_url(home_url('/')); ?>">
-                        <input type="hidden" name="spinach_panel" value="1"><input type="hidden" name="sn_tab" value="advisor-overview">
+                        <input type="hidden" name="spinach_panel" value="1"><input type="hidden" name="sn_tab" value="advisor-overview"><input type="hidden" name="sn_section" value="requests">
                         <?php if ($manager) : ?><input type="hidden" name="advisor_id" value="<?php echo esc_attr($advisor_id); ?>"><?php endif; ?>
                         <input name="request_name" aria-label="نام دانش‌آموز" placeholder="جست‌وجوی نام دانش‌آموز" value="<?php echo esc_attr($request_search); ?>">
                         <select name="request_state" aria-label="وضعیت درخواست"><option value="">همهٔ درخواست‌ها</option>
@@ -197,7 +200,7 @@ $links = [
                     <?php if ($totals) : ?><?php spinach_system_study_history($totals); ?><?php else : ?><p class="sn-student-empty">گزارشی برای این مشاور وجود ندارد.</p><?php endif; ?>
                 </section>
                 <section class="sn-student-card"><h2>وضعیت برنامهٔ امروز</h2>
-                    <div class="sn-workspace-ring"><?php echo esc_html($progress === null ? '—' : number_format_i18n($progress) . '٪'); ?></div>
+                    <div class="sn-analysis-ring" style="--sn-score:<?php echo esc_attr($progress ?? 0); ?>%"><?php echo esc_html($progress === null ? '—' : number_format_i18n($progress) . '٪'); ?></div>
                     <p class="sn-report-caption"><?php echo esc_html(number_format_i18n($done) . ' از ' . number_format_i18n($tasks) . ' کار انجام شده'); ?></p>
                 </section>
             </div>
