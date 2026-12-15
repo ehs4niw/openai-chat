@@ -31,6 +31,5 @@ add_action('wp_enqueue_scripts', function () {
     if (!spinach_is_course_detail() && !$learning) return;
     wp_enqueue_style('spinach-course-presentation', plugins_url('course-presentation.css', __FILE__), [], '2.24.0');
     wp_enqueue_style('spinach-course-approved', plugins_url('course-approved-layout.css', __FILE__), array_merge(['spinach-course-presentation'], $learning ? ['spinach-workspace','spinach-panel-layout-v22'] : []), '2.24.0');
-    wp_enqueue_style('spinach-course-fidelity', plugins_url('course-fidelity.css', __FILE__), ['spinach-course-approved'], '2.24.0');
     wp_enqueue_script('spinach-course-presentation', plugins_url('course-presentation.js', __FILE__), [], '2.24.0', true);
 });
