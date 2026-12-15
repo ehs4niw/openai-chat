@@ -87,6 +87,15 @@ function spinach_catalog_save_product($product, $tab) {
             spinach_catalog_validate_uploads($field, $limit);
         }
     }
+    $only_media = $tab === 'manage-books' && $product->get_id() && ($_POST['sn_save_media'] ?? '') === '1';
+    if (!$only_media) {
+        spinach_catalog_save_details($product, $tab);
+    }
+    spinach_catalog_save_images($product, $tab);
+    if ($tab === 'manage-courses') spinach_catalog_save_lessons($product);
+}
+
+function spinach_catalog_save_details($product, $tab) {
     if (isset($_POST['sn_editor'])) {
         spinach_catalog_save_editor($product, $tab);
     } elseif ($tab === 'manage-products' && isset($_POST['sn_kind'])) {
@@ -97,6 +106,9 @@ function spinach_catalog_save_product($product, $tab) {
     }
     $product->set_short_description(sanitize_textarea_field(wp_unslash($_POST['sn_summary'] ?? '')));
     $product->update_meta_data('_sn_catalog_features', sanitize_textarea_field(wp_unslash($_POST['sn_features'] ?? '')));
+}
+
+function spinach_catalog_save_images($product, $tab) {
     $cover = spinach_catalog_uploads('sn_cover', 1);
     if ($cover) {
         $product->set_image_id($cover[0]);
@@ -116,7 +128,9 @@ function spinach_catalog_save_product($product, $tab) {
         )) : (isset($_POST['sn_clear_samples']) ? [] : $existing);
         $product->update_meta_data('_sn_book_samples', array_values(array_unique(array_merge($selected, $samples))));
     }
-    if ($tab === 'manage-courses') {
+}
+
+function spinach_catalog_save_lessons($product) {
         $lessons = [];
         $submitted = isset($_POST['sn_lessons']) && is_array($_POST['sn_lessons']) ? wp_unslash($_POST['sn_lessons']) : [];
         $existing = spinach_catalog_lessons($product);
@@ -131,7 +145,6 @@ function spinach_catalog_save_product($product, $tab) {
             }
         }
         $product->update_meta_data('_sn_course_lessons', $lessons);
-    }
 }
 
 function spinach_catalog_student_course($id, $user) {
@@ -211,7 +224,8 @@ function spinach_catalog_save_editor($product, $tab) {
             $product->delete_meta_data('_sn_course_hero');
         }
     }
-    $product->set_catalog_visibility(spinach_catalog_value('text', 'visibility') === 'hidden' ? 'hidden' : 'visible');
+    $visibility = spinach_catalog_value('text', 'visibility');
+    if (in_array($visibility, ['visible','hidden','catalog','search'], true)) $product->set_catalog_visibility($visibility);
     if ($product->is_type('simple')) {
         $sale = wc_format_decimal(spinach_catalog_value('text', 'sale_price'));
         $regular = wc_format_decimal(isset($_POST['price']) && is_string($_POST['price']) ? wp_unslash($_POST['price']) : '');

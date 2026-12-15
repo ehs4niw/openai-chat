@@ -218,6 +218,17 @@ add_action('admin_post_spinach_admin_save', function () {
             if (!$product || !taxonomy_exists('product_cat')) {
                 wp_die('محصول یا ووکامرس در دسترس نیست.', '', ['response' => 400]);
             }
+            if ($save_media && $id) {
+                if ($product->get_meta('_sn_catalog_kind') &&
+                    !in_array($product->get_meta('_sn_catalog_kind'), ['book','digital-book'], true)) {
+                    wp_die('این محصول کتاب نیست.', '', ['response'=>400]);
+                }
+                spinach_catalog_save_product($product, $tab);
+                $product->save();
+                $media = $field('sn_media_tab') === 'gallery' ? 'gallery' : 'samples';
+                wp_safe_redirect(add_query_arg(['edit'=>$id,'sn_media'=>$media], $return).'#sn-admin-editor',303);
+                exit;
+            }
             $term_id = spinach_system_admin_catalog_term($tab);
             if (!$term_id) {
                 wp_die('دستهٔ محصول ساخته نشد.', '', ['response' => 500]);

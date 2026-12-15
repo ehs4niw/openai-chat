@@ -142,7 +142,10 @@ $linked = $item ? $item->get_upsell_ids() : [];
                             <label><input type="checkbox" name="sn_free_shipping" <?php checked($item && $item->get_meta('_sn_free_shipping') === 'yes'); ?>> ارسال رایگان</label><label>وزن (<?php echo esc_html(get_option('woocommerce_weight_unit')); ?>) <input name="sn_weight" type="number" min="0" step="any" value="<?php echo esc_attr($item ? $item->get_weight() : ''); ?>"></label>
                         <?php endif; ?>
                     </div></fieldset><fieldset><legend>نمایش در فروشگاه و انتشار</legend><div class="sn-note-fields sn-workflow-field-grid">
-                        <label>نمایش در فروشگاه <select name="sn_visibility"><option value="visible">نمایش عمومی</option><option value="hidden" <?php selected($item && $item->get_catalog_visibility() === 'hidden'); ?>>پنهان از فهرست</option></select></label>
+                        <label>نمایش در فروشگاه <select name="sn_visibility"><option value="visible">نمایش عمومی</option>
+                        <?php foreach (['catalog'=>'فقط فهرست','search'=>'فقط جستجو'] as $mode=>$label): ?>
+                            <option value="<?php echo esc_attr($mode); ?>" <?php selected($item && $item->get_catalog_visibility() === $mode); ?>><?php echo esc_html($label); ?></option>
+                        <?php endforeach; ?><option value="hidden" <?php selected($item && $item->get_catalog_visibility() === 'hidden'); ?>>پنهان از فهرست</option></select></label>
                     </div>
                     <?php if (!$book) : ?>
                         <p>وضعیت فعلی: <?php echo esc_html(get_post_status_object($record_status)->label); ?></p>

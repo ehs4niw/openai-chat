@@ -3,7 +3,36 @@ document.addEventListener('DOMContentLoaded',()=>{document.querySelector('[data-
 
  document.addEventListener('change', function(e){const input=e.target;if(!input.matches('[data-sn-local-cover],[data-sn-local-pdf]'))return;let preview=input.parentElement.querySelector('.sn-local-preview');if(!preview){preview=document.createElement('div');preview.className='sn-local-preview';input.after(preview);} if(preview.dataset.url) URL.revokeObjectURL(preview.dataset.url);preview.replaceChildren();delete preview.dataset.url;const file=input.files[0];if(!file)return;const caption=document.createElement('small');caption.textContent=file.name+' — '+(file.size/1048576).toFixed(2)+' MB';preview.append(caption);if(input.hasAttribute('data-sn-local-cover')&&file.type.startsWith('image/')){const img=document.createElement('img');preview.dataset.url=URL.createObjectURL(file);img.src=preview.dataset.url;img.alt='پیش‌نمایش جلد';preview.append(img);} });
 
-// Client-side filtering of the already authorized class rows only.
-document.addEventListener('input', function(e){if(!e.target.matches('[data-sn-class-filter]'))return;const panel=e.target.closest('.sn-class-list');if(!panel)return;const q=e.target.value.trim().toLocaleLowerCase('fa');let n=0;panel.querySelectorAll('[data-sn-class-row]').forEach(row=>{row.hidden=!row.textContent.toLocaleLowerCase('fa').includes(q);if(!row.hidden)n++;});const empty=panel.querySelector('[data-sn-class-empty]');if(empty)empty.hidden=!!n;});
 
-document.addEventListener('input',e=>{if(!e.target.matches('[data-oc-att-filter]'))return;const q=e.target.value.trim();document.querySelectorAll('[data-oc-att-row]').forEach(row=>row.hidden=!row.textContent.includes(q));});
+const table = document.querySelector('.sn-class-list');
+if (table) {
+    const query = table.querySelector('[data-sn-class-filter]');
+    const filter = table.querySelector('[data-sn-class-state]');
+    function refresh() {
+        let count = 0;
+        for (const row of table.querySelectorAll('[data-sn-class-row]')) {
+            row.hidden = (filter.value && row.dataset.state !== filter.value) ||
+                !row.textContent.toLocaleLowerCase('fa').includes(query.value.trim().toLocaleLowerCase('fa'));
+            if (!row.hidden) count++;
+        }
+        table.querySelector('[data-sn-class-empty]').hidden = count > 0;
+    }
+    query.addEventListener('input', refresh);
+    filter.addEventListener('change', refresh);
+}
+const editor = document.querySelector('.sn-oc-form form');
+if (editor) {
+    const preview = document.querySelector('.sn-class-preview');
+    function refresh() {
+        const fields = editor.elements, values = preview.querySelectorAll('dd');
+        preview.querySelector('strong').textContent = fields.title.value || 'کلاس جدید';
+        values[0].textContent = fields.teacher.selectedOptions[0].textContent;
+        values[1].textContent = editor.querySelectorAll('[name="students[]"]:checked').length.toLocaleString('fa-IR');
+        values[2].textContent = [fields.grade.value,fields.subject.value].filter(Boolean).join(' · ');
+    }
+    editor.addEventListener('input',refresh);
+    refresh();
+}
+document.querySelector('[data-oc-att-filter]')?.addEventListener('input',e=>{
+    document.querySelectorAll('[data-oc-att-row]').forEach(row=>row.hidden=!row.textContent.includes(e.target.value.trim()));
+});

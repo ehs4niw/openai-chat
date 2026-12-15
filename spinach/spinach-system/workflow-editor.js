@@ -1,7 +1,8 @@
 (() => {
     const number = new Intl.NumberFormat('fa-IR');
     const text = (form, name) => {
-        const field = form.elements.namedItem(name);
+        const field = form.elements.namedItem(name) ||
+            form.elements.namedItem(name.replace(/^sn_/, 'sn_facet_') + '[]');
         if (!field) return '';
         if (field instanceof RadioNodeList) return [...field].find(option => option.checked)?.dataset.caption || '';
         if (field.type === 'checkbox') return field.checked ? 'فعال' : 'غیرفعال';
