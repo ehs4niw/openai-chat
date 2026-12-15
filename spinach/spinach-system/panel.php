@@ -14,7 +14,7 @@ $title = $tab === 'dashboard' ? ($titles[$panel] ?? 'پنل من') : $tabs[$tab]
 $user = wp_get_current_user();
 ?>
 <!doctype html>
-<html <?php language_attributes(); ?> dir="rtl">
+<html <?php language_attributes(); ?>>
 <head><meta charset="<?php bloginfo('charset'); ?>"><meta name="viewport" content="width=device-width, initial-scale=1"><?php wp_head(); ?></head>
 <body <?php body_class('spinach-student-body'); ?>><?php wp_body_open(); ?>
 <?php require __DIR__ . '/panel-header.php'; ?>

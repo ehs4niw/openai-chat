@@ -12,7 +12,7 @@ if($view==='books') $args['tax_query']=[['taxonomy'=>'product_cat','field'=>'slu
 $filters=[]; foreach(['grade','track','subject'] as $k){$v=sanitize_text_field(wp_unslash(is_string($_GET['resource_'.$k]??null)?$_GET['resource_'.$k]:'')); if($v!==''){$filters['resource_'.$k]=$v;$args['meta_query'][]=['key'=>'_sn_catalog_'.$k,'value'=>$v];}}
 $q=new WP_Query($args);
 ?>
-<div class="sn-resource-admin sn-resource-v21">
+<div class="sn-resource-admin sn-resource-v21 <?php echo $official?'sn-ministry':'sn-handouts'; ?>">
 <header class="sn-oc-hero sn-resource-hero"><div class="sn-hero-symbol"><?php spinach_system_admin_icon($official?'book':'media-document'); ?></div><h2><?php echo $official?'کتاب‌های درسی وزارت آموزش‌وپرورش':'جزوات و کتابخانه اسپیناچ'; ?></h2><p>مدیریت منابع آموزشی، فایل‌ها و وضعیت انتشار</p></header>
 <?php if(!$official): ?><nav class="sn-workspace-nav"><a class="sn-student-button" href="<?php echo esc_url($url); ?>">جزوه، PDF و کتاب رایگان</a><a class="sn-student-button" href="<?php echo esc_url(add_query_arg('resource_view','books',$url)); ?>">کتاب‌های اسپیناچ</a><a class="sn-workspace-primary" href="<?php echo esc_url(spinach_system_panel_url('add-resource')); ?>">＋ افزودن منبع</a></nav><?php endif; ?>
 <div class="sn-resource-columns <?php echo !$show_form?'sn-resource-list-only':''; ?>"><?php if($show_form): ?><section class="sn-student-card"><h2><?php echo $id?'ویرایش':'افزودن'; ?> <?php echo $official?'کتاب وزارتی':'منبع کتابخانه'; ?></h2>

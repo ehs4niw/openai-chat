@@ -61,12 +61,14 @@
     const video = document.querySelector('#sn-course-video video');
     if (video) {
         const key = 'spinach-video-' + video.dataset.snResume;
-        video.addEventListener('loadedmetadata', () => {
+        const restore = () => {
             try {
                 const saved = Number(localStorage.getItem(key));
                 if (saved > 0 && saved < video.duration) video.currentTime = saved;
             } catch {}
-        });
+        };
+        if (video.readyState >= 1) restore();
+        else video.addEventListener('loadedmetadata',restore,{once:true});
         let savedSecond = -1;
         video.addEventListener('timeupdate', () => {
             const second = Math.floor(video.currentTime);

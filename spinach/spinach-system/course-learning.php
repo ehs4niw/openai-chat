@@ -31,7 +31,7 @@ $upcoming=array_values(array_filter($assigned,static function($entry)use($user){
             <?php if ($course->get_meta('_sn_catalog_teacher')) : ?><p>مدرس <?php echo esc_html($course->get_meta('_sn_catalog_teacher')); ?></p><?php endif; ?>
             </div><div class="sn-learning-badges"><span><?php spinach_system_admin_icon('play'); ?><?php echo esc_html($fa(number_format_i18n(count($lessons)))); ?> جلسه آموزشی</span><span><?php spinach_system_admin_icon('media-document'); ?><?php echo esc_html($fa(array_sum(array_map(static function($l){return (int)!empty($l['resource'])+count(spinach_catalog_lines($l['resources']??''));},$lessons)))); ?> جزوه PDF</span><?php $exam_total=0; foreach($lessons as $l) foreach(['practice','exam','stage_exam'] as $f) $exam_total+=(int)!empty($l[$f]); if($exam_total): ?><span><?php spinach_system_admin_icon('clipboard'); ?><?php echo esc_html($fa(number_format_i18n($exam_total))); ?> تمرین و آزمون</span><?php endif; ?></div>
     </section>
-    <section class="sn-student-card sn-learning-progress"><h2>پیشرفت دوره</h2><div class="sn-progress-row">
+    <section class="sn-student-card sn-learning-progress" aria-label="پیشرفت دوره"><h2>پیشرفت دوره</h2><div class="sn-progress-row">
         <strong class="sn-learning-percent" style="--sn-progress:<?php echo esc_attr($lessons?round(100*$complete/count($lessons)):0); ?>%"><?php echo esc_html($fa(number_format_i18n($lessons ? round(100 * $complete / count($lessons)) : 0))); ?>٪</strong>
         <div><progress max="<?php echo esc_attr(max(1, count($lessons))); ?>" value="<?php echo esc_attr($complete); ?>"></progress>
         <p><?php echo esc_html($fa($complete)); ?> از <?php echo esc_html($fa(count($lessons))); ?> جلسه تکمیل شده</p></div></div>

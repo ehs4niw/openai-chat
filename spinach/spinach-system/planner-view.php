@@ -62,7 +62,7 @@ $today_key = $today_date->format('Y-m-d');
 ?>
 <div class="sn-planner">
     <header class="sn-planner-header">
-        <h1><?php spinach_system_admin_icon('calendar-alt'); ?> برنامه و مطالعه</h1>
+        <h1><?php spinach_system_admin_icon('calendar-alt'); ?> <?php echo $tab==="study"?"دفتر برنامه‌ریزی رایگان":"برنامه و مطالعه"; ?></h1>
         <p>برنامهٔ هفتگی، ثبت و تحلیل ساعت مطالعه</p>
     </header>
     <div class="sn-planner-layout">

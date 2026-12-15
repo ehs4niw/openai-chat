@@ -59,7 +59,7 @@ if ($course->is_type('simple') && $course->get_price() !== '' && in_array(get_wo
         : $current_price;
 }
 ?>
-<main class="sn-frame sn-content sn-detail-course" dir="rtl">
+<main class="sn-frame sn-content sn-detail-course sn-course-purchase" dir="rtl">
     <?php woocommerce_breadcrumb(); wc_print_notices(); ?>
     <div class="sn-course-design-three"><div class="sn-course-main"><div class="sn-detail-top sn-detail-cover sn-course-reference <?php echo $banner ? 'has-banner' : 'has-cover'; ?>">
         <div class="sn-course-cover-wrap"><?php if ($hero) echo wp_get_attachment_image($hero, 'full', false, ['class'=>'sn-detail-cover-photo','alt'=>'','fetchpriority'=>'high']); ?><?php if ($sample || $trailer): ?><a href="#sn-detail-sample" class="sn-course-cover-play" aria-label="تماشای نمونه"><?php spinach_system_admin_icon('play'); ?></a><?php endif; ?></div>
@@ -98,7 +98,7 @@ if ($course->is_type('simple') && $course->get_price() !== '' && in_array(get_wo
             ],static function($row){return $row[0]!=='';}); foreach($side_facts as $label=>[$value,$icon]): ?><div><dt><?php spinach_system_admin_icon($icon); ?><?php echo esc_html($label); ?></dt><dd><?php echo esc_html($value); ?></dd></div><?php endforeach; ?>
         </dl></aside>
         <section class="sn-detail-box sn-course-rating"><h2><?php spinach_system_admin_icon('star-filled'); ?> امتیاز کاربران</h2><?php if($course->get_review_count()): ?><div class="sn-course-rating-row"><?php echo wp_kses_post(wc_get_rating_html($course->get_average_rating(),$course->get_rating_count())); ?><span><?php echo esc_html($fa($course->get_average_rating()).' از ۵ · '.$fa($course->get_review_count()).' نظر'); ?></span></div><?php else: ?><p>هنوز نظری ثبت نشده است.</p><?php endif; ?></section>
-        <?php if($resource_count || $exam_count): ?><section class="sn-detail-box sn-course-bonus"><?php spinach_system_admin_icon('book'); ?><div><?php if($resource_count): ?><strong><?php echo esc_html($fa($resource_count)); ?> درسنامه و جزوه</strong><?php endif; ?><?php if($exam_count): ?><strong><?php echo esc_html($fa($exam_count)); ?> تمرین و آزمون</strong><?php endif; ?></div></section><?php endif; ?>
+        <?php if($resource_count || $exam_count): ?><section class="sn-detail-box sn-course-bonus"><?php spinach_system_admin_icon('gift'); ?><div><?php if($resource_count): ?><strong><?php echo esc_html($fa($resource_count)); ?> درسنامه و جزوه</strong><?php endif; ?><?php if($exam_count): ?><strong><?php echo esc_html($fa($exam_count)); ?> تمرین و آزمون</strong><?php endif; ?></div></section><?php endif; ?>
         <?php $course_sidebar=ob_get_clean(); ?>
     <nav class="sn-detail-nav" data-sn-course-tabs aria-label="جزئیات دوره"><a href="#sn-detail-intro"><?php spinach_system_admin_icon('info'); ?>معرفی دوره</a><a href="#sn-detail-lessons"><?php spinach_system_admin_icon('list'); ?>سرفصل‌ها</a><?php if($sample||$trailer): ?><a href="#sn-detail-sample"><?php spinach_system_admin_icon('video-alt3'); ?>نمونه جلسات</a><?php endif; ?><?php if($members): ?><a href="#sn-detail-members"><?php spinach_system_admin_icon('archive'); ?>دوره‌های پکیج</a><?php endif; ?><?php if(comments_open() || $course->get_review_count()): ?><a href="#sn-course-review-panel"><?php spinach_system_admin_icon('comment'); ?>نظرات کاربران</a><?php endif; ?></nav>
     <div class="sn-detail-intro" id="sn-detail-intro" data-sn-course-tab-panel>

@@ -16,14 +16,14 @@
                 'live'=>['کلاس آنلاین','video-alt3'], 'counseling'=>['مشاوره','format-audio'], 'shop'=>['فروشگاه','archive'],
                 'reader'=>['کتابخانه','book-alt'],
             ] as $key => [$label, $icon]) {
-                $active = ($key === 'shop' && $sn_purchase_header) || sn_view() === $key || ($key === 'home' && is_front_page()) || ($key === 'counseling' && sn_view() === 'booking');
+                $active = ($key === 'shop' && ($sn_purchase_header || sn_view()==='school-textbooks')) || sn_view() === $key || ($key === 'home' && is_front_page() && !sn_view()) || ($key === 'counseling' && sn_view() === 'booking');
                 ?>
                 <a href="<?php echo esc_url(sn_url($key)); ?>" <?php if ($active) echo 'aria-current="page"'; ?>><?php sn_home_icon($icon); ?><span><?php echo esc_html($label); ?></span></a>
                 <?php
             }
         } ?>
         </nav>
-        <?php if ($sn_purchase_header): ?><form class="sn-purchase-search" method="get" action="<?php echo esc_url(home_url('/')); ?>" role="search"><input type="search" name="s" value="<?php echo esc_attr(get_search_query()); ?>" aria-label="جستجو در سایت" placeholder="جستجو در دوره‌ها، کتاب‌ها و آزمون‌ها…"><button type="submit" aria-label="جستجو"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="21" height="21" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg></button></form><?php endif; ?>
+        <?php if ($sn_purchase_header || (!sn_view() && is_front_page()) || sn_view()==='home'): ?><form class="sn-purchase-search" method="get" action="<?php echo esc_url(home_url('/')); ?>" role="search"><input type="search" name="s" value="<?php echo esc_attr(get_search_query()); ?>" aria-label="جستجو در سایت" placeholder="جستجو در دوره‌ها، کتاب‌ها و آزمون‌ها…"><button type="submit" aria-label="جستجو"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="21" height="21" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg></button></form><?php endif; ?>
         <div class="sn-public-tools">
             <?php if (function_exists('WC') && function_exists('wc_get_cart_url')) : ?>
                 <a class="sn-public-action" href="<?php echo esc_url(wc_get_cart_url()); ?>" aria-label="سبد خرید"><?php sn_home_icon('cart'); ?>

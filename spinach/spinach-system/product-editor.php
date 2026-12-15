@@ -190,7 +190,7 @@ $linked = $item ? $item->get_upsell_ids() : [];
                 <img data-sn-current-image src="<?php echo esc_url($item && $item->get_image_id() ? wp_get_attachment_image_url($item->get_image_id(), 'medium') : wc_placeholder_img_src()); ?>" alt="">
                 <strong data-sn-workflow-value="title" data-sn-placeholder="عنوان محصول">عنوان محصول</strong>
                 <p data-sn-workflow-value="sn_summary"></p>
-                <dl>
+                <dl class="sn-preview-details">
                     <div><dt>نوع محصول</dt><dd data-sn-workflow-value="sn_kind"></dd></div>
                     <?php if ($book) : ?>
                         <div><dt>نویسنده</dt><dd data-sn-workflow-value="sn_author"></dd></div>

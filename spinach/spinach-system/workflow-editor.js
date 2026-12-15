@@ -1,8 +1,26 @@
+document.querySelectorAll('.sn-facet-field details').forEach(details => {
+    const summary = details.querySelector('[data-sn-facet-summary]');
+    details.addEventListener('change', () => {
+        const list = [...details.querySelectorAll(':checked')].map(node => node.dataset.caption);
+        summary.textContent = list.join('، ') || 'انتخاب کنید';
+    });
+    details.addEventListener('keydown', event => {
+        if (event.key === 'Escape') {
+            details.open = false;
+            details.querySelector('summary').focus();
+        }
+    });
+});
 (() => {
     const number = new Intl.NumberFormat('fa-IR');
     const text = (form, name) => {
-        const field = form.elements.namedItem(name) ||
-            form.elements.namedItem(name.replace(/^sn_/, 'sn_facet_') + '[]');
+        if (['sn_grade', 'sn_subject', 'sn_category'].includes(name)) {
+            const selector = '[name="' + name.replace(/^sn_/, 'sn_facet_') + '[]"]';
+            const options = [...form.querySelectorAll(selector)];
+            if (options.length) return options.filter(item=>item.checked).map(item=>item.dataset.caption).join('، ') ||
+                options[0].closest('details').querySelector('[data-sn-facet-summary]').textContent;
+        }
+        const field = form.elements.namedItem(name);
         if (!field) return '';
         if (field instanceof RadioNodeList) return [...field].find(option => option.checked)?.dataset.caption || '';
         if (field.type === 'checkbox') return field.checked ? 'فعال' : 'غیرفعال';

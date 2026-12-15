@@ -7,3 +7,47 @@
 .sn-layout-student-alt .sn-student-welcome{background:linear-gradient(90deg,transparent,#e0eff8 55%),url(student-books.webp) left center/auto 100% no-repeat,#e0eff8;color:#142940}.sn-layout-student-third .sn-student-welcome{background:linear-gradient(90deg,transparent,#f2f7fc 55%),url(student-books.webp) left center/auto 100% no-repeat,#f2f7fc;color:#142940}.sn-layout-student-third .sn-student-workspace{grid-template-columns:minmax(0,3fr) minmax(0,1.25fr)}.sn-layout-student-alt .sn-student-last{background:#e1f3eb;color:#153b32}.sn-layout-student-third .sn-student-last{background:#162e48}.sn-layout-student-alt .sn-student-row{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:1050px){.sn-report-v22 .sn-report-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sn-attendance-layout{grid-template-columns:minmax(0,1fr)}.sn-layout-student-third .sn-student-workspace{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.sn-exam-sidebar-brand{display:none}.sn-report-v22 .sn-report-grid,.sn-layout-student-alt .sn-student-row{grid-template-columns:minmax(0,1fr)}.sn-attendance-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.sn-report-kpis,.sn-parent-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.sn-attendance-toolbar{align-items:stretch}.sn-attendance-toolbar label{min-width:100%}.sn-attendance-head h1{font-size:1.45rem}}
+/* Panel proportions and role-specific modules. */
+.sn-student-layout .sn-student-card,.sn-advisor-main .sn-student-card{border-color:#ceddeb;border-radius:15px;background-color:#f6faff;box-shadow:0 3px 8px #193a5c0a}
+.sn-student-layout :is(.sn-student-card,.sn-workspace-banner) h2,.spinach-system-main h2{font-weight:850;line-height:1.45}
+.sn-student-layout .sn-workspace-banner h1,.sn-student-layout .sn-student-welcome h1,.sn-planner-header h1{font-weight:900;letter-spacing:-.2px}
+.sn-student-body .sn-role-top{background:linear-gradient(110deg,#132c47,#0b192e);color:#fff}
+.sn-role-brand{font-size:22px;white-space:nowrap}
+.sn-role-tools,.sn-role-title{font-weight:600}
+.sn-student-sidebar .sn-panel-menu-content :is(a,summary){font-weight:600}
+.sn-student-sidebar .sn-panel-menu-content [aria-current=page]{font-weight:800}
+.sn-student-body .sn-student-sidebar .sn-icon{width:22px;height:22px;stroke-width:1.9}
+.sn-layout-student.sn-panel-dashboard .sn-student-welcome{background:linear-gradient(105deg,#153a59,#0a1d36);padding:28px;min-height:160px;position:relative;isolation:isolate}
+.sn-layout-student.sn-panel-dashboard .sn-student-welcome:before{content:"";position:absolute;inset:0 auto 0 0;width:35%;background:url(student-books.webp) left center/auto 100% no-repeat;mask-image:linear-gradient(90deg,black,transparent);opacity:.6;z-index:-1}
+.sn-layout-student.sn-panel-dashboard .sn-student-last{background:linear-gradient(125deg,#0e8866,#0b5647);color:#fff}
+.sn-layout-student-alt .sn-student-clock{background-color:#e3f3ff}
+.sn-layout-student-third .sn-student-last{background:linear-gradient(115deg,#27415e,#101f37);color:#fff}
+.sn-student-workspace .sn-student-card :is(h2,.sn-icon){vertical-align:middle}
+.sn-panel-dashboard .sn-student-row>.sn-student-card{min-height:165px}
+.sn-panel-dashboard .sn-student-row .sn-student-button{font-size:14px;font-weight:750;padding:7px 15px}
+.sn-panel-study .sn-planner-header{border-radius:14px;background:url(workspace-plan.webp) left center/auto 100% no-repeat,#e3f3fb;padding:16px 24px}
+.sn-panel-study .sn-planner-header h1{font-size:28px}
+.sn-panel-notebook .sn-note-editor{background:#f5faff}
+.sn-planner .sn-planner-day h2{font-size:16px;font-weight:800}
+.sn-panel-reports .sn-report-kpis article,.sn-parent-kpis .sn-student-card{border-top:1px solid #cad8e6;box-shadow:0 3px 7px #0a254209}
+.sn-report-kpis article:nth-child(2),.sn-parent-kpis section:nth-child(2){background:#eef8f4}
+.sn-report-kpis article:nth-child(3),.sn-parent-kpis section:nth-child(3){background:#f4f0fa}
+.spinach-role-parent .spinach-system-banner{background:linear-gradient(110deg,#173c58,#0c223c);border-radius:16px}
+.sn-advisor-metrics .sn-advisor-metric{border-radius:13px;background:linear-gradient(120deg,#f6faff,#ecf4fc)}
+.sn-advisor-metrics .sn-advisor-metric strong{font-size:23px;font-weight:900}
+@media(min-width:1050px){
+ .sn-panel-dashboard.sn-layout-student .sn-student-core .sn-student-row{gap:16px}
+ .sn-panel-dashboard.sn-layout-student-alt .sn-student-core .sn-student-row:first-child{grid-template-columns:minmax(0,1.6fr) repeat(2,minmax(0,1fr))}
+ .sn-student-body:is(.sn-panel-assign,.sn-panel-builder) .sn-role-top{display:grid;grid-template-columns:auto 1fr auto;padding:9px 24px;align-items:center}
+ .sn-panel-assign .sn-role-top .sn-role-brand,.sn-panel-builder .sn-role-top .sn-role-brand{position:static}
+ .sn-panel-assign .sn-exam-sidebar-brand,.sn-panel-builder .sn-exam-sidebar-brand{display:none}
+}
+@media(max-width:760px){
+ .sn-student-body .sn-role-top .sn-role-brand{font-size:17px}
+ .sn-layout-student-third .sn-student-workspace{grid-template-columns:minmax(0,1fr)}
+ .sn-panel-study .sn-planner-header{background-image:none;padding:12px}
+ .sn-panel-dashboard .sn-student-welcome{flex-wrap:wrap;padding:14px}
+}
+.sn-panel-exams .sn-exam-hub .sn-exam-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sn-panel-exams .sn-exam-metrics>div{min-width:0;overflow-wrap:anywhere}
+@media(min-width:721px) and (max-width:980px){.sn-panel-exams .sn-exam-hub{grid-template-columns:minmax(0,1fr)}}

@@ -4,6 +4,7 @@ document.addEventListener('DOMContentLoaded',()=>{document.querySelector('[data-
  document.addEventListener('change', function(e){const input=e.target;if(!input.matches('[data-sn-local-cover],[data-sn-local-pdf]'))return;let preview=input.parentElement.querySelector('.sn-local-preview');if(!preview){preview=document.createElement('div');preview.className='sn-local-preview';input.after(preview);} if(preview.dataset.url) URL.revokeObjectURL(preview.dataset.url);preview.replaceChildren();delete preview.dataset.url;const file=input.files[0];if(!file)return;const caption=document.createElement('small');caption.textContent=file.name+' — '+(file.size/1048576).toFixed(2)+' MB';preview.append(caption);if(input.hasAttribute('data-sn-local-cover')&&file.type.startsWith('image/')){const img=document.createElement('img');preview.dataset.url=URL.createObjectURL(file);img.src=preview.dataset.url;img.alt='پیش‌نمایش جلد';preview.append(img);} });
 
 
+{
 const table = document.querySelector('.sn-class-list');
 if (table) {
     const query = table.querySelector('[data-sn-class-filter]');
@@ -36,3 +37,22 @@ if (editor) {
 document.querySelector('[data-oc-att-filter]')?.addEventListener('input',e=>{
     document.querySelectorAll('[data-oc-att-row]').forEach(row=>row.hidden=!row.textContent.includes(e.target.value.trim()));
 });
+
+const picker = document.querySelector('[data-sn-resource-picker]');
+if (picker) {
+    const chosen = () => picker.querySelector('input:checked');
+    const update = () => {
+        picker.querySelector('[data-sn-destination]').textContent = chosen().dataset.destination;
+        picker.querySelector('ol').hidden = ['handout','pdf','free-book','textbook'].includes(
+            new URL(chosen().value).searchParams.get('resource_kind') ||
+            new URL(chosen().value).searchParams.get('sn_kind'));
+    };
+    picker.addEventListener('change', update);
+    picker.addEventListener('submit', e => {
+        e.preventDefault();
+        const next = new URL(chosen().value);
+        if (next.origin === location.origin) location.assign(next.href);
+    });
+    update();
+}
+}

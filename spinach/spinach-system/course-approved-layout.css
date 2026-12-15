@@ -1,5 +1,5 @@
 /* Exclusive layout for approved public course 03 and learning 05. */
-.sn-detail-course{width:min(calc(100% - 64px),1460px);padding:10px 0 24px;gap:14px;font-size:clamp(13px,1vw,16px);line-height:1.55;color:#10243a}
+.sn-frame.sn-course-purchase{width:min(calc(100% - 76px),1460px);padding:10px 0 24px;gap:14px;font-size:clamp(13px,1vw,16px);line-height:1.55;color:#10243a}
 .sn-detail-course .woocommerce-breadcrumb{font-size:.87em;margin:0 10px 4px;color:#425568}
 .sn-course-design-three{display:grid;grid-template-columns:minmax(0,3.45fr) minmax(245px,1fr);gap:18px;align-items:start}
 .sn-course-main,.sn-course-side{display:grid;gap:14px;min-width:0}

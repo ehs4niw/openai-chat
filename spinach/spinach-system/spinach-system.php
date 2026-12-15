@@ -262,7 +262,7 @@ add_action('wp_enqueue_scripts', function () {
             wp_enqueue_style('spinach-reference-admin', plugins_url('reference-admin.css', __FILE__), ['spinach-workspace'], '2.24.0');
             if (spinach_system_panel() === 'admin') {
                 wp_enqueue_style('spinach-workflow', plugins_url('workflow-editor.css', __FILE__), ['spinach-workspace'], '2.24.0');
-                wp_enqueue_script('spinach-workflow', plugins_url('workflow-editor.js', __FILE__), [], '2.23.0', true);
+                wp_enqueue_script('spinach-workflow', plugins_url('workflow-editor.js', __FILE__), [], '2.24.0', true);
             }
             wp_enqueue_style('spinach-panel-layout-v22', plugins_url('panel-layout-v22.css', __FILE__), ['spinach-reference-admin'], '2.24.0');
             wp_enqueue_script('spinach-panel-menu', plugins_url('panel-menu.js', __FILE__), [], '2.12.1', true);
@@ -271,9 +271,9 @@ add_action('wp_enqueue_scripts', function () {
             }
             if (in_array(spinach_system_tab(), ['manage-courses', 'manage-books', 'manage-settings', 'learning'], true)) {
                 if (spinach_system_panel() === 'admin' && in_array(spinach_system_tab(), ['manage-courses', 'manage-books'], true)) {
-                    wp_enqueue_script('spinach-product-workflow', plugins_url('product-workflow.js', __FILE__), ['spinach-catalog', 'spinach-workflow'], '2.23.0', true);
+                    wp_enqueue_script('spinach-product-workflow', plugins_url('product-workflow.js', __FILE__), ['spinach-catalog', 'spinach-workflow'], '2.24.0', true);
                 }
-                wp_enqueue_script('spinach-catalog', plugins_url('catalog.js', __FILE__), [], '2.23.0', true);
+                wp_enqueue_script('spinach-catalog', plugins_url('catalog.js', __FILE__), [], '2.24.0', true);
             }
             if (spinach_system_tab() === 'assign' && spinach_system_panel() === 'admin') {
                 wp_enqueue_script('spinach-assignment', plugins_url('assignment.js', __FILE__), [], '2.12.1', true);

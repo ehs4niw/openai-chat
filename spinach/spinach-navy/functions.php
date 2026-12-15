@@ -5,6 +5,11 @@ require_once __DIR__ . '/collections.php';
 
 require_once __DIR__ . '/product-cards.php';
 
+// The academy interface is Persian, including when the site's default locale differs.
+add_filter('language_attributes', static function ($attrs) {
+    if (is_admin() || strpos($attrs, 'dir=') !== false) return $attrs;
+    return $attrs . ' dir="rtl"';
+});
 function sn_pages() {
     static $pages = null;
     if ($pages === null) {

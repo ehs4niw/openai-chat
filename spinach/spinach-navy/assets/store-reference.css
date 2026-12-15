@@ -51,7 +51,7 @@
 .sn-listing-facts li{display:flex;align-items:center;gap:8px;background:#e1eaf6;padding:4px 9px;border-radius:7px;font-size:clamp(12px,1.02vw,15px);font-weight:600;line-height:1.5;overflow-wrap:anywhere}
 .sn-listing-facts svg{width:20px;height:20px;flex:none}
 .sn-store .sn-listing-actions{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 6px;margin-top:auto;padding-top:6px}
-.sn-store .sn-collection-price{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:flex-start;align-items:center;align-content:end;min-height:68px;gap:4px 7px;font-size:clamp(19px,1.7vw,25px);font-weight:900;line-height:1.4}
+.sn-store .sn-collection-price{color:#0a1c32;grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:flex-start;align-items:center;align-content:end;min-height:68px;gap:4px 7px;font-size:clamp(19px,1.7vw,25px);font-weight:900;line-height:1.4}
 .sn-collection-price .sn-price-unit{font-size:.63em;font-weight:700}
 .sn-store .sn-collection-price del{font-size:14px;font-weight:500;color:#58687b}
 .sn-store .sn-collection-price ins{text-decoration:none;width:100%}
@@ -73,7 +73,7 @@
  .sn-store-layout{grid-template-columns:minmax(0,1fr)}
  .sn-store .sn-listing-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .sn-store .sn-store-filters{display:none;position:fixed;inset:auto 0 0;z-index:10000;max-height:85dvh;overflow:auto;overscroll-behavior:contain;box-shadow:0 0 0 100vmax #06132396;border-radius:18px 18px 0 0;padding-bottom:max(16px,env(safe-area-inset-bottom))}
- .sn-store-filters.is-open{display:block}
+ .sn-store .sn-store-filters.is-open{display:block}
  body:has(.sn-store-filters.is-open){overflow:hidden}
  .sn-filter-open.sn-button,.sn-filter-close{display:inline-flex}
  .sn-filter-close{margin-inline-start:auto;background:none;border:0;font-size:1.6rem;cursor:pointer;min-width:40px}
