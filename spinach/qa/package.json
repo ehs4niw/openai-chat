@@ -1,0 +1,10 @@
+{
+  "name": "spinach-local-qa",
+  "private": true,
+  "engines": {"node": ">=22"},
+  "dependencies": {
+    "pixelmatch": "8.0.0",
+    "playwright": "1.62.1",
+    "pngjs": "7.0.0"
+  }
+}

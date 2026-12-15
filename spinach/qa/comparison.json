@@ -1,0 +1,3412 @@
+{
+  "F01": {
+    "target": "F01",
+    "offset": 88,
+    "screenOffset": 0,
+    "w": 1448,
+    "h": 998,
+    "fullDiff": 277982,
+    "components": [
+      {
+        "selector": "sn-header",
+        "reference": [
+          0,
+          88,
+          1448,
+          83
+        ],
+        "actual": [
+          0,
+          0,
+          1448,
+          82
+        ],
+        "overlap": [
+          1448,
+          82
+        ],
+        "changed": 17681,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "15.7264px",
+        "weight": "400",
+        "lineHeight": "27.5212px"
+      },
+      {
+        "selector": "sn-shop-banner",
+        "reference": [
+          16,
+          188,
+          1416,
+          140
+        ],
+        "actual": [
+          16,
+          100,
+          1416,
+          140
+        ],
+        "overlap": [
+          1416,
+          140
+        ],
+        "changed": 39587,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "lineHeight": "24.8px"
+      },
+      {
+        "selector": "sn-store-filters",
+        "reference": [
+          1145,
+          348,
+          288,
+          676
+        ],
+        "actual": [
+          1144,
+          260,
+          288,
+          808
+        ],
+        "overlap": [
+          288,
+          676
+        ],
+        "changed": 41874,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "lineHeight": "24.8px"
+      },
+      {
+        "selector": "sn-listing-card",
+        "reference": [
+          859,
+          481,
+          267,
+          565
+        ],
+        "actual": [
+          858,
+          393,
+          269,
+          565
+        ],
+        "overlap": [
+          267,
+          565
+        ],
+        "changed": 33733,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "lineHeight": "24.8px"
+      },
+      {
+        "selector": "sn-store-tabs",
+        "reference": [
+          326,
+          348,
+          795,
+          51
+        ],
+        "actual": [
+          16,
+          260,
+          1110,
+          50
+        ],
+        "overlap": [
+          795,
+          50
+        ],
+        "changed": 13453,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "lineHeight": "24.8px"
+      }
+    ]
+  },
+  "F02": {
+    "target": "F02",
+    "offset": 0,
+    "screenOffset": 0,
+    "w": 1148,
+    "h": 1371,
+    "fullDiff": 301640,
+    "components": [
+      {
+        "selector": "sn-header",
+        "reference": [
+          0,
+          0,
+          1148,
+          86
+        ],
+        "actual": [
+          0,
+          0,
+          1148,
+          89
+        ],
+        "overlap": [
+          1148,
+          86
+        ],
+        "changed": 33023,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "15.1864px",
+        "weight": "400",
+        "lineHeight": "26.5762px"
+      },
+      {
+        "selector": "sn-product-hero",
+        "reference": [
+          62,
+          129,
+          1018,
+          319
+        ],
+        "actual": [
+          63,
+          128,
+          1023,
+          319
+        ],
+        "overlap": [
+          1018,
+          319
+        ],
+        "changed": 92388,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "lineHeight": "21.7px"
+      },
+      {
+        "selector": "sn-book-samples",
+        "reference": [
+          46,
+          458,
+          1056,
+          170
+        ],
+        "actual": [
+          46,
+          459,
+          1056,
+          177
+        ],
+        "overlap": [
+          1056,
+          170
+        ],
+        "changed": 38083,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "lineHeight": "21.7px"
+      },
+      {
+        "selector": "sn-book-experience",
+        "reference": [
+          37,
+          644,
+          1075,
+          273
+        ],
+        "actual": [
+          46,
+          648,
+          1056,
+          242
+        ],
+        "overlap": [
+          1056,
+          242
+        ],
+        "changed": 42563,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "lineHeight": "21.7px"
+      }
+    ]
+  },
+  "F03": {
+    "target": "F03",
+    "offset": 0,
+    "screenOffset": 0,
+    "w": 1536,
+    "h": 1024,
+    "fullDiff": 195283,
+    "components": [
+      {
+        "selector": "sn-header",
+        "reference": [
+          0,
+          0,
+          1536,
+          76
+        ],
+        "actual": [
+          0,
+          0,
+          1536,
+          77
+        ],
+        "overlap": [
+          1536,
+          76
+        ],
+        "changed": 22074,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "15.8848px",
+        "weight": "400",
+        "lineHeight": "27.7984px"
+      },
+      {
+        "selector": "sn-course-reference",
+        "reference": [
+          380,
+          136,
+          1118,
+          376
+        ],
+        "actual": [
+          380,
+          136,
+          1118,
+          376
+        ],
+        "overlap": [
+          1118,
+          376
+        ],
+        "changed": 68989,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "15.36px",
+        "weight": "400",
+        "lineHeight": "23.808px"
+      },
+      {
+        "selector": "sn-course-facts",
+        "reference": [
+          38,
+          136,
+          325,
+          352
+        ],
+        "actual": [
+          38,
+          136,
+          325,
+          352
+        ],
+        "overlap": [
+          325,
+          352
+        ],
+        "changed": 9089,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "15.36px",
+        "weight": "400",
+        "lineHeight": "23.808px"
+      },
+      {
+        "selector": "sn-detail-nav",
+        "reference": [
+          380,
+          528,
+          1118,
+          47
+        ],
+        "actual": [
+          380,
+          528,
+          1118,
+          47
+        ],
+        "overlap": [
+          1118,
+          47
+        ],
+        "changed": 9134,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "15.36px",
+        "weight": "400",
+        "lineHeight": "23.808px"
+      }
+    ]
+  },
+  "F04": {
+    "target": "F04",
+    "offset": 0,
+    "screenOffset": 0,
+    "w": 995,
+    "h": 1581,
+    "fullDiff": 356168,
+    "components": [
+      {
+        "selector": "sn-student-top",
+        "reference": [
+          0,
+          0,
+          995,
+          46
+        ],
+        "actual": [
+          0,
+          0,
+          995,
+          52
+        ],
+        "overlap": [
+          995,
+          46
+        ],
+        "changed": 15273,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "14.911px",
+        "weight": "400",
+        "lineHeight": "26.0942px"
+      },
+      {
+        "selector": "sn-course-heading",
+        "reference": [
+          289,
+          62,
+          505,
+          122
+        ],
+        "actual": [
+          290,
+          62,
+          497,
+          123
+        ],
+        "overlap": [
+          497,
+          122
+        ],
+        "changed": 20951,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "13.4325px",
+        "weight": "400",
+        "lineHeight": "19.4771px"
+      },
+      {
+        "selector": "sn-learning-progress",
+        "reference": [
+          16,
+          62,
+          268,
+          122
+        ],
+        "actual": [
+          16,
+          62,
+          267,
+          123
+        ],
+        "overlap": [
+          267,
+          122
+        ],
+        "changed": 7127,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "13.4325px",
+        "weight": "400",
+        "lineHeight": "19.4771px"
+      },
+      {
+        "selector": "sn-learning-video",
+        "reference": [
+          16,
+          242,
+          492,
+          240
+        ],
+        "actual": [
+          16,
+          241,
+          495,
+          260
+        ],
+        "overlap": [
+          492,
+          240
+        ],
+        "changed": 53179,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "13.4325px",
+        "weight": "400",
+        "lineHeight": "19.4771px"
+      },
+      {
+        "selector": "sn-course-section",
+        "reference": [
+          16,
+          551,
+          777,
+          395
+        ],
+        "actual": [
+          16,
+          556,
+          771,
+          384
+        ],
+        "overlap": [
+          771,
+          384
+        ],
+        "changed": 73988,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "13.4325px",
+        "weight": "400",
+        "lineHeight": "19.4771px"
+      }
+    ]
+  },
+  "F05": {
+    "target": "F05",
+    "offset": 0,
+    "screenOffset": 0,
+    "w": 1536,
+    "h": 1024,
+    "fullDiff": 320556,
+    "components": [
+      {
+        "selector": "sn-student-top",
+        "reference": [
+          0,
+          0,
+          1536,
+          68
+        ],
+        "actual": [
+          0,
+          0,
+          1536,
+          68
+        ],
+        "overlap": [
+          1536,
+          68
+        ],
+        "changed": 13127,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "15.8848px",
+        "weight": "400",
+        "lineHeight": "27.7984px"
+      },
+      {
+        "selector": "sn-resource-hero",
+        "reference": [
+          22,
+          78,
+          1247,
+          113
+        ],
+        "actual": [
+          20,
+          88,
+          1248,
+          139
+        ],
+        "overlap": [
+          1247,
+          113
+        ],
+        "changed": 56716,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "15.8848px",
+        "weight": "400",
+        "lineHeight": "27.7984px"
+      },
+      {
+        "selector": "sn-resource-row",
+        "reference": [
+          25,
+          536,
+          713,
+          106
+        ],
+        "actual": [
+          39,
+          538,
+          624,
+          94
+        ],
+        "overlap": [
+          624,
+          94
+        ],
+        "changed": 7232,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "15.8848px",
+        "weight": "400",
+        "lineHeight": "27.7984px"
+      }
+    ]
+  },
+  "F06": {
+    "target": "F06",
+    "offset": 0,
+    "screenOffset": 0,
+    "w": 1536,
+    "h": 1024,
+    "fullDiff": 345887,
+    "components": [
+      {
+        "selector": "sn-student-top",
+        "reference": [
+          0,
+          0,
+          1536,
+          68
+        ],
+        "actual": [
+          0,
+          0,
+          1536,
+          68
+        ],
+        "overlap": [
+          1536,
+          68
+        ],
+        "changed": 11024,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "15.8848px",
+        "weight": "400",
+        "lineHeight": "27.7984px"
+      },
+      {
+        "selector": "sn-resource-hero",
+        "reference": [
+          23,
+          127,
+          1241,
+          134
+        ],
+        "actual": [
+          20,
+          88,
+          1248,
+          139
+        ],
+        "overlap": [
+          1241,
+          134
+        ],
+        "changed": 78778,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "15.8848px",
+        "weight": "400",
+        "lineHeight": "27.7984px"
+      }
+    ]
+  },
+  "F07": {
+    "target": "F07",
+    "offset": 0,
+    "screenOffset": 0,
+    "w": 1536,
+    "h": 1024,
+    "fullDiff": 411594,
+    "components": [
+      {
+        "selector": "sn-student-top",
+        "reference": [
+          0,
+          0,
+          1536,
+          68
+        ],
+        "actual": [
+          0,
+          0,
+          1536,
+          68
+        ],
+        "overlap": [
+          1536,
+          68
+        ],
+        "changed": 9154,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "15.8848px",
+        "weight": "400",
+        "lineHeight": "27.7984px"
+      },
+      {
+        "selector": "sn-oc-hero",
+        "reference": [
+          34,
+          104,
+          1146,
+          161
+        ],
+        "actual": [
+          20,
+          88,
+          1248,
+          144
+        ],
+        "overlap": [
+          1146,
+          144
+        ],
+        "changed": 73273,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "15.8848px",
+        "weight": "400",
+        "lineHeight": "27.7984px"
+      },
+      {
+        "selector": "sn-oc-stats",
+        "reference": [
+          35,
+          290,
+          1145,
+          113
+        ],
+        "actual": [
+          20,
+          248,
+          1248,
+          91
+        ],
+        "overlap": [
+          1145,
+          91
+        ],
+        "changed": 14834,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "15.8848px",
+        "weight": "400",
+        "lineHeight": "27.7984px"
+      }
+    ]
+  },
+  "F08": {
+    "target": "F08",
+    "offset": 0,
+    "screenOffset": 0,
+    "w": 1568,
+    "h": 1003,
+    "fullDiff": 383885,
+    "components": [
+      {
+        "selector": "sn-student-top",
+        "reference": [
+          0,
+          0,
+          1568,
+          68
+        ],
+        "actual": [
+          0,
+          0,
+          1568,
+          68
+        ],
+        "overlap": [
+          1568,
+          68
+        ],
+        "changed": 8667,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "15.9424px",
+        "weight": "400",
+        "lineHeight": "27.8992px"
+      },
+      {
+        "selector": "sn-oc-hero",
+        "reference": [
+          22,
+          92,
+          1233,
+          162
+        ],
+        "actual": [
+          20,
+          88,
+          1280,
+          144
+        ],
+        "overlap": [
+          1233,
+          144
+        ],
+        "changed": 65682,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "15.9424px",
+        "weight": "400",
+        "lineHeight": "27.8992px"
+      },
+      {
+        "selector": "sn-center-type-0",
+        "reference": [
+          965,
+          283,
+          289,
+          143
+        ],
+        "actual": [
+          994,
+          258,
+          307,
+          140
+        ],
+        "overlap": [
+          289,
+          140
+        ],
+        "changed": 9959,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "15.9424px",
+        "weight": "700",
+        "lineHeight": "27.8992px"
+      }
+    ]
+  },
+  "F09": {
+    "target": "F09",
+    "offset": 0,
+    "screenOffset": 0,
+    "w": 1672,
+    "h": 941,
+    "fullDiff": 399842,
+    "components": [
+      {
+        "selector": "sn-student-top",
+        "reference": [
+          0,
+          0,
+          1672,
+          68
+        ],
+        "actual": [
+          0,
+          0,
+          1672,
+          68
+        ],
+        "overlap": [
+          1672,
+          68
+        ],
+        "changed": 8354,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "lineHeight": "28px"
+      },
+      {
+        "selector": "sn-oc-hero",
+        "reference": [
+          20,
+          132,
+          1354,
+          149
+        ],
+        "actual": [
+          20,
+          128,
+          1384,
+          145
+        ],
+        "overlap": [
+          1354,
+          145
+        ],
+        "changed": 178914,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "lineHeight": "28px"
+      },
+      {
+        "selector": "sn-oc-stats",
+        "reference": [
+          20,
+          304,
+          1354,
+          147
+        ],
+        "actual": [
+          20,
+          289,
+          1384,
+          91
+        ],
+        "overlap": [
+          1354,
+          91
+        ],
+        "changed": 10014,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "lineHeight": "28px"
+      },
+      {
+        "selector": "sn-class-table",
+        "reference": [
+          21,
+          539,
+          1350,
+          330
+        ],
+        "actual": [
+          36,
+          472,
+          1352,
+          436
+        ],
+        "overlap": [
+          1350,
+          330
+        ],
+        "changed": 54465,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "15.04px",
+        "weight": "400",
+        "lineHeight": "26.32px"
+      }
+    ]
+  },
+  "F10": {
+    "target": "F10",
+    "offset": 0,
+    "screenOffset": 0,
+    "w": 1536,
+    "h": 1024,
+    "fullDiff": 277834,
+    "components": [
+      {
+        "selector": "sn-student-top",
+        "reference": [
+          0,
+          0,
+          1536,
+          68
+        ],
+        "actual": [
+          0,
+          0,
+          1536,
+          68
+        ],
+        "overlap": [
+          1536,
+          68
+        ],
+        "changed": 16445,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "15.8848px",
+        "weight": "400",
+        "lineHeight": "27.7984px"
+      },
+      {
+        "selector": "sn-oc-form",
+        "reference": [
+          505,
+          142,
+          766,
+          852
+        ],
+        "actual": [
+          503,
+          128,
+          765,
+          907
+        ],
+        "overlap": [
+          765,
+          852
+        ],
+        "changed": 75917,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "15.8848px",
+        "weight": "400",
+        "lineHeight": "27.7984px"
+      },
+      {
+        "selector": "sn-class-preview",
+        "reference": [
+          18,
+          142,
+          466,
+          852
+        ],
+        "actual": [
+          20,
+          128,
+          463,
+          907
+        ],
+        "overlap": [
+          463,
+          852
+        ],
+        "changed": 100019,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "15.8848px",
+        "weight": "400",
+        "lineHeight": "27.7984px"
+      }
+    ]
+  },
+  "F11": {
+    "target": "F11",
+    "offset": 0,
+    "screenOffset": 0,
+    "w": 1536,
+    "h": 1024,
+    "fullDiff": 507063,
+    "components": [
+      {
+        "selector": "sn-student-top",
+        "reference": [
+          0,
+          0,
+          1536,
+          68
+        ],
+        "actual": [
+          0,
+          0,
+          1536,
+          68
+        ],
+        "overlap": [
+          1536,
+          68
+        ],
+        "changed": 20450,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "15.8848px",
+        "weight": "400",
+        "lineHeight": "27.7984px"
+      },
+      {
+        "selector": "sn-oc-hero",
+        "reference": [
+          22,
+          106,
+          1228,
+          158
+        ],
+        "actual": [
+          20,
+          88,
+          1304,
+          144
+        ],
+        "overlap": [
+          1228,
+          144
+        ],
+        "changed": 60346,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "15.8848px",
+        "weight": "400",
+        "lineHeight": "27.7984px"
+      },
+      {
+        "selector": "sn-oc-stats",
+        "reference": [
+          22,
+          285,
+          1228,
+          95
+        ],
+        "actual": [
+          20,
+          248,
+          1304,
+          91
+        ],
+        "overlap": [
+          1228,
+          91
+        ],
+        "changed": 7564,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "15.8848px",
+        "weight": "400",
+        "lineHeight": "27.7984px"
+      },
+      {
+        "selector": "sn-oc-card",
+        "reference": [
+          650,
+          415,
+          599,
+          263
+        ],
+        "actual": [
+          679,
+          354,
+          645,
+          260
+        ],
+        "overlap": [
+          599,
+          260
+        ],
+        "changed": 52100,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "15.8848px",
+        "weight": "400",
+        "lineHeight": "27.7984px"
+      }
+    ]
+  },
+  "F13": {
+    "target": "F13",
+    "offset": 0,
+    "screenOffset": 0,
+    "w": 1536,
+    "h": 1024,
+    "fullDiff": 388942,
+    "components": [
+      {
+        "selector": "sn-student-top",
+        "reference": [
+          0,
+          0,
+          1536,
+          68
+        ],
+        "actual": [
+          0,
+          0,
+          1536,
+          68
+        ],
+        "overlap": [
+          1536,
+          68
+        ],
+        "changed": 45195,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "15.8848px",
+        "weight": "400",
+        "lineHeight": "27.7984px"
+      },
+      {
+        "selector": "sn-workflow-steps",
+        "reference": [
+          413,
+          141,
+          830,
+          59
+        ],
+        "actual": [
+          348,
+          160,
+          920,
+          48
+        ],
+        "overlap": [
+          830,
+          48
+        ],
+        "changed": 12181,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "15.8848px",
+        "weight": "400",
+        "lineHeight": "23.8272px"
+      },
+      {
+        "selector": "sn-workflow-grid",
+        "reference": [
+          21,
+          222,
+          1220,
+          735
+        ],
+        "actual": [
+          20,
+          231,
+          1248,
+          721
+        ],
+        "overlap": [
+          1220,
+          721
+        ],
+        "changed": 179791,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "15.8848px",
+        "weight": "400",
+        "lineHeight": "23.8272px"
+      }
+    ]
+  },
+  "F14": {
+    "target": "F14",
+    "offset": 0,
+    "screenOffset": 0,
+    "w": 1536,
+    "h": 1024,
+    "fullDiff": 445430,
+    "components": [
+      {
+        "selector": "sn-student-top",
+        "reference": [
+          0,
+          0,
+          1536,
+          68
+        ],
+        "actual": [
+          0,
+          0,
+          1536,
+          68
+        ],
+        "overlap": [
+          1536,
+          68
+        ],
+        "changed": 32695,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "15.8848px",
+        "weight": "400",
+        "lineHeight": "27.7984px"
+      },
+      {
+        "selector": "sn-book-media-stage",
+        "reference": [
+          21,
+          208,
+          1222,
+          746
+        ],
+        "actual": [
+          20,
+          231,
+          1248,
+          507
+        ],
+        "overlap": [
+          1222,
+          507
+        ],
+        "changed": 239189,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "15.8848px",
+        "weight": "400",
+        "lineHeight": "23.8272px"
+      }
+    ]
+  },
+  "F14b": {
+    "target": "F14b",
+    "offset": 0,
+    "screenOffset": 227,
+    "w": 1199,
+    "h": 464,
+    "fullDiff": 198907,
+    "components": [
+      {
+        "selector": "sn-book-media-stage",
+        "reference": [
+          0,
+          0,
+          1002,
+          443
+        ],
+        "actual": [
+          17,
+          227,
+          949,
+          443
+        ],
+        "overlap": [
+          949,
+          443
+        ],
+        "changed": 156455,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "15.2782px",
+        "weight": "400",
+        "lineHeight": "22.9173px"
+      },
+      {
+        "selector": "sn-media-title",
+        "reference": [
+          0,
+          0,
+          1002,
+          50
+        ],
+        "actual": [
+          17,
+          227,
+          949,
+          41
+        ],
+        "overlap": [
+          949,
+          41
+        ],
+        "changed": 10553,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "18px",
+        "weight": "900",
+        "lineHeight": "27px"
+      },
+      {
+        "selector": "sn-media-workspace",
+        "reference": [
+          12,
+          94,
+          977,
+          297
+        ],
+        "actual": [
+          17,
+          314,
+          949,
+          309
+        ],
+        "overlap": [
+          949,
+          297
+        ],
+        "changed": 112591,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "15.2782px",
+        "weight": "400",
+        "lineHeight": "22.9173px"
+      }
+    ]
+  },
+  "F15": {
+    "target": "F15",
+    "offset": 0,
+    "screenOffset": 0,
+    "w": 1536,
+    "h": 1024,
+    "fullDiff": 381795,
+    "components": [
+      {
+        "selector": "sn-student-top",
+        "reference": [
+          0,
+          0,
+          1536,
+          68
+        ],
+        "actual": [
+          0,
+          0,
+          1536,
+          68
+        ],
+        "overlap": [
+          1536,
+          68
+        ],
+        "changed": 23048,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "15.8848px",
+        "weight": "400",
+        "lineHeight": "27.7984px"
+      },
+      {
+        "selector": "sn-workflow-steps",
+        "reference": [
+          432,
+          101,
+          798,
+          60
+        ],
+        "actual": [
+          348,
+          160,
+          920,
+          48
+        ],
+        "overlap": [
+          798,
+          48
+        ],
+        "changed": 14592,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "15.8848px",
+        "weight": "400",
+        "lineHeight": "23.8272px"
+      },
+      {
+        "selector": "sn-workflow-grid",
+        "reference": [
+          22,
+          182,
+          1209,
+          763
+        ],
+        "actual": [
+          20,
+          231,
+          1248,
+          707
+        ],
+        "overlap": [
+          1209,
+          707
+        ],
+        "changed": 208032,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "15.8848px",
+        "weight": "400",
+        "lineHeight": "23.8272px"
+      }
+    ]
+  },
+  "N00": {
+    "target": "N00",
+    "offset": 0,
+    "screenOffset": 0,
+    "w": 853,
+    "h": 1280,
+    "fullDiff": 406365,
+    "components": [
+      {
+        "selector": "sn-header",
+        "reference": [
+          0,
+          0,
+          853,
+          43
+        ],
+        "actual": [
+          0,
+          0,
+          853,
+          44
+        ],
+        "overlap": [
+          853,
+          43
+        ],
+        "changed": 8040,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "14.6554px",
+        "weight": "400",
+        "lineHeight": "25.6469px"
+      },
+      {
+        "selector": "sn-hero",
+        "reference": [
+          0,
+          43,
+          801,
+          213
+        ],
+        "actual": [
+          0,
+          44,
+          798,
+          218
+        ],
+        "overlap": [
+          798,
+          213
+        ],
+        "changed": 69843,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "14.6554px",
+        "weight": "400",
+        "lineHeight": "25.6469px"
+      },
+      {
+        "selector": "sn-shortcuts",
+        "reference": [
+          25,
+          266,
+          778,
+          80
+        ],
+        "actual": [
+          24,
+          269,
+          774,
+          82
+        ],
+        "overlap": [
+          774,
+          80
+        ],
+        "changed": 11444,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "14.6554px",
+        "weight": "400",
+        "lineHeight": "25.6469px"
+      },
+      {
+        "selector": "sn-weekly",
+        "reference": [
+          25,
+          356,
+          778,
+          162
+        ],
+        "actual": [
+          24,
+          361,
+          774,
+          160
+        ],
+        "overlap": [
+          774,
+          160
+        ],
+        "changed": 47164,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "12px",
+        "weight": "400",
+        "lineHeight": "21px"
+      }
+    ]
+  },
+  "N01": {
+    "target": "N01",
+    "offset": 0,
+    "screenOffset": 0,
+    "w": 1536,
+    "h": 1024,
+    "fullDiff": 429736,
+    "components": [
+      {
+        "selector": "sn-student-top",
+        "reference": [
+          0,
+          0,
+          1536,
+          68
+        ],
+        "actual": [
+          0,
+          0,
+          1536,
+          68
+        ],
+        "overlap": [
+          1536,
+          68
+        ],
+        "changed": 11482,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "15.8848px",
+        "weight": "400",
+        "lineHeight": "27.7984px"
+      },
+      {
+        "selector": "sn-student-welcome",
+        "reference": [
+          21,
+          90,
+          1240,
+          178
+        ],
+        "actual": [
+          20,
+          88,
+          1304,
+          160
+        ],
+        "overlap": [
+          1240,
+          160
+        ],
+        "changed": 73277,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "15.8848px",
+        "weight": "400",
+        "lineHeight": "27.7984px"
+      },
+      {
+        "selector": "sn-progress-overview",
+        "reference": [
+          22,
+          286,
+          1238,
+          226
+        ],
+        "actual": [
+          20,
+          262,
+          1304,
+          183
+        ],
+        "overlap": [
+          1238,
+          183
+        ],
+        "changed": 37097,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "15.8848px",
+        "weight": "400",
+        "lineHeight": "27.7984px"
+      }
+    ]
+  },
+  "N02": {
+    "target": "N02",
+    "offset": 0,
+    "screenOffset": 0,
+    "w": 1536,
+    "h": 1024,
+    "fullDiff": 373521,
+    "components": [
+      {
+        "selector": "sn-student-top",
+        "reference": [
+          0,
+          0,
+          1536,
+          68
+        ],
+        "actual": [
+          0,
+          0,
+          1536,
+          68
+        ],
+        "overlap": [
+          1536,
+          68
+        ],
+        "changed": 34388,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "15.8848px",
+        "weight": "400",
+        "lineHeight": "27.7984px"
+      },
+      {
+        "selector": "sn-workspace-banner",
+        "reference": [
+          20,
+          86,
+          1263,
+          132
+        ],
+        "actual": [
+          20,
+          88,
+          1304,
+          152
+        ],
+        "overlap": [
+          1263,
+          132
+        ],
+        "changed": 68029,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "15.8848px",
+        "weight": "400",
+        "lineHeight": "27.7984px"
+      },
+      {
+        "selector": "sn-report-kpis",
+        "reference": [
+          23,
+          237,
+          1261,
+          121
+        ],
+        "actual": [
+          20,
+          301,
+          1304,
+          104
+        ],
+        "overlap": [
+          1261,
+          104
+        ],
+        "changed": 16051,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "15.8848px",
+        "weight": "400",
+        "lineHeight": "27.7984px"
+      }
+    ]
+  },
+  "N03": {
+    "target": "N04",
+    "offset": 0,
+    "screenOffset": 0,
+    "w": 1536,
+    "h": 1024,
+    "fullDiff": 333680,
+    "components": [
+      {
+        "selector": "sn-student-top",
+        "reference": [
+          0,
+          0,
+          1536,
+          68
+        ],
+        "actual": [
+          0,
+          0,
+          1536,
+          65
+        ],
+        "overlap": [
+          1536,
+          65
+        ],
+        "changed": 25529,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "15.8848px",
+        "weight": "400",
+        "lineHeight": "27.7984px"
+      },
+      {
+        "selector": "sn-workspace-banner",
+        "reference": [
+          22,
+          89,
+          1241,
+          139
+        ],
+        "actual": [
+          22,
+          81,
+          1245,
+          152
+        ],
+        "overlap": [
+          1241,
+          139
+        ],
+        "changed": 64868,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "15.8848px",
+        "weight": "400",
+        "lineHeight": "27.7984px"
+      },
+      {
+        "selector": "sn-assign-tabs",
+        "reference": [
+          22,
+          242,
+          1245,
+          52
+        ],
+        "actual": [
+          22,
+          249,
+          1245,
+          45
+        ],
+        "overlap": [
+          1245,
+          45
+        ],
+        "changed": 12661,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "15.8848px",
+        "weight": "400",
+        "lineHeight": "27.7984px"
+      }
+    ]
+  },
+  "N04": {
+    "target": "N04",
+    "offset": 0,
+    "screenOffset": 0,
+    "w": 1536,
+    "h": 1024,
+    "fullDiff": 274682,
+    "components": [
+      {
+        "selector": "sn-student-top",
+        "reference": [
+          0,
+          0,
+          1536,
+          68
+        ],
+        "actual": [
+          0,
+          0,
+          1536,
+          65
+        ],
+        "overlap": [
+          1536,
+          65
+        ],
+        "changed": 18886,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "15.8848px",
+        "weight": "400",
+        "lineHeight": "27.7984px"
+      },
+      {
+        "selector": "sn-workspace-banner",
+        "reference": [
+          22,
+          87,
+          1245,
+          145
+        ],
+        "actual": [
+          22,
+          81,
+          1245,
+          152
+        ],
+        "overlap": [
+          1245,
+          145
+        ],
+        "changed": 54807,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "15.8848px",
+        "weight": "400",
+        "lineHeight": "27.7984px"
+      },
+      {
+        "selector": "sn-assign-tabs",
+        "reference": [
+          22,
+          252,
+          1244,
+          53
+        ],
+        "actual": [
+          22,
+          249,
+          1245,
+          45
+        ],
+        "overlap": [
+          1244,
+          45
+        ],
+        "changed": 9552,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "15.8848px",
+        "weight": "400",
+        "lineHeight": "27.7984px"
+      },
+      {
+        "selector": "sn-assignment-grid",
+        "reference": [
+          23,
+          323,
+          1243,
+          680
+        ],
+        "actual": [
+          22,
+          310,
+          1245,
+          776
+        ],
+        "overlap": [
+          1243,
+          680
+        ],
+        "changed": 104181,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "15.8848px",
+        "weight": "400",
+        "lineHeight": "27.7984px"
+      }
+    ]
+  },
+  "N05": {
+    "target": "N05",
+    "offset": 0,
+    "screenOffset": 0,
+    "w": 1536,
+    "h": 1024,
+    "fullDiff": 365530,
+    "components": [
+      {
+        "selector": "sn-student-top",
+        "reference": [
+          0,
+          0,
+          1536,
+          68
+        ],
+        "actual": [
+          0,
+          0,
+          1536,
+          68
+        ],
+        "overlap": [
+          1536,
+          68
+        ],
+        "changed": 13589,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "15.8848px",
+        "weight": "400",
+        "lineHeight": "27.7984px"
+      },
+      {
+        "selector": "sn-workspace-banner",
+        "reference": [
+          26,
+          90,
+          1234,
+          147
+        ],
+        "actual": [
+          20,
+          88,
+          1304,
+          152
+        ],
+        "overlap": [
+          1234,
+          147
+        ],
+        "changed": 48814,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "15.8848px",
+        "weight": "400",
+        "lineHeight": "27.7984px"
+      },
+      {
+        "selector": "sn-archive-sources",
+        "reference": [
+          26,
+          251,
+          1235,
+          63
+        ],
+        "actual": [
+          20,
+          254,
+          1304,
+          58
+        ],
+        "overlap": [
+          1235,
+          58
+        ],
+        "changed": 33531,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "15.8848px",
+        "weight": "400",
+        "lineHeight": "27.7984px"
+      },
+      {
+        "selector": "sn-archive-row",
+        "reference": [
+          27,
+          426,
+          1232,
+          119
+        ],
+        "actual": [
+          20,
+          418,
+          1304,
+          102
+        ],
+        "overlap": [
+          1232,
+          102
+        ],
+        "changed": 23948,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "15.8848px",
+        "weight": "400",
+        "lineHeight": "27.7984px"
+      }
+    ]
+  },
+  "N07": {
+    "target": "F02",
+    "offset": 0,
+    "screenOffset": 0,
+    "w": 1148,
+    "h": 1371,
+    "fullDiff": 313289,
+    "components": [
+      {
+        "selector": "sn-header",
+        "reference": [
+          0,
+          0,
+          1148,
+          86
+        ],
+        "actual": [
+          0,
+          0,
+          1148,
+          89
+        ],
+        "overlap": [
+          1148,
+          86
+        ],
+        "changed": 33806,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "15.1864px",
+        "weight": "400",
+        "lineHeight": "26.5762px"
+      },
+      {
+        "selector": "sn-product-hero",
+        "reference": [
+          62,
+          129,
+          1018,
+          319
+        ],
+        "actual": [
+          63,
+          128,
+          1023,
+          319
+        ],
+        "overlap": [
+          1018,
+          319
+        ],
+        "changed": 95756,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "lineHeight": "21.7px"
+      },
+      {
+        "selector": "sn-book-samples",
+        "reference": [
+          46,
+          458,
+          1056,
+          170
+        ],
+        "actual": [
+          46,
+          459,
+          1056,
+          177
+        ],
+        "overlap": [
+          1056,
+          170
+        ],
+        "changed": 39100,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "lineHeight": "21.7px"
+      },
+      {
+        "selector": "sn-book-experience",
+        "reference": [
+          37,
+          644,
+          1075,
+          273
+        ],
+        "actual": [
+          46,
+          648,
+          1056,
+          242
+        ],
+        "overlap": [
+          1056,
+          242
+        ],
+        "changed": 45355,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "14px",
+        "weight": "400",
+        "lineHeight": "21.7px"
+      }
+    ]
+  },
+  "N08": {
+    "target": "F04",
+    "offset": 0,
+    "screenOffset": 0,
+    "w": 995,
+    "h": 1581,
+    "fullDiff": 371047,
+    "components": [
+      {
+        "selector": "sn-student-top",
+        "reference": [
+          0,
+          0,
+          995,
+          46
+        ],
+        "actual": [
+          0,
+          0,
+          995,
+          52
+        ],
+        "overlap": [
+          995,
+          46
+        ],
+        "changed": 15720,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "14.911px",
+        "weight": "400",
+        "lineHeight": "26.0942px"
+      },
+      {
+        "selector": "sn-course-heading",
+        "reference": [
+          289,
+          62,
+          505,
+          122
+        ],
+        "actual": [
+          290,
+          62,
+          497,
+          123
+        ],
+        "overlap": [
+          497,
+          122
+        ],
+        "changed": 22033,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "13.4325px",
+        "weight": "400",
+        "lineHeight": "19.4771px"
+      },
+      {
+        "selector": "sn-learning-progress",
+        "reference": [
+          16,
+          62,
+          268,
+          122
+        ],
+        "actual": [
+          16,
+          62,
+          267,
+          123
+        ],
+        "overlap": [
+          267,
+          122
+        ],
+        "changed": 7562,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "13.4325px",
+        "weight": "400",
+        "lineHeight": "19.4771px"
+      },
+      {
+        "selector": "sn-learning-video",
+        "reference": [
+          16,
+          242,
+          492,
+          240
+        ],
+        "actual": [
+          16,
+          241,
+          495,
+          260
+        ],
+        "overlap": [
+          492,
+          240
+        ],
+        "changed": 53922,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "13.4325px",
+        "weight": "400",
+        "lineHeight": "19.4771px"
+      },
+      {
+        "selector": "sn-course-section",
+        "reference": [
+          16,
+          551,
+          777,
+          395
+        ],
+        "actual": [
+          16,
+          556,
+          771,
+          384
+        ],
+        "overlap": [
+          771,
+          384
+        ],
+        "changed": 75791,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "13.4325px",
+        "weight": "400",
+        "lineHeight": "19.4771px"
+      }
+    ]
+  },
+  "N09": {
+    "target": "N09",
+    "offset": 0,
+    "screenOffset": 0,
+    "w": 1536,
+    "h": 1024,
+    "fullDiff": 252235,
+    "components": [
+      {
+        "selector": "sn-student-top",
+        "reference": [
+          0,
+          0,
+          1536,
+          68
+        ],
+        "actual": [
+          0,
+          0,
+          1536,
+          65
+        ],
+        "overlap": [
+          1536,
+          65
+        ],
+        "changed": 14792,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "15.8848px",
+        "weight": "400",
+        "lineHeight": "27.7984px"
+      },
+      {
+        "selector": "sn-builder-view",
+        "reference": [
+          179,
+          180,
+          1070,
+          497
+        ],
+        "actual": [
+          22,
+          175,
+          1301,
+          467
+        ],
+        "overlap": [
+          1070,
+          467
+        ],
+        "changed": 63339,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "15.8848px",
+        "weight": "400",
+        "lineHeight": "27.7984px"
+      }
+    ]
+  },
+  "N10": {
+    "target": "N10",
+    "offset": 0,
+    "screenOffset": 0,
+    "w": 1536,
+    "h": 1024,
+    "fullDiff": 378153,
+    "components": [
+      {
+        "selector": "sn-student-top",
+        "reference": [
+          0,
+          0,
+          1536,
+          68
+        ],
+        "actual": [
+          0,
+          0,
+          1536,
+          68
+        ],
+        "overlap": [
+          1536,
+          68
+        ],
+        "changed": 10891,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "15.8848px",
+        "weight": "400",
+        "lineHeight": "27.7984px"
+      },
+      {
+        "selector": "sn-student-welcome",
+        "reference": [
+          23,
+          85,
+          1190,
+          171
+        ],
+        "actual": [
+          20,
+          88,
+          1304,
+          108
+        ],
+        "overlap": [
+          1190,
+          108
+        ],
+        "changed": 48054,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "15.8848px",
+        "weight": "400",
+        "lineHeight": "27.7984px"
+      }
+    ]
+  },
+  "N11": {
+    "target": "N11",
+    "offset": 0,
+    "screenOffset": 0,
+    "w": 1536,
+    "h": 1024,
+    "fullDiff": 374828,
+    "components": [
+      {
+        "selector": "sn-student-top",
+        "reference": [
+          0,
+          0,
+          1536,
+          68
+        ],
+        "actual": [
+          0,
+          0,
+          1536,
+          68
+        ],
+        "overlap": [
+          1536,
+          68
+        ],
+        "changed": 14648,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "15.8848px",
+        "weight": "400",
+        "lineHeight": "27.7984px"
+      },
+      {
+        "selector": "sn-planner-header",
+        "reference": [
+          14,
+          75,
+          1268,
+          118
+        ],
+        "actual": [
+          20,
+          88,
+          1304,
+          121
+        ],
+        "overlap": [
+          1268,
+          118
+        ],
+        "changed": 34782,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "15.8848px",
+        "weight": "400",
+        "lineHeight": "27.7984px"
+      },
+      {
+        "selector": "sn-planner-calendar",
+        "reference": [
+          404,
+          278,
+          866,
+          303
+        ],
+        "actual": [
+          322,
+          256,
+          1002,
+          284
+        ],
+        "overlap": [
+          866,
+          284
+        ],
+        "changed": 39001,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "15.8848px",
+        "weight": "400",
+        "lineHeight": "27.7984px"
+      }
+    ]
+  },
+  "N12": {
+    "target": "N12",
+    "offset": 0,
+    "screenOffset": 0,
+    "w": 1536,
+    "h": 1024,
+    "fullDiff": 284682,
+    "components": [
+      {
+        "selector": "sn-student-top",
+        "reference": [
+          0,
+          0,
+          1536,
+          68
+        ],
+        "actual": [
+          0,
+          0,
+          1536,
+          68
+        ],
+        "overlap": [
+          1536,
+          68
+        ],
+        "changed": 30197,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "15.8848px",
+        "weight": "400",
+        "lineHeight": "27.7984px"
+      },
+      {
+        "selector": "sn-notebook-frame",
+        "reference": [
+          18,
+          158,
+          1202,
+          841
+        ],
+        "actual": [
+          20,
+          189,
+          1304,
+          846
+        ],
+        "overlap": [
+          1202,
+          841
+        ],
+        "changed": 116617,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "15.8848px",
+        "weight": "400",
+        "lineHeight": "27.7984px"
+      }
+    ]
+  },
+  "N13": {
+    "target": "N13",
+    "offset": 0,
+    "screenOffset": 0,
+    "w": 1536,
+    "h": 1024,
+    "fullDiff": 236887,
+    "components": [
+      {
+        "selector": "sn-student-top",
+        "reference": [
+          0,
+          0,
+          1536,
+          68
+        ],
+        "actual": [
+          0,
+          0,
+          1536,
+          68
+        ],
+        "overlap": [
+          1536,
+          68
+        ],
+        "changed": 11751,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "15.8848px",
+        "weight": "400",
+        "lineHeight": "27.7984px"
+      },
+      {
+        "selector": "sn-advisor-metrics",
+        "reference": [
+          19,
+          157,
+          1242,
+          104
+        ],
+        "actual": [
+          20,
+          166,
+          1258,
+          90
+        ],
+        "overlap": [
+          1242,
+          90
+        ],
+        "changed": 13217,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "15.8848px",
+        "weight": "400",
+        "lineHeight": "27.7984px"
+      }
+    ]
+  },
+  "N14": {
+    "target": "N14",
+    "offset": 0,
+    "screenOffset": 0,
+    "w": 1536,
+    "h": 1024,
+    "fullDiff": 317209,
+    "components": [
+      {
+        "selector": "sn-student-top",
+        "reference": [
+          0,
+          0,
+          1536,
+          68
+        ],
+        "actual": [
+          0,
+          0,
+          1536,
+          68
+        ],
+        "overlap": [
+          1536,
+          68
+        ],
+        "changed": 14707,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "15.8848px",
+        "weight": "400",
+        "lineHeight": "27.7984px"
+      },
+      {
+        "selector": "sn-parent-profile",
+        "reference": [
+          22,
+          93,
+          453,
+          142
+        ],
+        "actual": [
+          24,
+          86,
+          400,
+          116
+        ],
+        "overlap": [
+          400,
+          116
+        ],
+        "changed": 12371,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "15.8848px",
+        "weight": "400",
+        "lineHeight": "27.7984px"
+      },
+      {
+        "selector": "sn-family-grid",
+        "reference": [
+          18,
+          365,
+          1256,
+          628
+        ],
+        "actual": [
+          24,
+          335,
+          1250,
+          592
+        ],
+        "overlap": [
+          1250,
+          592
+        ],
+        "changed": 122286,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "15.8848px",
+        "weight": "400",
+        "lineHeight": "27.7984px"
+      }
+    ]
+  },
+  "N15": {
+    "target": "F01",
+    "offset": 0,
+    "screenOffset": 0,
+    "w": 1536,
+    "h": 1024,
+    "fullDiff": 513169,
+    "components": [
+      {
+        "selector": "sn-header",
+        "reference": [
+          0,
+          0,
+          1536,
+          83
+        ],
+        "actual": [
+          0,
+          0,
+          1536,
+          82
+        ],
+        "overlap": [
+          1536,
+          82
+        ],
+        "changed": 29602,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "15.8848px",
+        "weight": "400",
+        "lineHeight": "27.7984px"
+      },
+      {
+        "selector": "sn-shop-banner",
+        "reference": [
+          20,
+          90,
+          1490,
+          147
+        ],
+        "actual": [
+          48,
+          100,
+          1440,
+          140
+        ],
+        "overlap": [
+          1440,
+          140
+        ],
+        "changed": 37086,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "lineHeight": "24.8px"
+      },
+      {
+        "selector": "sn-store-filters",
+        "reference": [
+          1193,
+          262,
+          313,
+          729
+        ],
+        "actual": [
+          1195,
+          260,
+          293,
+          808
+        ],
+        "overlap": [
+          293,
+          729
+        ],
+        "changed": 51855,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "lineHeight": "24.8px"
+      }
+    ]
+  },
+  "N16": {
+    "target": "F03",
+    "offset": 0,
+    "screenOffset": 0,
+    "w": 1536,
+    "h": 1024,
+    "fullDiff": 203798,
+    "components": [
+      {
+        "selector": "sn-header",
+        "reference": [
+          0,
+          0,
+          1536,
+          76
+        ],
+        "actual": [
+          0,
+          0,
+          1536,
+          77
+        ],
+        "overlap": [
+          1536,
+          76
+        ],
+        "changed": 22047,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "15.8848px",
+        "weight": "400",
+        "lineHeight": "27.7984px"
+      },
+      {
+        "selector": "sn-course-reference",
+        "reference": [
+          380,
+          136,
+          1118,
+          376
+        ],
+        "actual": [
+          380,
+          136,
+          1118,
+          376
+        ],
+        "overlap": [
+          1118,
+          376
+        ],
+        "changed": 71381,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "15.36px",
+        "weight": "400",
+        "lineHeight": "23.808px"
+      },
+      {
+        "selector": "sn-course-facts",
+        "reference": [
+          38,
+          136,
+          325,
+          352
+        ],
+        "actual": [
+          38,
+          136,
+          325,
+          352
+        ],
+        "overlap": [
+          325,
+          352
+        ],
+        "changed": 10216,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "15.36px",
+        "weight": "400",
+        "lineHeight": "23.808px"
+      },
+      {
+        "selector": "sn-detail-nav",
+        "reference": [
+          380,
+          528,
+          1118,
+          47
+        ],
+        "actual": [
+          380,
+          528,
+          1118,
+          47
+        ],
+        "overlap": [
+          1118,
+          47
+        ],
+        "changed": 10110,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "15.36px",
+        "weight": "400",
+        "lineHeight": "23.808px"
+      }
+    ]
+  },
+  "N17": {
+    "target": "N17",
+    "offset": 0,
+    "screenOffset": 0,
+    "w": 1536,
+    "h": 1024,
+    "fullDiff": 263521,
+    "components": [
+      {
+        "selector": "sn-header",
+        "reference": [
+          0,
+          0,
+          1536,
+          82
+        ],
+        "actual": [
+          0,
+          0,
+          1536,
+          75
+        ],
+        "overlap": [
+          1536,
+          75
+        ],
+        "changed": 13136,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "15.8848px",
+        "weight": "400",
+        "lineHeight": "27.7984px"
+      },
+      {
+        "selector": "sn-purchase-stages",
+        "reference": [
+          259,
+          107,
+          1010,
+          73
+        ],
+        "actual": [
+          278,
+          160,
+          980,
+          68
+        ],
+        "overlap": [
+          980,
+          68
+        ],
+        "changed": 10640,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "15.8848px",
+        "weight": "400",
+        "lineHeight": "27.7984px"
+      }
+    ]
+  },
+  "N18": {
+    "target": "N18",
+    "offset": 0,
+    "screenOffset": 0,
+    "w": 1536,
+    "h": 1024,
+    "fullDiff": 441685,
+    "components": [
+      {
+        "selector": "sn-header",
+        "reference": [
+          0,
+          0,
+          1536,
+          84
+        ],
+        "actual": [
+          0,
+          0,
+          1536,
+          75
+        ],
+        "overlap": [
+          1536,
+          75
+        ],
+        "changed": 15204,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "15.8848px",
+        "weight": "400",
+        "lineHeight": "27.7984px"
+      },
+      {
+        "selector": "sn-reader-layout",
+        "reference": [
+          18,
+          112,
+          1505,
+          900
+        ],
+        "actual": [
+          15,
+          87,
+          1505,
+          942
+        ],
+        "overlap": [
+          1505,
+          900
+        ],
+        "changed": 402779,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "15.8848px",
+        "weight": "400",
+        "lineHeight": "27.7984px"
+      }
+    ]
+  },
+  "N19": {
+    "target": "N19",
+    "offset": 0,
+    "screenOffset": 0,
+    "w": 1568,
+    "h": 1003,
+    "fullDiff": 377181,
+    "components": [
+      {
+        "selector": "sn-student-top",
+        "reference": [
+          0,
+          0,
+          1568,
+          68
+        ],
+        "actual": [
+          0,
+          0,
+          1568,
+          68
+        ],
+        "overlap": [
+          1568,
+          68
+        ],
+        "changed": 13087,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "15.9424px",
+        "weight": "400",
+        "lineHeight": "27.8992px"
+      },
+      {
+        "selector": "sn-public-exam-hero",
+        "reference": [
+          354,
+          87,
+          934,
+          145
+        ],
+        "actual": [
+          20,
+          88,
+          1336,
+          155
+        ],
+        "overlap": [
+          934,
+          145
+        ],
+        "changed": 61180,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "15.9424px",
+        "weight": "400",
+        "lineHeight": "27.8992px"
+      }
+    ]
+  },
+  "N20": {
+    "target": "N20",
+    "offset": 0,
+    "screenOffset": 0,
+    "w": 1672,
+    "h": 941,
+    "fullDiff": 307663,
+    "components": [
+      {
+        "selector": "sn-student-top",
+        "reference": [
+          0,
+          0,
+          1672,
+          68
+        ],
+        "actual": [
+          0,
+          0,
+          1672,
+          65
+        ],
+        "overlap": [
+          1672,
+          65
+        ],
+        "changed": 18233,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "lineHeight": "28px"
+      },
+      {
+        "selector": "sn-builder-view",
+        "reference": [
+          21,
+          174,
+          1334,
+          730
+        ],
+        "actual": [
+          22,
+          175,
+          1381,
+          518
+        ],
+        "overlap": [
+          1334,
+          518
+        ],
+        "changed": 140629,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "lineHeight": "28px"
+      }
+    ]
+  },
+  "N21": {
+    "target": "F11",
+    "offset": 0,
+    "screenOffset": 0,
+    "w": 1672,
+    "h": 941,
+    "fullDiff": 550887,
+    "components": [
+      {
+        "selector": "sn-student-top",
+        "reference": [
+          0,
+          0,
+          1672,
+          68
+        ],
+        "actual": [
+          0,
+          0,
+          1672,
+          68
+        ],
+        "overlap": [
+          1672,
+          68
+        ],
+        "changed": 12946,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "lineHeight": "28px"
+      },
+      {
+        "selector": "sn-oc-hero",
+        "reference": [
+          465,
+          213,
+          914,
+          202
+        ],
+        "actual": [
+          20,
+          88,
+          1440,
+          145
+        ],
+        "overlap": [
+          914,
+          145
+        ],
+        "changed": 43762,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "lineHeight": "28px"
+      },
+      {
+        "selector": "sn-oc-card",
+        "reference": [
+          463,
+          428,
+          916,
+          147
+        ],
+        "actual": [
+          747,
+          355,
+          713,
+          260
+        ],
+        "overlap": [
+          713,
+          147
+        ],
+        "changed": 24479,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "lineHeight": "28px"
+      }
+    ]
+  },
+  "N22": {
+    "target": "N22",
+    "offset": 0,
+    "screenOffset": 0,
+    "w": 1536,
+    "h": 1024,
+    "fullDiff": 448540,
+    "components": [
+      {
+        "selector": "sn-header",
+        "reference": [
+          0,
+          0,
+          1536,
+          75
+        ],
+        "actual": [
+          0,
+          0,
+          1536,
+          75
+        ],
+        "overlap": [
+          1536,
+          75
+        ],
+        "changed": 31291,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "15.8848px",
+        "weight": "400",
+        "lineHeight": "27.7984px"
+      },
+      {
+        "selector": "sn-consult-banner",
+        "reference": [
+          25,
+          92,
+          1336,
+          196
+        ],
+        "actual": [
+          28,
+          94,
+          1481,
+          208
+        ],
+        "overlap": [
+          1336,
+          196
+        ],
+        "changed": 118721,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "15.8848px",
+        "weight": "400",
+        "lineHeight": "27.7984px"
+      }
+    ]
+  },
+  "N23": {
+    "target": "N23",
+    "offset": 0,
+    "screenOffset": 0,
+    "w": 1536,
+    "h": 1024,
+    "fullDiff": 341752,
+    "components": [
+      {
+        "selector": "sn-student-top",
+        "reference": [
+          0,
+          0,
+          1536,
+          68
+        ],
+        "actual": [
+          0,
+          0,
+          1536,
+          68
+        ],
+        "overlap": [
+          1536,
+          68
+        ],
+        "changed": 14211,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "15.8848px",
+        "weight": "400",
+        "lineHeight": "27.7984px"
+      },
+      {
+        "selector": "sn-student-welcome",
+        "reference": [
+          24,
+          97,
+          1291,
+          133
+        ],
+        "actual": [
+          20,
+          88,
+          1304,
+          108
+        ],
+        "overlap": [
+          1291,
+          108
+        ],
+        "changed": 35086,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "15.8848px",
+        "weight": "400",
+        "lineHeight": "27.7984px"
+      }
+    ]
+  },
+  "N24": {
+    "target": "N24",
+    "offset": 0,
+    "screenOffset": 0,
+    "w": 1536,
+    "h": 1024,
+    "fullDiff": 330876,
+    "components": [
+      {
+        "selector": "sn-student-top",
+        "reference": [
+          0,
+          0,
+          1536,
+          68
+        ],
+        "actual": [
+          0,
+          0,
+          1536,
+          68
+        ],
+        "overlap": [
+          1536,
+          68
+        ],
+        "changed": 11955,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "15.8848px",
+        "weight": "400",
+        "lineHeight": "27.7984px"
+      },
+      {
+        "selector": "sn-planner-calendar",
+        "reference": [
+          367,
+          145,
+          910,
+          329
+        ],
+        "actual": [
+          322,
+          225,
+          1002,
+          284
+        ],
+        "overlap": [
+          910,
+          284
+        ],
+        "changed": 31635,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "15.8848px",
+        "weight": "400",
+        "lineHeight": "27.7984px"
+      }
+    ]
+  },
+  "N25": {
+    "target": "N25",
+    "offset": 0,
+    "screenOffset": 0,
+    "w": 1536,
+    "h": 1024,
+    "fullDiff": 317766,
+    "components": [
+      {
+        "selector": "sn-header",
+        "reference": [
+          0,
+          0,
+          1536,
+          69
+        ],
+        "actual": [
+          0,
+          0,
+          1536,
+          75
+        ],
+        "overlap": [
+          1536,
+          69
+        ],
+        "changed": 16594,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "15.8848px",
+        "weight": "400",
+        "lineHeight": "27.7984px"
+      },
+      {
+        "selector": "sn-booking-profile",
+        "reference": [
+          1075,
+          83,
+          426,
+          896
+        ],
+        "actual": [
+          1123,
+          94,
+          385,
+          856
+        ],
+        "overlap": [
+          385,
+          856
+        ],
+        "changed": 137208,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "15.8848px",
+        "weight": "400",
+        "lineHeight": "27.7984px"
+      },
+      {
+        "selector": "sn-booking-main",
+        "reference": [
+          24,
+          86,
+          1023,
+          880
+        ],
+        "actual": [
+          28,
+          94,
+          1076,
+          856
+        ],
+        "overlap": [
+          1023,
+          856
+        ],
+        "changed": 120522,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "15.8848px",
+        "weight": "400",
+        "lineHeight": "27.7984px"
+      }
+    ]
+  },
+  "N26": {
+    "target": "N26",
+    "offset": 0,
+    "screenOffset": 0,
+    "w": 1672,
+    "h": 941,
+    "fullDiff": 233242,
+    "components": [
+      {
+        "selector": "sn-student-top",
+        "reference": [
+          0,
+          0,
+          1672,
+          68
+        ],
+        "actual": [
+          0,
+          0,
+          1672,
+          68
+        ],
+        "overlap": [
+          1672,
+          68
+        ],
+        "changed": 13873,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "lineHeight": "28px"
+      },
+      {
+        "selector": "sn-advisor-metrics",
+        "reference": [
+          17,
+          105,
+          1349,
+          108
+        ],
+        "actual": [
+          20,
+          167,
+          1392,
+          93
+        ],
+        "overlap": [
+          1349,
+          93
+        ],
+        "changed": 13801,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "lineHeight": "28px"
+      },
+      {
+        "selector": "sn-advisor-request",
+        "reference": [
+          366,
+          418,
+          1003,
+          115
+        ],
+        "actual": [
+          399,
+          480,
+          994,
+          220
+        ],
+        "overlap": [
+          994,
+          115
+        ],
+        "changed": 21042,
+        "font": "Vazirmatn, Tahoma, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "lineHeight": "28px"
+      }
+    ]
+  }
+}
