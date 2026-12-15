@@ -75,7 +75,7 @@ function sn_catalog_card($record, $view) {
                 if ($subject) $facts[]=['list',$subject];
             if ($facts): ?><ul class="sn-listing-facts"><?php foreach(($view === 'shop' ? array_slice($facts,0,2) : $facts) as [$icon,$fact]): ?><li><?php sn_home_icon($icon); ?><span><?php echo esc_html($fact); ?></span></li><?php endforeach; ?></ul><?php endif; ?>
             <div class="sn-listing-actions">
-                <?php if ($view !== 'free-videos') : ?><span class="sn-collection-price"><?php echo (string) $product->get_price() === '0' ? 'رایگان' : wp_kses_post(sn_store_price($product, $view === 'shop')); ?></span><?php endif; ?>
+                <?php if ($view !== 'free-videos') : ?><span class="sn-collection-price" dir="rtl"><?php echo (string) $product->get_price() === '0' ? 'رایگان' : wp_kses_post(sn_store_price($product, $view === 'shop')); ?></span><?php endif; ?>
                 <?php if ($view === 'shop' && !($kind === 'course' || $kind === 'package' ? (float) $product->get_price() === 0.0 : false) && $product->is_purchasable() && $product->is_in_stock() && $product->is_type('simple')) : ?>
                     <form method="post" action="<?php echo esc_url(sn_url('shop')); ?>">
                         <button class="sn-button" name="add-to-cart" value="<?php echo esc_attr($product->get_id()); ?>"><?php sn_home_icon('cart'); ?> افزودن به سبد</button>

@@ -3,6 +3,11 @@ defined('ABSPATH') || exit;
 
 function sn_home_icon($name) {
     $icons = array(
+        'graduate' => '<path d="M2 8l10-5 10 5-10 5L2 8zm4 2v6q6 5 12 0v-6m4-2v8"/>',
+        'gift' => '<path d="M3 12h18V7H3zm2 0v9h14v-9m-7-5v14m0-14C2 8 6-3 12 7c6-10 10 1 0 0z"/>',
+        'check-circle' => '<circle cx="12" cy="12" r="10"/><path d="m7 12 3 3 7-7"/>',
+        'folder' => '<path d="M3 5h7l2 2h9v13H3z"/>',
+        'lock' => '<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/>',
         'bag' => '<path d="M4 7h16l2 14H2L4 7zM8 9V5a4 4 0 0 1 8 0v4"/>',
         'info' => '<circle cx="12" cy="12" r="10"/><path d="M12 11v6m0-10h.01"/>',
         'target' => '<circle cx="11" cy="13" r="9"/><circle cx="11" cy="13" r="5"/><path d="m11 13 10-10m-5 0h5v5"/>',

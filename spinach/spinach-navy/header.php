@@ -1,8 +1,8 @@
 <!doctype html>
-<html <?php language_attributes(); ?> dir="rtl">
+<html <?php language_attributes(); ?>>
 <head><meta charset="<?php bloginfo('charset'); ?>"><meta name="viewport" content="width=device-width, initial-scale=1"><?php wp_head(); ?></head>
-<?php $sn_purchase_kind = function_exists('is_product') && is_product() && function_exists('sn_catalog_kind') ? sn_catalog_kind(get_queried_object_id()) : ''; $sn_purchase_header = in_array($sn_purchase_kind,['book','digital-book'],true) ? 'book' : (in_array($sn_purchase_kind,['course','package'],true) ? 'course' : ''); $sn_visual_page = $sn_purchase_header ?: (sn_view() === 'shop' ? 'store' : ''); ?>
-<body <?php body_class(array_filter(['sn-site', $sn_visual_page ? 'sn-visual-'.$sn_visual_page : ''])); ?>><?php wp_body_open(); ?>
+<?php $sn_purchase_kind = function_exists('is_product') && is_product() && function_exists('sn_catalog_kind') ? sn_catalog_kind(get_queried_object_id()) : ''; $sn_purchase_header = in_array($sn_purchase_kind,['book','digital-book'],true) ? 'book' : (in_array($sn_purchase_kind,['course','package'],true) ? 'course' : ''); $sn_visual_page = $sn_purchase_header ?: (in_array(sn_view(), ['shop','school-textbooks'], true) ? 'store' : ''); ?>
+<body <?php body_class(array_filter(['sn-site', is_front_page() && !sn_view() || sn_view() === 'home' ? 'sn-academy-home' : '', $sn_visual_page ? 'sn-visual-'.$sn_visual_page : ''])); ?>><?php wp_body_open(); ?>
 <header class="sn-header<?php if($sn_purchase_header) echo ' sn-purchase-header sn-purchase-header-'.esc_attr($sn_purchase_header); ?>">
     <div class="sn-frame sn-nav">
         <a class="sn-brand" href="<?php echo esc_url(home_url('/')); ?>"><img src="<?php echo esc_url(sn_asset('logo.webp')); ?>" alt="" width="34" height="32"> آکادمی اسپیناچ</a>

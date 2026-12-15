@@ -1,5 +1,5 @@
 /* Scoped chrome for store 02, book 02 and course 03. Font files already in theme remain fallback. */
-:is(.sn-visual-store,.sn-visual-book,.sn-visual-course){font-family:'Noto Sans Arabic',Noto,Tahoma,sans-serif;--sn-font:'Noto Sans Arabic',Noto,Tahoma,sans-serif;font-synthesis:none}
+:is(.sn-visual-store,.sn-visual-book,.sn-visual-course){font-family:Vazirmatn,Tahoma,sans-serif;--sn-font:Vazirmatn,Tahoma,sans-serif;font-synthesis:none}
 :is(.sn-visual-store,.sn-visual-book,.sn-visual-course) .sn-header{background:linear-gradient(105deg,#101e33,#0b1c30 62%,#102743);border-bottom:1px solid #364b64}
 :is(.sn-visual-store,.sn-visual-book,.sn-visual-course) .sn-header .sn-brand{font-size:clamp(20px,1.55vw,25px);font-weight:900;line-height:1.45;gap:8px}
 :is(.sn-visual-store,.sn-visual-book,.sn-visual-course) .sn-header .sn-brand img{width:36px;height:36px;object-fit:contain}

@@ -56,67 +56,6 @@ document.querySelectorAll('[data-sn-slider]').forEach((slider) => {
         }
     });
 });
-const notebook = document.querySelector('#sn-note');
-if (notebook) {
-    const text = document.querySelector('#sn-note-text');
-    const status = document.querySelector('#sn-note-status');
-    try { text.value = sessionStorage.getItem('sn-notebook-demo') || ''; } catch {}
-    notebook.addEventListener('submit', (event) => {
-        event.preventDefault();
-        try {
-            sessionStorage.setItem('sn-notebook-demo', text.value);
-            status.textContent = 'یادداشت در همین نشست مرورگر ذخیره شد.';
-        } catch {
-            status.textContent = 'ذخیره در این مرورگر ممکن نیست.';
-        }
-    });
-}
-const store = document.querySelector('[data-sn-store]');
-if (store) {
-    const form = store.querySelector('form');
-    const cards = [...store.querySelectorAll('.sn-products article')];
-    const tabs = [...store.querySelectorAll('[data-sn-category]')];
-    let category = '';
-    function filter() {
-        const data = new FormData(form);
-        let count = 0;
-        cards.forEach((card) => {
-            const matches = ['grade', 'subject', 'type'].every((name) => {
-                const selected = data.getAll(name);
-                return selected.length === 0 || selected.includes(card.dataset[name]);
-            });
-            card.hidden = !matches || (category !== '' && card.dataset.type !== category);
-            if (!card.hidden) count++;
-        });
-        store.querySelector('[data-sn-count]').textContent = 'نمایش ' + count.toLocaleString('fa-IR') + ' محصول نمونه';
-    }
-    form.addEventListener('submit', (event) => {
-        event.preventDefault();
-        filter();
-    });
-    form.addEventListener('reset', () => setTimeout(filter, 0));
-    tabs.forEach((tab) => tab.addEventListener('click', () => {
-        category = tab.dataset.snCategory;
-        tabs.forEach((item) => {
-            item.setAttribute('aria-pressed', String(item === tab));
-            item.classList.toggle('sn-light', item !== tab);
-        });
-        filter();
-    }));
-}
-
-const checklist = document.querySelector('[data-sn-checklist]');
-if (checklist) {
-    const boxes = [...checklist.querySelectorAll('input[type="checkbox"]')];
-    const count = checklist.querySelector('[data-sn-check-count]');
-    const format = (number) => number.toLocaleString('fa-IR');
-    const update = () => {
-        count.textContent = format(boxes.filter((box) => box.checked).length) + ' از ' + format(boxes.length) + ' انجام شده';
-    };
-    checklist.addEventListener('change', update);
-    update();
-}
-
 document.querySelectorAll('[data-sn-product-gallery]').forEach(gallery => {
     const photo = gallery.parentElement.querySelector('[data-sn-product-image]');
     const links = [...gallery.querySelectorAll('a')];
@@ -207,4 +146,47 @@ if (bookReviewPanel) {
     addEventListener('hashchange', openBookReviews);
     openBookReviews();
 }
-;document.addEventListener('DOMContentLoaded',function(){const panel=document.querySelector('#sn-store-filters'),open=document.querySelector('.sn-filter-open');if(!panel||!open)return;const close=panel.querySelector('.sn-filter-close');const set=v=>{panel.classList.toggle('is-open',v);open.setAttribute('aria-expanded',String(v));if(v)close.focus();else open.focus();};open.addEventListener('click',()=>set(true));close.addEventListener('click',()=>set(false));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&panel.classList.contains('is-open'))set(false);});});
+
+// Store and textbook filters share a bottom sheet on narrow viewports.
+(() => {
+    const panel = document.querySelector('#sn-store-filters');
+    const open = document.querySelector('.sn-filter-open');
+    if (!panel || !open) return;
+    const close = panel.querySelector('.sn-filter-close');
+    const mobile = matchMedia('(max-width:850px)');
+    function toggle(show) {
+        panel.classList.toggle('is-open', show);
+        open.setAttribute('aria-expanded', String(show));
+        if (show) {
+            panel.setAttribute('role','dialog');
+            panel.setAttribute('aria-modal','true');
+            close.focus();
+        } else {
+            panel.removeAttribute('role');
+            panel.removeAttribute('aria-modal');
+            if (mobile.matches) open.focus();
+        }
+    }
+    open.addEventListener('click', () => toggle(true));
+    close.addEventListener('click', () => toggle(false));
+    mobile.addEventListener('change', () => {
+        if (panel.classList.contains('is-open')) toggle(false);
+    });
+    document.addEventListener('pointerdown', e => {
+        if (panel.classList.contains('is-open') && !panel.contains(e.target)) {
+            e.preventDefault();
+            toggle(false);
+        }
+    });
+    panel.addEventListener('keydown', e => {
+        if (!panel.classList.contains('is-open')) return;
+        if (e.key === 'Escape') toggle(false);
+        if (e.key !== 'Tab') return;
+        const items = [...panel.querySelectorAll('summary,button,a,input,select')].filter(n => !n.disabled && n.getClientRects().length);
+        const first = items[0], last = items[items.length - 1];
+        if ((e.shiftKey && e.target === first) || (!e.shiftKey && e.target === last)) {
+            e.preventDefault();
+            (e.shiftKey ? last : first).focus();
+        }
+    });
+})();

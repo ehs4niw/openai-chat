@@ -73,19 +73,17 @@ add_action('after_setup_theme', function () {
     register_nav_menus(array('primary' => 'منوی اصلی اسپیناچ'));
 });
 add_action('wp_enqueue_scripts', function () {
-    wp_enqueue_style('spinach-layout', sn_asset('style.css'), array(), '2.0.2');
-    wp_enqueue_style('spinach-navy', sn_asset('navy.css'), array('spinach-layout'), '2.0.2');
-    wp_enqueue_style('spinach-typography', sn_asset('typography.css'), array('spinach-navy'), '2.0.2');
-    wp_enqueue_style('spinach-catalog', sn_asset('catalog.css'), array('spinach-typography'), '2.0.2');
-    wp_enqueue_style('spinach-store-reference', sn_asset('store-reference.css'), array('spinach-catalog'), '2.0.4');
-    wp_enqueue_style('spinach-book-reference', sn_asset('book-reference.css'), array('spinach-catalog'), '2.0.4');
-    if (sn_view() === 'shop' || (function_exists('is_product') && is_product() && in_array(sn_catalog_kind(get_queried_object_id()), ['book','digital-book','course','package'], true))) {
-        if (apply_filters('spinach_reference_webfont', true)) wp_enqueue_style('spinach-reference-font', 'https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700;800;900&display=swap', [], null);
-        wp_enqueue_style('spinach-reference-chrome', sn_asset('reference-chrome.css'), ['spinach-commerce-layout'], '2.0.4');
+    wp_enqueue_style('spinach-layout', sn_asset('style.css'), array(), '2.1.0');
+    wp_enqueue_style('spinach-navy', sn_asset('navy.css'), array('spinach-layout'), '2.1.0');
+    wp_enqueue_style('spinach-typography', sn_asset('typography.css'), array('spinach-navy'), '2.1.0');
+    wp_enqueue_style('spinach-catalog', sn_asset('catalog.css'), array('spinach-typography'), '2.1.0');
+    if (in_array(sn_view(), ['shop','school-textbooks'], true)) wp_enqueue_style('spinach-store-reference', sn_asset('store-reference.css'), array('spinach-catalog'), '2.1.0');
+    if (function_exists('is_product') && is_product()) wp_enqueue_style('spinach-book-reference', sn_asset('book-reference.css'), array('spinach-catalog'), '2.1.0');
+    if (in_array(sn_view(), ['shop','school-textbooks'], true) || (function_exists('is_product') && is_product() && in_array(sn_catalog_kind(get_queried_object_id()), ['book','digital-book','course','package'], true))) {
+        wp_enqueue_style('spinach-reference-chrome', sn_asset('reference-chrome.css'), ['spinach-commerce-layout'], '2.1.0');
     }
-    wp_enqueue_style('spinach-commerce-layout', sn_asset('commerce-layout.css'), ['spinach-book-reference','spinach-store-reference'], '2.0.2');
-    wp_enqueue_script('spinach-demo', sn_asset('demo.js'), array(), '2.0.2', true);
-    wp_enqueue_script('spinach-ui', sn_asset('interface.js'), array(), '2.0.2', true);
+    wp_enqueue_style('spinach-commerce-layout', sn_asset('commerce-layout.css'), ['spinach-catalog'], '2.1.0');
+    wp_enqueue_script('spinach-ui', sn_asset('interface.js'), array(), '2.1.0', true);
 });
 
 add_action('admin_menu', function () {
@@ -103,7 +101,7 @@ function sn_setup_screen() {
         <div class="notice notice-info"><p><?php echo esc_html($created); ?> برگه ساخته شد. مسیرها را از جدول زیر باز کنید.</p></div>
     <?php endif; ?>
     <p>۲۶ طرح در بسته وجود دارد. اجرا برگه‌های لازم را می‌سازد و صفحهٔ اسپیناچ را به‌عنوان خانه تنظیم می‌کند. برگه‌های موجود بازنویسی نمی‌شوند.</p>
-    <p>پنل‌ها و آزمون‌ها در این بسته نمایش آزمایشی‌اند. برای خرید واقعی، ووکامرس را نصب و برگه‌های سبد و تسویه و درگاه را تنظیم کنید.</p>
+    <p>برای پنل‌ها و آزمون‌ها، افزونه سامانه اسپیناچ را فعال کنید. برای خرید واقعی، ووکامرس را نصب و برگه‌های سبد و تسویه و درگاه را تنظیم کنید.</p>
     <p>برای نمایش خودکار در خانه، محصول ووکامرس را در دستهٔ «کتاب‌ها» یا «دوره رایگان» منتشر کنید. تصویر محصول به‌عنوان کاور نمایش داده می‌شود.</p>
     <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
         <input type="hidden" name="action" value="sn_setup">
@@ -113,7 +111,7 @@ function sn_setup_screen() {
     <?php foreach (sn_pages() as $key => $page) : ?>
         <tr><td><?php echo esc_html($page['title']); ?></td>
             <td><a href="<?php echo esc_url(sn_url($key)); ?>">باز کردن</a></td>
-            <td><a href="<?php echo esc_url(get_theme_file_uri('/references/' . $key . '.webp')); ?>"><?php echo esc_html($page['reference']); ?></a></td></tr>
+            <td><?php echo esc_html($page['reference']); ?></td></tr>
     <?php endforeach; ?>
     </tbody></table></div>
     <?php
@@ -173,17 +171,6 @@ add_filter('template_include', function ($template) {
 
 function sn_link($key, $text, $class = '') {
     printf('<a class="%s" href="%s">%s</a>', esc_attr($class), esc_url(sn_url($key)), esc_html($text));
-}
-
-function sn_fragment($key) {
-    $markup = file_get_contents(__DIR__ . '/templates/' . $key . '.html');
-    echo preg_replace_callback('/\{\{([a-z-]+)\}\}(?:\?advisor=(\d+))?/', function ($match) {
-        $url = sn_url($match[1]);
-        if (isset($match[2])) {
-            $url = add_query_arg('advisor', absint($match[2]), $url);
-        }
-        return esc_url($url);
-    }, $markup);
 }
 
 add_filter('woocommerce_add_to_cart_redirect', function ($url) {
