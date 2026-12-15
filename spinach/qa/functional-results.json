@@ -1,0 +1,70 @@
+{
+  "assignment": [
+    "PASS"
+  ],
+  "resources": [
+    "PASS"
+  ],
+  "panel-menu": [
+    "PASS"
+  ],
+  "class-filter": [
+    "PASS"
+  ],
+  "reader": [
+    "PASS"
+  ],
+  "tabs": [
+    "PASS"
+  ],
+  "notebook": [
+    "PASS"
+  ],
+  "planner": [
+    "PASS"
+  ],
+  "quiz": [
+    "PASS"
+  ],
+  "family": [
+    "PASS"
+  ],
+  "booking": [
+    "FAIL",
+    "PASS"
+  ],
+  "store": [
+    "PASS"
+  ],
+  "learning": [
+    "PASS"
+  ],
+  "restricted": [
+    "PASS"
+  ],
+  "roster": [
+    "PASS"
+  ],
+  "classes": [
+    "PASS"
+  ],
+  "media": [
+    "PASS"
+  ],
+  "review": [
+    "PASS"
+  ],
+  "checkout": [
+    "FAIL",
+    "PASS"
+  ],
+  "login-form": [
+    "PASS"
+  ],
+  "draft-course": [
+    "PASS"
+  ],
+  "draft-package": [
+    "PASS"
+  ]
+}

@@ -1,0 +1,330 @@
+{
+  "F01": {
+    "file": "01-store-design-2.png",
+    "sha256": "7aafbd42b822d5476e16430a64098d549a3fbc77193fbbfb339a5841deabd082",
+    "size": [
+      1448,
+      1086
+    ]
+  },
+  "F02": {
+    "file": "02-book-purchase.png",
+    "sha256": "43ea6751b70743184b6d6ce1614fde180d7a4ef704756f6228e273443f1622ad",
+    "size": [
+      1148,
+      1371
+    ]
+  },
+  "F03": {
+    "file": "03-course-details.png",
+    "sha256": "409a8687a3a5ea973968833b34502e7f2b08a5b2329f9cddde74b170b0fe82f4",
+    "size": [
+      1536,
+      1024
+    ]
+  },
+  "F04": {
+    "file": "04-learning-environment-design-5.png",
+    "sha256": "0068b0816001b18c39e31dfc55f0a62d776fd7abcc6acacccadd00642b943876",
+    "size": [
+      995,
+      1581
+    ]
+  },
+  "F05": {
+    "file": "05-library-management.png",
+    "sha256": "49876761f825c4a4026c08cb08e5db0de1245ce0aea39d18dc59e6cfaf162002",
+    "size": [
+      1536,
+      1024
+    ]
+  },
+  "F06": {
+    "file": "06-ministry-textbooks-management.png",
+    "sha256": "58462883f58a82c7cff5090fb92adc5ced110b4f698b17550eb1713020413d93",
+    "size": [
+      1536,
+      1024
+    ]
+  },
+  "F07": {
+    "file": "07-education-and-store.png",
+    "sha256": "529dba44c1d8b6b3ebf1efdbf26e81ea89d776ca690055d7d373e2988b3b08bf",
+    "size": [
+      1536,
+      1024
+    ]
+  },
+  "F08": {
+    "file": "08-add-resource.png",
+    "sha256": "79f2dd16a9cb170f40ddd484cab68a5182cb04c050e80158f1ace23c58acb559",
+    "size": [
+      1568,
+      1003
+    ]
+  },
+  "F09": {
+    "file": "09-online-class-management.png",
+    "sha256": "bdbee1083ba035cec7d696fbb2e70431c3cafed97b5ac572eb8645913eb03543",
+    "size": [
+      1672,
+      941
+    ]
+  },
+  "F10": {
+    "file": "10-create-online-class.png",
+    "sha256": "a9ef926c3034ce138633b254a032974cec7222e267f8edbbf6375ef17fe6c0e3",
+    "size": [
+      1536,
+      1024
+    ]
+  },
+  "F11": {
+    "file": "11-student-online-classes.png",
+    "sha256": "50f331b71bce4b1f73f9dceba8ed4597c75b003d389e752b4ea63dd7c4de1b60",
+    "size": [
+      1536,
+      1024
+    ]
+  },
+  "F13": {
+    "file": "13-book-editor-step-1.png",
+    "sha256": "5d382b2cf69196b1e4a02de7fe7b7af4fd7e3affd42bef2e45d7001f63606484",
+    "size": [
+      1536,
+      1024
+    ]
+  },
+  "F14": {
+    "file": "14-book-editor-step-2.png",
+    "sha256": "a2beb9135f67251aca99c5c82f51247f64b464b80424a497af6f05cc8cdca09a",
+    "size": [
+      1536,
+      1024
+    ]
+  },
+  "F14b": {
+    "file": "14b-book-editor-samples-design-2.png",
+    "sha256": "29eb152e898b2e43ffb613e7753a77a2b23eb0ddc33089e0af2e5aba5c33ea39",
+    "size": [
+      1199,
+      464
+    ]
+  },
+  "F15": {
+    "file": "15-book-editor-step-3.png",
+    "sha256": "39c7d327bb55a2db73021f5655bffaf54206876a0ef5769bd4dfbd6bacc82fd9",
+    "size": [
+      1536,
+      1024
+    ]
+  },
+  "N00": {
+    "file": "00-approved-homepage.png",
+    "sha256": "4d5a788e1f767ab4e6470f5eab8a4f60dac30cd53df113f176eb306c04dc19bb",
+    "size": [
+      853,
+      1280
+    ]
+  },
+  "N01": {
+    "file": "01-03-student-dashboard.png",
+    "sha256": "641ec5351131ceb254ce39e32698aa7b9a944db0e64d53eebb33f15a4d12ea4a",
+    "size": [
+      1536,
+      1024
+    ]
+  },
+  "N02": {
+    "file": "02-05-exam-report.png",
+    "sha256": "eaf5dc06b933b1c081cd39a179e8902a78fde411d29a71c8d061d75780fd5efa",
+    "size": [
+      1536,
+      1024
+    ]
+  },
+  "N03": {
+    "file": "03-06-exam-assignment.png",
+    "sha256": "a9680503537459cf43d7db776c2607ba3871a60310c4f6f4e793a97a7e6e40af",
+    "size": [
+      1536,
+      1024
+    ]
+  },
+  "N04": {
+    "file": "04-07-exam-assignment-approved.png",
+    "sha256": "e0c3c4f66b7634d395bb70ecf0f00c5957ecfe6d09f5c8bee0908047f14ab384",
+    "size": [
+      1536,
+      1024
+    ]
+  },
+  "N05": {
+    "file": "05-mock-exams.png",
+    "sha256": "a2b212a357139799309f55f11a98c01c9e6b54b78ec247d39c9d6cac090e7fe4",
+    "size": [
+      1536,
+      1024
+    ]
+  },
+  "N07": {
+    "file": "07-03-book-purchase.png",
+    "sha256": "55673c01d645e41b54a22a106054eafdcb802b177d6e9639d1ae8da5a2dc5abb",
+    "size": [
+      1148,
+      1371
+    ]
+  },
+  "N08": {
+    "file": "08-04-learning-checklist.png",
+    "sha256": "18af694c5e54184766d53b3e042d59d99421164d7384d18f95dcd2139832bf9d",
+    "size": [
+      995,
+      1581
+    ]
+  },
+  "N09": {
+    "file": "09-personal-exam-builder.png",
+    "sha256": "1b0d81b52cdc9a892ec5998c644c57fae9b3e01de0be0405e502dd630818af5b",
+    "size": [
+      1536,
+      1024
+    ]
+  },
+  "N10": {
+    "file": "10-student-dashboard-alternative.png",
+    "sha256": "9b9e1f5e90279b48c31e8c15d771902381fb8a075a63bb8a99b19f5d63c82ace",
+    "size": [
+      1536,
+      1024
+    ]
+  },
+  "N11": {
+    "file": "11-free-study-planner.png",
+    "sha256": "e558956507a9b189599ffbd98ec24be1c9782052100cf99b3a75b8e5a04e1d21",
+    "size": [
+      1536,
+      1024
+    ]
+  },
+  "N12": {
+    "file": "12-personal-notebook.png",
+    "sha256": "425342c255e3457f2406f2bab99fa2462a0044eca17671cb7f478d41bd65aac2",
+    "size": [
+      1536,
+      1024
+    ]
+  },
+  "N13": {
+    "file": "13-counselor-panel.png",
+    "sha256": "05a8aefebfa94efbc6210cc81513a1da71e340ceee4ade7fd9eded616cde3706",
+    "size": [
+      1536,
+      1024
+    ]
+  },
+  "N14": {
+    "file": "14-15-parent-panel.png",
+    "sha256": "4c95dc92f3b169f67b0d9fc92482090ea1fa39ea997069a99d48914eae772cef",
+    "size": [
+      1536,
+      1024
+    ]
+  },
+  "N15": {
+    "file": "15-02-store.png",
+    "sha256": "d128bc335a9c411dc9f5ff5f73e59d6d65512d1a838f705979e781ac929aa788",
+    "size": [
+      1536,
+      1024
+    ]
+  },
+  "N16": {
+    "file": "16-03-product.png",
+    "sha256": "4a0cf2c6ac99eab7f3434ab7c51ee152df7571efcbf753bf38ac3198a216adc4",
+    "size": [
+      1536,
+      1024
+    ]
+  },
+  "N17": {
+    "file": "17-04-cart-checkout.png",
+    "sha256": "6b5d0fb5298b2cf93c2aff2ed7e6c96cc27fe5e1c05ea631177cacec8bca2ed8",
+    "size": [
+      1536,
+      1024
+    ]
+  },
+  "N18": {
+    "file": "18-06-reader.png",
+    "sha256": "9686ee6027d362ef16d6aeac49feb3a9fe0cba3ceffbc6f767f26ab08d71e3b1",
+    "size": [
+      1536,
+      1024
+    ]
+  },
+  "N19": {
+    "file": "19-07-exam-center.png",
+    "sha256": "3fd3b6662f7635f529c735be232949d780e38ae4f7f046f417bea118e6fefbc9",
+    "size": [
+      1568,
+      1003
+    ]
+  },
+  "N20": {
+    "file": "20-08-exam-builder.png",
+    "sha256": "6f3cef7a2805874bf7241d66cfb720ccae697b9b8b9f8fbda784a0910eaa96bc",
+    "size": [
+      1672,
+      941
+    ]
+  },
+  "N21": {
+    "file": "21-09-live-classes.png",
+    "sha256": "d073f0f1ac6819e632cb974237f7409a832fb78d38a5db805786e22c7e4be4a5",
+    "size": [
+      1672,
+      941
+    ]
+  },
+  "N22": {
+    "file": "22-10-counseling.png",
+    "sha256": "e86ca5c126c5e3d509c5249a668f2aea66182b882aa559a871e20101ca074959",
+    "size": [
+      1536,
+      1024
+    ]
+  },
+  "N23": {
+    "file": "23-12-student-dashboard.png",
+    "sha256": "fe664032b02e23f13c7ff55afadd0f2b39976e62cc427f1d09d230f29a19dc3d",
+    "size": [
+      1536,
+      1024
+    ]
+  },
+  "N24": {
+    "file": "24-13-study-plan.png",
+    "sha256": "29a8f8b9edfb0cb024b0387cd9d035bde8d19fd0b8e4187f15332c68b7171e71",
+    "size": [
+      1536,
+      1024
+    ]
+  },
+  "N25": {
+    "file": "25-11-1-free-intro-booking.png",
+    "sha256": "174a38f70896408b1971aee254b4099372cab3468cb46f3557fb1525907e29bc",
+    "size": [
+      1536,
+      1024
+    ]
+  },
+  "N26": {
+    "file": "26-11-3-advisor-requests.png",
+    "sha256": "b76abf19e4151634916de670dd7730de5b5fc023f9c2ffa5c3c2e610edc527ec",
+    "size": [
+      1672,
+      941
+    ]
+  }
+}

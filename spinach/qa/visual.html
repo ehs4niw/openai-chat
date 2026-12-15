@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>بازبینی تصویری اسپیناچ</title>
+<style>
+@font-face{font-family:Vazir;src:url(font.woff2);font-weight:100 900}
+*{box-sizing:border-box}body{margin:0;font:15px/1.7 Vazir,Tahoma,sans-serif;color:#10253a;background:#edf3fa}header{background:#0b203b;color:white;padding:15px 3vw;display:flex;flex-wrap:wrap;gap:12px;align-items:center}header b{font-size:20px;margin-inline-end:auto}select,button{font:inherit;border-radius:9px;border:1px solid #cad7e5;max-width:100%;padding:5px 12px;color:#0c2136;background:#fff}button{cursor:pointer}main{max-width:1940px;margin:auto;padding:18px 3vw}h1{margin:0;font-size:23px}h2{font-size:16px;margin:0 0 10px}p{margin:6px 0}section,figure{background:white;margin:0;padding:14px;border-radius:14px;border:1px solid #cddbeb}section{margin-block:14px}#boards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(410px,100%),1fr));gap:12px;align-items:start}figure{padding:10px;min-width:0}figcaption{display:flex;justify-content:space-between;margin:0 4px 10px;font-weight:700}a{color:#056e64}img{display:block;width:100%;height:auto}#preview{position:relative;overflow:hidden}#mask{position:absolute;inset-inline:0;opacity:.67}table{border-collapse:collapse;width:100%;text-align:left;direction:ltr;white-space:nowrap;font-size:14px}td,th{padding:8px 12px;border-bottom:1px solid #dae3ee}th{background:#f0f5fb}.scroll{overflow:auto}.hint{color:#465d73;font-size:14px}.status{color:#076654}#sizes{display:flex;gap:8px;flex-wrap:wrap;margin:13px 0}button[aria-pressed=true]{background:#143b5e;color:white}#diff{accent-color:#ef244b}label{display:flex;align-items:center;gap:6px}[hidden]{display:none!important}code,bdi{font-family:monospace}footer{color:#53677a;font-size:13px;padding-bottom:16px}
+</style>
+<header><b>اسپیناچ · بازبینی تصویری</b><span>۴۱ طرح و ۳۳ نمای تکمیلی</span><select aria-label="صفحه" id="page"></select><button id="prev">قبلی</button><button id="next">بعدی</button></header>
+<main><h1 id="name"></h1><p id="info"></p>
+<div id="sizes"></div>
+<div id="boards">
+<figure id="original"><figcaption>تصویر مرجع <a id="original-link" target="_blank">باز کردن</a></figcaption><img alt="طرح ارسالی" id="source"></figure>
+<figure><figcaption><span id="label"></span><a id="open" target="_blank">اندازهٔ کامل</a></figcaption><div id="preview"><img id="screen" alt="خروجی مرورگر"><img alt="نقشهٔ اختلاف" id="mask" hidden></div></figure>
+</div>
+<section><h2>نتیجهٔ بررسی</h2><p class="status" id="check"></p><p id="gap"></p><p id="metrics" class="hint"></p></section>
+<section id="diffSection"><h2>اندازه‌گیری بخش‌ها در عرض مرجع</h2><p id="count"></p><p class="hint">چهار عدد هر قاب به ترتیب موقعیت افقی، موقعیت عمودی، عرض و ارتفاع‌اند. ستون آخر اختلاف پیکسل‌های مشترک دو قاب پس از هم‌ترازی گوشهٔ بالا چپ را نشان می‌دهد. تفاوت متن، عکس و داده نیز شمرده می‌شود.</p><div class="scroll"><table><thead><tr><th>Selector</th><th>Reference</th><th>Chromium</th><th>Font / weight / line</th><th>Δ px</th></tr></thead><tbody id="table"></tbody></table></div></section>
+<footer>اسپیناچ ۲٫۲۴٫۰ و پوستهٔ سرمه‌ای ۲٫۱٫۰ · داده‌های محیط محلی · تصاویر این گزارش پیش‌نمایش WebP هستند. اندازه‌گیری‌ها از PNG اصلی انجام شده‌اند. اندازهٔ کادر مرورگر با ارتفاع کل صفحه می‌تواند تفاوت داشته باشد. برای دیدن جزئیات روی «اندازهٔ کامل» بزنید.</footer></main>
+<script>
+const data=__DATA__, $=id=>document.getElementById(id), keys=Object.keys(data.pages), page=$('page');
+for(const key of keys)page.add(new Option(key+' · '+data.pages[key][0],key));
+let size='ref';
+function show(){
+ const key=page.value, r=data.results[key], current=size==='ref'?key:r?.target||key, path=size+'/'+current, m=data.measure[path], [title,impl,test,gap]=data.pages[key], compare=Boolean(r&&size==='ref');
+ $('name').textContent=key+' · '+title;$('info').textContent=impl;
+ $('label').textContent='وردپرس · '+m.viewport.join(' × ');
+ $('sizes').replaceChildren();
+ for(const w of ['ref','1440','1280','768','390','360']){
+   const b=document.createElement('button');b.textContent=w==='ref'?(r?'عرض مرجع':'نمای اصلی'):w+' px';b.setAttribute('aria-pressed',w===size);b.onclick=()=>{size=w;show()};$('sizes').append(b)
+ }
+ $('screen').src=$('open').href=path+'.webp';$('original').hidden=!compare;$('diffSection').hidden=!compare;$('mask').hidden=true;
+ $('screen').style.marginTop='0';$('source').style.marginTop='0';
+ if(compare){
+  $('source').src=$('original-link').href='original/'+key+'.webp';
+  $('source').style.marginTop=(-100*r.offset/r.w)+'%';
+  $('screen').style.marginTop=(-100*r.screenOffset/r.w)+'%';
+  $('mask').src='diff/'+key+'.png';$('mask').style.top='0';
+  const toggle=document.createElement('label');toggle.innerHTML='<input id="diff" type="checkbox">نمایش پیکسل‌های متفاوت';toggle.querySelector('input').onchange=e=>$('mask').hidden=!e.target.checked;$('sizes').append(toggle);
+  $('count').textContent=r.fullDiff.toLocaleString('fa-IR')+' پیکسل متفاوت در قاب '+r.w+' × '+r.h+(key==='F01'?' پس از کنار گذاشتن عنوان ۸۸ پیکسلی طرح':key==='F14b'?' از ابتدای بخش رسانه در فرم':'')+' .';
+  $('table').replaceChildren();
+  for(const c of r.components){const tr=document.createElement('tr');for(const v of [c.selector,c.reference.join(' / '),c.actual.join(' / '),c.size+' / '+c.weight+' / '+c.lineHeight,c.changed.toLocaleString('en-US')]){const td=document.createElement('td');td.textContent=v;tr.append(td)}$('table').append(tr)}
+ }
+ $('check').textContent=test;$('gap').textContent=gap;
+ $('metrics').textContent='HTTP '+m.status+'  ·  '+m.width+' × '+m.height+' px  ·  بیرون‌زدگی کل سند '+m.over+' پیکسل  ·  '+(m.fontLoaded?'وزیرمتن بارگذاری شد':'بارگذاری فونت بررسی شود')+(key!==current?' · نمای مشترک با '+current:'');
+}
+page.onchange=show;for(const [id,step] of [['prev',-1],['next',1]])$(id).onclick=()=>{page.selectedIndex=(page.selectedIndex+keys.length+step)%keys.length;show()};show();
+</script></html>
