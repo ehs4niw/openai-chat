@@ -88,6 +88,10 @@ add_action('wp_enqueue_scripts', function () {
         wp_enqueue_style('spinach-reference-chrome', sn_asset('reference-chrome.css'), ['spinach-commerce-layout'], '2.1.0');
     }
     wp_enqueue_style('spinach-commerce-layout', sn_asset('commerce-layout.css'), ['spinach-catalog'], '2.1.0');
+    if (sn_view() === 'reader' && isset($_GET['sn_read'])) {
+        wp_enqueue_style('spinach-reader', sn_asset('reader.css'), ['spinach-commerce-layout'], '2.1.0');
+        wp_enqueue_script('spinach-reader', sn_asset('reader.js'), [], '2.1.0', true);
+    }
     wp_enqueue_script('spinach-ui', sn_asset('interface.js'), array(), '2.1.0', true);
 });
 
