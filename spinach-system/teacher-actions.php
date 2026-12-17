@@ -23,9 +23,13 @@ function sn_oc_save_teacher_account(){
         $uploaded=media_handle_upload('teacher_photo',0,[],['test_form'=>false,'mimes'=>['jpg|jpeg'=>'image/jpeg','png'=>'image/png','webp'=>'image/webp']]);
         if(is_wp_error($uploaded))$warning='حساب استاد ذخیره شد، ولی تصویر بارگذاری نشد؛ از مدیریت استادان دوباره بارگذاری کنید.';else update_user_meta($result,'_sn_oc_teacher_photo',$uploaded);
     }
+    if (sn_oc_text('sn_studiare_profile') === '1') {
+        $profile = sn_studiare_sync_teacher((int) $result);
+        if (is_wp_error($profile)) $warning = trim($warning . ' ' . $profile->get_error_message());
+    }
     return ['id'=>(int)$result,'name'=>$first.' '.$last,'warning'=>$warning];
 }
 add_action('wp_ajax_sn_oc_teacher_save',function(){ $result=sn_oc_save_teacher_account(); if(is_wp_error($result))wp_send_json_error(['message'=>$result->get_error_message()],400);wp_send_json_success($result); });
-add_action('admin_post_sn_oc_teacher_save',function(){ $result=sn_oc_save_teacher_account(); if(is_wp_error($result))wp_die(esc_html($result->get_error_message()),'',['back_link'=>true,'response'=>400]);wp_safe_redirect(add_query_arg(['saved'=>1,'photo_warning'=>$result['warning']?1:0],spinach_system_panel_url('class-teachers')),303);exit; });
+add_action('admin_post_sn_oc_teacher_save',function(){ $result=sn_oc_save_teacher_account(); if(is_wp_error($result))wp_die(esc_html($result->get_error_message()),'',['back_link'=>true,'response'=>400]);wp_safe_redirect(add_query_arg(['saved'=>1,'teacher_warning'=>$result['warning']?1:0],spinach_system_panel_url('class-teachers')),303);exit; });
 
 function sn_oc_teacher_avatar($id,$size=36){$photo=(int)get_user_meta($id,'_sn_oc_teacher_photo',true);if($photo){$img=wp_get_attachment_image($photo,[$size,$size],false,['class'=>'avatar','alt'=>'']);if($img)return $img;}return get_avatar($id,$size);}

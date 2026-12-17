@@ -16,7 +16,7 @@ function sn244_text($key) {
 }
 function sn244_native_lesson_valid($id,$product_id,$key) {
     $p = get_post($id);
-    return $p && $p->post_type === 'studi_lesson' && $p->post_status === 'private' && (int)$p->post_parent === (int)$product_id && (string)get_post_meta($id,'_sn244_lesson_key',true) === (string)$key && (int)get_post_meta($id,'_sn244_owner',true) === (int)$product_id;
+    return $p && $p->post_type === 'studi_lesson' && in_array($p->post_status, ['private', 'publish'], true) && (int)$p->post_parent === (int)$product_id && (string)get_post_meta($id,'_sn244_lesson_key',true) === (string)$key && (int)get_post_meta($id,'_sn244_owner',true) === (int)$product_id;
 }
 function sn244_native_lesson_payload($row,$previous=[]) {
     $video=esc_url_raw($row['video']??'', ['http','https']);
@@ -53,6 +53,12 @@ function sn244_sync_studiare($product) {
         }
         $product->update_meta_data('_sn244_native_ready','no'); $product->save_meta_data();
         $rows=(array)$product->get_meta('_sn_course_lessons'); $groups=[]; $count=0;
+        $previous_sections = [];
+        foreach ((array) $old_groups as $group) {
+            if (!is_array($group)) continue;
+            $first = absint($group['lessons_list'][0] ?? 0);
+            if ($first) $previous_sections[$first] = $group;
+        }
         foreach ($rows as $key=>$row) {
             if (!is_array($row) || empty($row['title'])) continue;
             $key=(string)$key; $id=absint($map[$key]??0);
@@ -63,7 +69,7 @@ function sn244_sync_studiare($product) {
                 $id=absint($found[0]??0);
                 if ($id && (!sn244_native_lesson_valid($id,$pid,$key)||!current_user_can('edit_post',$id))) return new WP_Error('permission','رکورد بازیابی‌شده قابل ویرایش نیست.');
             }
-            $post=['post_type'=>'studi_lesson','post_status'=>'private','post_parent'=>$pid,'post_title'=>sanitize_text_field($row['title']),'post_content'=>sanitize_textarea_field($row['notes']??'')];
+            $post=['post_type'=>'studi_lesson','post_status'=>$id ? get_post_status($id) : 'private','post_parent'=>$pid,'post_title'=>sanitize_text_field($row['title']),'post_content'=>sanitize_textarea_field($row['notes']??'')];
             if($id) $post['ID']=$id; else $post['meta_input']=['_sn244_owner'=>$pid,'_sn244_lesson_key'=>$key];
             $result=wp_insert_post(wp_slash($post),true);
             if (is_wp_error($result)||!$result) return new WP_Error('save','ذخیره درس استادیار انجام نشد. داده اسپیناچ محفوظ است.');
@@ -78,7 +84,8 @@ function sn244_sync_studiare($product) {
             // Preserve consecutive order, including repeated chapter names.
             $last=count($groups)-1;
             if ($last<0 || $groups[$last]['title']!==$chapter) {
-                $groups[]=['title'=>$chapter,'lessons_list'=>[],'section_number'=>(string)(count($groups)+1),'section_num_title'=>'فصل','list_open_situ'=>'','sc_course_section_unique_id'=>'sn244_'.substr(hash('sha256',$pid.':'.$key),0,16)];
+                $section = $previous_sections[$id] ?? ['section_num_title'=>'فصل','list_open_situ'=>'','sc_course_section_unique_id'=>'sn244_'.substr(hash('sha256',$pid.':'.$key),0,16)];
+                $groups[] = array_replace($section, ['title'=>$chapter,'lessons_list'=>[],'section_number'=>(string)(count($groups)+1)]);
                 $last=count($groups)-1;
             }
             $groups[$last]['lessons_list'][]=(string)$id; $count++;
@@ -116,7 +123,7 @@ function sn244_native_lessons($product,$fallback) {
             $row['resource']=($native['sc_file_type']??'')==='external'?esc_url_raw($native['sc_simple_link']??'', ['http','https']):'';
             // Never elevate an exclusive lesson to a public sample through native metadata.
             $row['preview']=!empty($row['preview'])&&$row['video']!==''&&($native['preview_video']??'')===$row['video']?'1':'';
-            $row['notes']=get_post_field('post_content',$id);
+            $row['notes']=get_post_field('post_content',$id,'raw');
             $result[$key]=$row;$seen[$key]=true;
         }
     }
@@ -143,3 +150,140 @@ add_action('admin_post_sn244_sync_course',function(){
     $url=add_query_arg(['edit'=>$id,'sn244_sync'=>is_wp_error($r)?'failed':'ok'],spinach_system_panel_url('manage-courses'));
     wp_safe_redirect($url,303);exit;
 });
+
+function sn_studiare_can_import($product) {
+    return sn244_core_ready() && $product && $product->get_type() === 'simple' &&
+        $product->get_meta('_studiare_course') === 'yes' &&
+        in_array($product->get_meta('_sn_catalog_kind'), ['', 'course'], true) &&
+        !$product->get_meta('_sn_course_lessons') && !$product->get_meta('_sn244_native_lesson_map') &&
+        is_array($product->get_meta('lessons_group')) && $product->get_meta('lessons_group');
+}
+
+function sn_studiare_import_curriculum($product) {
+    if (!sn_studiare_can_import($product) || !current_user_can('manage_options') ||
+        !current_user_can('edit_post', $product->get_id())) {
+        return new WP_Error('unavailable', 'این دوره شرایط انتقال را ندارد.');
+    }
+    $product_id = $product->get_id();
+    $lock = 'sn244_sync_lock_' . $product_id;
+    if (!add_option($lock, time(), '', 'no')) return new WP_Error('busy', 'ویرایش دیگری برای این دوره در جریان است.');
+    try {
+        $lessons = [];
+        $map = [];
+        $previous_chapter = null;
+        $unsupported = new WP_Error('unsupported', 'ساختار یا دسترسی یکی از جلسات با فرم اسپیناچ سازگار نیست. داده‌های دوره تغییر نکرد.');
+        $groups = $product->get_meta('lessons_group');
+        foreach ($groups as $group) {
+            if (!is_array($group) || empty($group['lessons_list']) || !is_array($group['lessons_list'])) return $unsupported;
+            $chapter = sanitize_text_field($group['title'] ?? '');
+            if ($chapter === $previous_chapter) return $unsupported;
+            $previous_chapter = $chapter;
+            foreach ($group['lessons_list'] as $value) {
+                $id = absint($value);
+                $key = 'studi-' . $id;
+                $post = get_post($id);
+                if (!$post || $post->post_type !== 'studi_lesson' || !in_array($post->post_status, ['private','publish'], true) ||
+                    (int) $post->post_parent !== $product_id || isset($map[$key]) ||
+                    !current_user_can('edit_post', $id)) return $unsupported;
+                $owner = (int) get_post_meta($id, '_sn244_owner', true);
+                if ($owner && ($owner !== $product_id || get_post_meta($id, '_sn244_lesson_key', true) !== $key)) return $unsupported;
+                $data = get_post_meta($id, 'lesson_data', true);
+                $row = $data[0] ?? null;
+                if (!is_array($row) || count($data) !== 1 || !empty($row['enable_lesson_schedule']) ||
+                    !in_array($row['private_lesson'] ?? '', ['lesson_protected','on'], true) ||
+                    !in_array($row['sc_file_type'] ?? 'none', ['external','none',''], true)) return $unsupported;
+                if (($row['sc_file_type'] ?? '') === 'external' && ($row['sc_download_access'] ?? '') !== 'protected_dl') return $unsupported;
+                $video = esc_url_raw($row['lesson_video'] ?? '', ['http','https']);
+                $preview = esc_url_raw($row['preview_video'] ?? '', ['http','https']);
+                $subtitle = $row['lesson_subtitle'] ?? '';
+                if (($preview !== '' && $preview !== $video) || ($subtitle !== '' && !ctype_digit((string) $subtitle))) return $unsupported;
+                $title = sanitize_text_field($row['lesson_title'] ?? $post->post_title);
+                if ($title === '' || count($map) >= 100) return $unsupported;
+                $lessons[$key] = [
+                    'title'=>$title, 'chapter'=>$chapter, 'video'=>$video, 'duration'=>(string) $subtitle,
+                    'notes'=>$post->post_content, 'preview'=>$preview !== '' ? '1' : '',
+                    'resource'=>($row['sc_file_type'] ?? '') === 'external' ? esc_url_raw($row['sc_simple_link'] ?? '', ['http','https']) : '',
+                ];
+                $map[$key] = $id;
+            }
+        }
+        if (!$map) return $unsupported;
+        $category = spinach_system_admin_catalog_term('manage-courses');
+        if (!$category) return new WP_Error('category', 'دستهٔ دوره‌های اسپیناچ در دسترس نیست.');
+        foreach ($map as $key => $id) {
+            update_post_meta($id, '_sn244_lesson_key', $key);
+            update_post_meta($id, '_sn244_owner', $product_id);
+            if (!sn244_native_lesson_valid($id, $product_id, $key)) {
+                return new WP_Error('write', 'ثبت اتصال کامل نشد. امکان تلاش مجدد وجود دارد.');
+            }
+        }
+        $product->set_category_ids(array_unique(array_merge($product->get_category_ids(), [$category])));
+        $product->update_meta_data('_sn_catalog_kind', 'course');
+        $teacher_titles = [];
+        foreach (wp_parse_id_list($product->get_meta('_studiare_course_teachers')) as $teacher_id) {
+            if (get_post_type($teacher_id) === 'teacher' && get_post_status($teacher_id) === 'publish') $teacher_titles[] = get_the_title($teacher_id);
+        }
+        if ($teacher_titles && !$product->get_meta('_sn_catalog_teacher')) $product->update_meta_data('_sn_catalog_teacher', implode('، ', $teacher_titles));
+        $product->update_meta_data('_sn_course_lessons', $lessons);
+        $product->update_meta_data('_sn244_native_lesson_map', $map);
+        $product->update_meta_data('_sn244_native_ready', 'yes');
+        $product->update_meta_data('_sn244_native_enabled', 'yes');
+        $product->save();
+        return count($map);
+    } catch (Throwable $e) {
+        return new WP_Error('write', 'انتقال جلسه کامل نشد. وضعیت دوره را بررسی کنید.');
+    } finally {
+        delete_option($lock);
+    }
+}
+
+add_action('admin_post_sn_studiare_import', static function () {
+    $id = absint($_POST['product_id'] ?? 0);
+    check_admin_referer('sn_studiare_import_' . $id);
+    $product = function_exists('wc_get_product') ? wc_get_product($id) : false;
+    $result = sn_studiare_import_curriculum($product);
+    if (is_wp_error($result)) wp_die(esc_html($result->get_error_message()), '', ['response'=>400,'back_link'=>true]);
+    wp_safe_redirect(add_query_arg(['edit'=>$id,'sn244_sync'=>'ok'], spinach_system_panel_url('manage-courses')), 303);
+    exit;
+});
+
+function sn_studiare_sync_teacher($user_id) {
+    $user = get_userdata($user_id);
+    $type = get_post_type_object('teacher');
+    if (!sn244_core_ready() || !$type || !$user || !in_array('spinach_teacher', $user->roles, true) ||
+        !current_user_can('manage_options') || !current_user_can('edit_user', $user_id)) {
+        return new WP_Error('profile', 'حساب استاد ذخیره شد. پیوند استادیار در دسترس نیست.');
+    }
+    $lock = 'sn_studiare_teacher_lock_' . $user_id;
+    if (!add_option($lock, time(), '', 'no')) return new WP_Error('busy', 'پروفایل استاد در حال ذخیره است.');
+    try {
+        $linked = get_posts([
+            'post_type'=>'teacher', 'post_status'=>['publish','private','draft','pending','future','trash'],
+            'numberposts'=>2, 'fields'=>'ids', 'meta_key'=>'_studiare_studiare_teacher_user', 'meta_value'=>$user_id,
+        ]);
+        if (count($linked) > 1) return new WP_Error('duplicate', 'چند پروفایل استادیار با این حساب مرتبط‌اند.');
+        $id = (int) ($linked[0] ?? 0);
+        if ($id && !current_user_can('edit_post', $id)) return new WP_Error('profile', 'مجوز ویرایش پروفایل استادیار وجود ندارد.');
+        if (!$id && (!current_user_can($type->cap->create_posts) || !current_user_can($type->cap->publish_posts))) {
+            return new WP_Error('profile', 'مجوز ایجاد پروفایل استادیار وجود ندارد.');
+        }
+        if (!$id || (int) get_post_meta($id, '_sn_studiare_managed_teacher', true) === $user_id) {
+            $post = ['post_title'=>$user->display_name, 'post_type'=>'teacher'];
+            if ($id) {
+                if (get_post_status($id) === 'trash') return new WP_Error('profile', 'پروفایل استادیار در زباله‌دان است.');
+                $post['ID'] = $id;
+            } else {
+                $post['post_status'] = 'publish';
+                $post['meta_input'] = ['_studiare_studiare_teacher_user'=>$user_id, '_sn_studiare_managed_teacher'=>$user_id];
+            }
+            $id = wp_insert_post(wp_slash($post), true);
+            if (is_wp_error($id) || !$id) return new WP_Error('profile', 'پروفایل مدرس استادیار ذخیره نشد.');
+            $photo = (int) get_user_meta($user_id, '_sn_oc_teacher_photo', true);
+            if ($photo) set_post_thumbnail($id, $photo);
+        }
+        update_user_meta($user_id, '_sn_studiare_profile', $id);
+        return $id;
+    } finally {
+        delete_option($lock);
+    }
+}

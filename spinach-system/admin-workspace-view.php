@@ -49,6 +49,10 @@ if ($role) {
             'operator' => $tab === 'manage-products' ? 'NOT IN' : 'IN',
         ]];
     }
+    if ($tab === 'manage-courses' && sn244_core_ready() && ($_GET['sn_native_courses'] ?? '') === '1') {
+        unset($args['tax_query']);
+        $args['meta_query'][] = ['key'=>'_studiare_course','value'=>'yes'];
+    }
     if ($tab === 'simulators') {
         $args['meta_query'][] = ['key' => '_sn_built_exam', 'compare' => 'NOT EXISTS'];
         if ($source !== '') {
@@ -127,6 +131,7 @@ elseif ($tab === 'manage-reports') :
     } ?>
     <?php if ($tab === 'manage-courses' && function_exists('sn_url')) : ?>
         <div class="sn-workspace-nav"><a class="sn-student-button" href="<?php echo esc_url(sn_url('courses')); ?>">فهرست عمومی دوره‌ها</a>
+        <?php if (sn244_core_ready()) : ?><a class="sn-student-button" href="<?php echo esc_url(add_query_arg('sn_native_courses', '1', $url)); ?>">دوره‌های ثبت‌شده در استادیار</a><?php endif; ?>
         <?php if (get_option('woocommerce_coming_soon') === 'yes') : ?>
             <a class="sn-student-button" href="<?php echo esc_url(spinach_system_panel_url('manage-settings')); ?>">فروشگاه در حالت «به‌زودی» است</a>
         <?php endif; ?></div>
@@ -151,6 +156,7 @@ elseif ($tab === 'manage-reports') :
     <section class="sn-student-card sn-admin-catalog">
         <form class="sn-admin-filter" method="get" action="<?php echo esc_url(home_url('/')); ?>">
             <input type="hidden" name="spinach_panel" value="1"><input type="hidden" name="sn_tab" value="<?php echo esc_attr($tab); ?>">
+            <?php if ($tab === 'manage-courses' && ($_GET['sn_native_courses'] ?? '') === '1') : ?><input type="hidden" name="sn_native_courses" value="1"><?php endif; ?>
             <?php if ($source !== '') : ?><input type="hidden" name="source" value="<?php echo esc_attr($source); ?>"><?php endif; ?>
             <?php foreach ($filters as $key => [$label, $value]) : ?><input name="<?php echo esc_attr($key); ?>" value="<?php echo esc_attr($value); ?>" placeholder="<?php echo esc_attr($label); ?>" aria-label="<?php echo esc_attr($label); ?>"><?php endforeach; ?>
             <input type="search" name="manage_search" aria-label="جست‌وجو" placeholder="جست‌وجو…" value="<?php echo esc_attr($search); ?>">
@@ -266,6 +272,7 @@ elseif ($tab === 'manage-reports') :
         $paging = ['manage_search'=>$search,'source'=>$source] + array_map(static function ($filter) { return $filter[1]; }, $filters);
         ?>
         <nav class="sn-workspace-nav" aria-label="صفحه‌ها">
+            <?php if ($tab === 'manage-courses' && ($_GET['sn_native_courses'] ?? '') === '1') $paging['sn_native_courses'] = '1'; ?>
             <?php if ($page_number > 1) : ?><a class="sn-student-button" href="<?php echo esc_url(add_query_arg($paging + ['manage_page'=>$page_number-1],$url)); ?>">قبلی</a><?php endif; ?>
             <?php if ($page_number < $max_pages) : ?><a class="sn-student-button" href="<?php echo esc_url(add_query_arg($paging + ['manage_page'=>$page_number+1],$url)); ?>">بعدی</a><?php endif; ?>
         </nav>

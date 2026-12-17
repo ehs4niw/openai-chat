@@ -9,6 +9,14 @@ $linked = $item ? $item->get_upsell_ids() : [];
 $sn244_ready = sn244_core_ready();
 ?>
 <section id="sn-admin-editor" class="sn-editor-wizard sn-workflow sn-product-workflow <?php echo $book ? 'sn-book-workflow' : ''; ?>">
+    <?php if (!$book && sn_studiare_can_import($item)) : ?>
+        <form class="sn-student-card" method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
+            <?php wp_nonce_field('sn_studiare_import_' . $edit_id); ?>
+            <input type="hidden" name="action" value="sn_studiare_import">
+            <input type="hidden" name="product_id" value="<?php echo esc_attr($edit_id); ?>">
+            <button type="submit" class="sn-workspace-primary">اتصال فصل‌ها و جلسات موجود استادیار</button>
+        </form>
+    <?php endif; ?>
     <form action="<?php echo esc_url(add_query_arg('action', 'spinach_admin_save', $action)); ?>" class="sn-workspace-form" method="post" enctype="multipart/form-data" data-sn-product-editor data-sn-workflow data-upload-max-files="<?php echo esc_attr((int) ini_get('max_file_uploads')); ?>" data-upload-max-size="<?php echo esc_attr(wp_max_upload_size()); ?>" data-post-max-size="<?php echo esc_attr(wp_convert_hr_to_bytes(ini_get('post_max_size'))); ?>" data-has-cover="<?php echo $item && $item->get_image_id() ? '1' : '0'; ?>">
         <?php wp_nonce_field('spinach_admin_save_' . $tab . '_' . $edit_id); ?>
         <input type="hidden" name="action" value="spinach_admin_save"><input type="hidden" name="tab" value="<?php echo esc_attr($tab); ?>"><input type="hidden" name="id" value="<?php echo esc_attr($edit_id); ?>"><input type="hidden" name="sn_editor" value="1">
