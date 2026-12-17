@@ -71,7 +71,7 @@ function sn244_sync_studiare($product) {
             }
             $post=['post_type'=>'studi_lesson','post_status'=>$id ? get_post_status($id) : 'private','post_parent'=>$pid,'post_title'=>sanitize_text_field($row['title']),'post_content'=>sanitize_textarea_field($row['notes']??'')];
             if($id) $post['ID']=$id; else $post['meta_input']=['_sn244_owner'=>$pid,'_sn244_lesson_key'=>$key];
-            $result=wp_insert_post(wp_slash($post),true);
+            $result=$id ? wp_update_post(wp_slash($post), true) : wp_insert_post(wp_slash($post), true);
             if (is_wp_error($result)||!$result) return new WP_Error('save','ذخیره درس استادیار انجام نشد. داده اسپیناچ محفوظ است.');
             $id=(int)$result;
             $old=(array)get_post_meta($id,'lesson_data',true);
@@ -276,7 +276,7 @@ function sn_studiare_sync_teacher($user_id) {
                 $post['post_status'] = 'publish';
                 $post['meta_input'] = ['_studiare_studiare_teacher_user'=>$user_id, '_sn_studiare_managed_teacher'=>$user_id];
             }
-            $id = wp_insert_post(wp_slash($post), true);
+            $id = $id ? wp_update_post(wp_slash($post), true) : wp_insert_post(wp_slash($post), true);
             if (is_wp_error($id) || !$id) return new WP_Error('profile', 'پروفایل مدرس استادیار ذخیره نشد.');
             $photo = (int) get_user_meta($user_id, '_sn_oc_teacher_photo', true);
             if ($photo) set_post_thumbnail($id, $photo);
