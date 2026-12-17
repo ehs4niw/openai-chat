@@ -11,6 +11,7 @@
     $type = count($selected_types) === 1 ? $selected_types[0] : ''; 
     $grade = $facets('sp_grade');
     $subject = $facets('sp_subject');
+    $track = $facets('sp_track');
     $sort = sn_catalog_param('sp_sort');
     $category = sanitize_title(sn_catalog_param('sp_category'));
     $official_category=$facets('sp_facet_category');
@@ -23,7 +24,7 @@
         $args['orderby'] = 'meta_value_num';
         $args['order'] = $sort === 'price' ? 'ASC' : 'DESC';
     }
-    foreach (['grade'=>$grade,'subject'=>$subject,'category'=>$official_category] as $facet=>$value) {
+    foreach (['grade'=>$grade,'track'=>$track,'subject'=>$subject,'category'=>$official_category] as $facet=>$value) {
         if ($value) $args['tax_query'][] = ['taxonomy'=>'sn_shop_'.$facet,'field'=>'term_id','terms'=>array_map('absint',$value),'operator'=>'IN'];
     }
     if ($selected_types) {
@@ -37,19 +38,19 @@
         $args['post__in'] = array_unique($matching) ?: [0];
     }
     $products = new WP_Query($args);
-    $params = ['sp_type'=>$selected_types,'sp_grade'=>$grade,'sp_subject'=>$subject,'sp_sort'=>$sort,'sp_category'=>$category,'sp_facet_category'=>$official_category];
+    $params = ['sp_type'=>$selected_types,'sp_grade'=>$grade,'sp_track'=>$track,'sp_subject'=>$subject,'sp_sort'=>$sort,'sp_category'=>$category,'sp_facet_category'=>$official_category];
     ?>
     <div class="sn-store-layout">
         <aside class="sn-card sn-store-filters" id="sn-store-filters" aria-label="فیلتر محصولات">
             <h2><?php sn_home_icon('filter'); ?> فیلتر محصولات <button type="button" class="sn-filter-close" aria-label="بستن فیلتر">×</button></h2>
             <form id="sn-filter-form" method="get" action="<?php echo esc_url(sn_url('shop')); ?>">
                 <?php sn_catalog_form_route('shop'); ?>
-                <?php foreach (['sp_grade'=>['grade','پایه تحصیلی',$grade],'sp_subject'=>['subject','درس',$subject],'sp_facet_category'=>['category','دسته‌بندی',$official_category]] as $key=>[$facet,$caption,$value]) : $options=function_exists('sn_shop_facet_terms')?sn_shop_facet_terms($facet):[]; if(!$options && $facet==='category' && !$value) continue; ?>
-                    <details class="sn-shop-facet" open><summary><?php sn_home_icon(['grade'=>'graduate','subject'=>'book','category'=>'list'][$facet]); ?> <?php echo esc_html($caption); ?></summary><fieldset aria-label="<?php echo esc_attr($caption); ?>">
+                <?php foreach (['sp_grade'=>['grade','پایه تحصیلی',$grade],'sp_track'=>['track','رشته تحصیلی',$track],'sp_subject'=>['subject','درس',$subject],'sp_facet_category'=>['category','دسته‌بندی',$official_category]] as $key=>[$facet,$caption,$value]) : $options=function_exists('sn_shop_facet_terms')?sn_shop_facet_terms($facet):[]; if(!$options && $facet==='category' && !$value) continue; ?>
+                    <details class="sn-shop-facet"<?php if ($value) echo ' open'; ?>><summary><?php sn_home_icon(['grade'=>'graduate','track'=>'list','subject'=>'book','category'=>'list'][$facet]); ?> <?php echo esc_html($caption); ?></summary><fieldset aria-label="<?php echo esc_attr($caption); ?>">
                     <?php foreach ($options as $option) : ?><label><input type="checkbox" name="<?php echo esc_attr($key); ?>[]" value="<?php echo esc_attr($option->term_id); ?>" <?php checked(in_array((string)$option->term_id,$value,true)); ?>> <?php echo esc_html($option->name); ?></label><?php endforeach; ?>
                     <?php if (!$options) : ?><small>هنوز گزینه‌ای ثبت نشده است.</small><?php endif; ?></fieldset></details>
                 <?php endforeach; ?>
-                <details class="sn-shop-facet" open><summary><?php sn_home_icon('archive'); ?> نوع محصول</summary><fieldset aria-label="نوع محصول">
+                <details class="sn-shop-facet"<?php if ($selected_types) echo ' open'; ?>><summary><?php sn_home_icon('archive'); ?> نوع محصول</summary><fieldset aria-label="نوع محصول">
                 <?php foreach (array_filter($types, static function($key){return $key !== '';}, ARRAY_FILTER_USE_KEY) as $key=>$label): ?><label><input type="checkbox" name="sp_type[]" value="<?php echo esc_attr($key); ?>" <?php checked(in_array($key,$selected_types,true)); ?>> <?php echo esc_html($label); ?></label><?php endforeach; ?></fieldset></details>
                 <?php if ($category) : ?><input type="hidden" name="sp_category" value="<?php echo esc_attr($category); ?>"><?php endif; ?>
                 <button class="sn-button"><?php sn_home_icon('filter'); ?> اعمال فیلتر</button><a href="<?php echo esc_url(sn_url('shop')); ?>"><?php sn_home_icon('update'); ?> پاک‌کردن فیلترها</a>

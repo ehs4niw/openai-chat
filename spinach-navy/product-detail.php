@@ -5,7 +5,7 @@ $is_pdf=sn_catalog_kind($product->get_id())==='pdf';
 $is_book = in_array(sn_catalog_kind($product->get_id()), ['book','digital-book','pdf'], true);
 $is_course = in_array(sn_catalog_kind($product->get_id()), ['course','package'], true);
 $free_course = $is_course && ($product->get_price() !== '' && (float) $product->get_price() === 0.0);
-$images = array_filter(array_merge([$product->get_image_id()], $product->get_gallery_image_ids()));
+$images = array_values(array_unique(array_filter(array_merge([$product->get_image_id()], $product->get_gallery_image_ids()), 'wp_attachment_is_image')));
 $features = preg_split('/\R/u', $product->get_meta('_sn_catalog_features') ?: '', -1, PREG_SPLIT_NO_EMPTY);
 $samples = $is_book ? array_values(array_filter((array) $product->get_meta('_sn_book_samples'), 'wp_attachment_is_image')) : [];
 if ($is_book) $images = array_values(array_unique(array_filter($images, 'wp_attachment_is_image')));
