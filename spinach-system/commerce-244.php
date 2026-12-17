@@ -122,7 +122,65 @@ function sn244_commerce_apply($product,$tab,$system_term) {
 function sn244_bundle_eligible($p){return $p&&$p->is_type('simple')&&$p->get_status()==='publish'&&$p->is_virtual()&&$p->is_downloadable()&&$p->get_downloads()&&sn243_is_library_product($p);}
 function sn244_bundle_members($p){if(!$p||$p->get_meta('_sn_catalog_kind')!=='package')return [];return array_values(array_unique(array_filter(array_map('absint',(array)$p->get_meta('_sn244_package_resources')),static function($id)use($p){return $id&&$id!==$p->get_id()&&sn244_bundle_eligible(wc_get_product($id));})));}
 function sn244_line_bundle_ids($item){if(!is_object($item)||!method_exists($item,'get_meta'))return [];return array_values(array_unique(array_filter(array_map('absint',(array)$item->get_meta('_sn244_bundle_snapshot',true)))));}
-function sn244_snapshot_bundle($item,$product){if(!$product||$product->get_meta('_sn_catalog_kind')!=='package'||$item->meta_exists('_sn244_bundle_snapshot'))return;$item->add_meta_data('_sn244_bundle_snapshot',sn244_bundle_members($product),true);}
-add_action('woocommerce_checkout_create_order_line_item',function($item,$key,$values,$order){sn244_snapshot_bundle($item,$values['data']??null);},10,4);
-add_action('woocommerce_new_order_item',function($item_id,$item,$order_id){if(!($item instanceof WC_Order_Item_Product)||$item->meta_exists('_sn244_bundle_snapshot'))return;$p=$item->get_product();if(!$p||$p->get_meta('_sn_catalog_kind')!=='package')return;sn244_snapshot_bundle($item,$p);$item->save_meta_data();},10,3);
-function sn244_bundle_entitlements($uid=0){static $cache=[];$uid=$uid?:get_current_user_id();if(!$uid)return [];if(isset($cache[$uid]))return $cache[$uid];$ids=[];foreach(sn243_paid_orders($uid) as $order){if(!$order->is_paid()||(int)$order->get_customer_id()!==$uid)continue;if(!method_exists($order,'is_download_permitted')||!$order->is_download_permitted())continue;foreach($order->get_items() as $item_id=>$item){if((float)$item->get_quantity()+(float)$order->get_qty_refunded_for_item($item_id)<=0)continue;$ids=array_merge($ids,sn244_line_bundle_ids($item));}}return $cache[$uid]=array_values(array_unique($ids));}
+function sn244_snapshot_bundle($item, $product) {
+    if (!$product || $product->get_meta('_sn_catalog_kind') !== 'package' || $item->meta_exists('_sn244_bundle_snapshot')) {
+        return;
+    }
+    $item->add_meta_data('_sn244_bundle_snapshot', sn244_bundle_members($product), true);
+    $item->add_meta_data('_sn_package_course_snapshot', sn_package_course_ids($product), true);
+}
+
+function sn_package_course_ids($package) {
+    return array_values(array_filter(wp_parse_id_list($package->get_meta('_sn_package_courses')), static function ($id) use ($package) {
+        return $id !== $package->get_id() && get_post_type($id) === 'product';
+    }));
+}
+
+add_action('woocommerce_checkout_create_order_line_item', static function ($item, $key, $values) {
+    sn244_snapshot_bundle($item, $values['data'] ?? null);
+}, 10, 3);
+
+add_action('woocommerce_new_order_item', static function ($item_id, $item) {
+    if (!$item instanceof WC_Order_Item_Product || $item->meta_exists('_sn244_bundle_snapshot')) return;
+    sn244_snapshot_bundle($item, $item->get_product());
+    if ($item->meta_exists('_sn244_bundle_snapshot')) $item->save_meta_data();
+}, 10, 2);
+
+function sn_paid_line_is_active($order, $item) {
+    $item_id = $item->get_id();
+    if ((float) $item->get_quantity() + (float) $order->get_qty_refunded_for_item($item_id) <= 0) return false;
+    $total = (float) $item->get_total();
+    return $total <= 0 || (float) $order->get_total_refunded_for_item($item_id) < $total;
+}
+
+function sn244_bundle_entitlements($uid = 0) {
+    return sn_package_entitlements('digital', $uid);
+}
+
+function sn_package_entitlements($kind, $uid = 0) {
+    static $cache = [];
+    $uid = $uid ?: get_current_user_id();
+    if (!$uid) return [];
+    if (isset($cache[$uid][$kind])) return $cache[$uid][$kind];
+
+    $ids = [];
+    foreach (sn243_paid_orders($uid) as $order) {
+        if (!$order->is_paid() || (int) $order->get_customer_id() !== $uid) continue;
+        if ($kind === 'digital' && !$order->is_download_permitted()) continue;
+        foreach ($order->get_items() as $item) {
+            if (!sn_paid_line_is_active($order, $item)) continue;
+            if ($kind === 'digital') {
+                $ids = array_merge($ids, sn244_line_bundle_ids($item));
+            } elseif ($item->meta_exists('_sn_package_course_snapshot')) {
+                $ids = array_merge($ids, wp_parse_id_list($item->get_meta('_sn_package_course_snapshot', true)));
+            } else {
+                // Older order lines have no immutable list. Retain their former package membership behavior.
+                $package = $item->get_product();
+                if ($package && $package->get_status() === 'publish' && $package->get_meta('_sn_catalog_kind') === 'package') {
+                    $ids = array_merge($ids, sn_package_course_ids($package));
+                }
+            }
+        }
+    }
+    return $cache[$uid][$kind] = array_values(array_unique($ids));
+}

@@ -12,13 +12,13 @@ function sn242_resource($id,$owned_view=false){
   $digital=$free=$claimable=true;$owned=sn243_claimed($id);$access=$owned&&sn243_is_student();
  }elseif($type==='product'&&function_exists('wc_get_product')){
   $product=wc_get_product($id);if(!sn243_is_library_product($product))return null;
-  $paid=isset(sn243_paid_items()[$id]);$bundle=in_array($id,sn244_bundle_entitlements(),true)&&sn244_bundle_eligible($product);$owned=$paid||sn243_claimed($id)||$bundle;
+  $paid_orders=sn243_paid_items()[$id]['order_ids']??[];$paid=(bool)$paid_orders;$bundle=in_array($id,sn244_bundle_entitlements(),true)&&sn244_bundle_eligible($product);$owned=$paid||sn243_claimed($id)||$bundle;
   if(!in_array($product->get_catalog_visibility(),['visible','catalog'],true)&&!($owned_view&&$owned))return null;
   $kind=$product->get_meta('_sn_catalog_kind')==='pdf'&&$product->get_meta('_sn244_resource_type')!=='free-book'?'handout':'book';$price=$product->get_price();$free=$price!==''&&(float)$price===0.0;$digital=$product->is_downloadable();
   if($digital){$downloads=$product->get_downloads();$first=$downloads?reset($downloads):null;$candidate=$first?esc_url_raw($first->get_file(),['http','https']):'';
    $claimable=$free&&$product->is_virtual()&&$candidate!==''&&$product->is_type('simple')&&$product->is_purchasable()&&$product->is_in_stock();
    $user=wp_get_current_user();$allowed=false;
-   if($user->exists()&&function_exists('wc_get_customer_available_downloads')){static $cache=[];if(!isset($cache[$user->ID]))$cache[$user->ID]=wc_get_customer_available_downloads($user->ID);foreach($cache[$user->ID] as $d){if((int)$d['product_id']===$id&&($paid||$free)&&isset($downloads[$d['download_id']])){$file=$downloads[$d['download_id']]->get_file();$allowed=true;$owned=true;break;}}}
+   if($user->exists()&&function_exists('wc_get_customer_available_downloads')){static $cache=[];if(!isset($cache[$user->ID]))$cache[$user->ID]=wc_get_customer_available_downloads($user->ID);foreach($cache[$user->ID] as $d){if((int)$d['product_id']===$id&&in_array((int)$d['order_id'],$paid_orders,true)&&isset($downloads[$d['download_id']])){$file=$downloads[$d['download_id']]->get_file();$allowed=true;$owned=true;break;}}}
    if(sn243_claimed($id)||$bundle){$file=$candidate;$allowed=true;}
    $file=esc_url_raw($file,['http','https']);$access=sn243_is_student()&&$allowed&&$file!=='';
   }

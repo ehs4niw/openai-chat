@@ -11,9 +11,22 @@ function sn243_paid_orders($uid=0){
  if(!isset($cache[$uid]))$cache[$uid]=wc_get_orders(['customer_id'=>$uid,'status'=>wc_get_is_paid_statuses(),'limit'=>-1,'orderby'=>'date','order'=>'DESC']);
  return $cache[$uid];
 }
-function sn243_paid_items($uid=0){
- static $cache=[];$uid=$uid?:get_current_user_id();if(!$uid)return [];
- if(!isset($cache[$uid])){$cache[$uid]=[];foreach(sn243_paid_orders($uid) as $order){if(!$order->is_paid()||(int)$order->get_customer_id()!==$uid)continue;foreach($order->get_items() as $item_id=>$item){$qty=(float)$item->get_quantity()+ (float)$order->get_qty_refunded_for_item($item_id);if($qty<=0)continue;$id=(int)$item->get_product_id();if($id&&!isset($cache[$uid][$id]))$cache[$uid][$id]=['order'=>$order,'item'=>$item];}}}return $cache[$uid];
+function sn243_paid_items($uid = 0) {
+    static $cache = [];
+    $uid = $uid ?: get_current_user_id();
+    if (!$uid) return [];
+    if (isset($cache[$uid])) return $cache[$uid];
+    $items = [];
+    foreach (sn243_paid_orders($uid) as $order) {
+        if (!$order->is_paid() || (int) $order->get_customer_id() !== $uid) continue;
+        foreach ($order->get_items() as $item) {
+            $id = (int) $item->get_product_id();
+            if (!$id || !sn_paid_line_is_active($order, $item)) continue;
+            if (!isset($items[$id])) $items[$id] = ['order' => $order, 'item' => $item, 'order_ids' => []];
+            $items[$id]['order_ids'][] = (int) $order->get_id();
+        }
+    }
+    return $cache[$uid] = $items;
 }
 function sn243_is_library_product($product){
  return $product && (in_array($product->get_meta('_sn_catalog_kind'),['book','digital-book','pdf'],true)||has_term(['spinach-books','کتاب‌ها'],'product_cat',$product->get_id()));
@@ -46,10 +59,13 @@ add_action('template_redirect',function(){
   $id=absint($_GET['sn_claim']);$r=sn242_resource($id);wp_safe_redirect($r&&sn243_claimable($r)?sn243_detail_url($id):sn243_my_url());exit;
  }
 },0);
-function sn243_cart_has_resources(){if(!function_exists('WC')||!WC()->cart)return false;foreach(WC()->cart->get_cart() as $line){if(sn243_is_library_product($line['data']??null)||sn244_bundle_members($line['data']??null))return true;}return false;}
+function sn243_requires_resource_account($product) {
+    return $product && (sn243_is_library_product($product) || sn244_course_kind($product));
+}
+function sn243_cart_has_resources(){if(!function_exists('WC')||!WC()->cart)return false;foreach(WC()->cart->get_cart() as $line){if(sn243_requires_resource_account($line['data']??null))return true;}return false;}
 add_filter('woocommerce_checkout_registration_required',function($required){return $required||sn243_cart_has_resources();});
 add_filter('woocommerce_checkout_registration_enabled',function($enabled){return $enabled||sn243_cart_has_resources();});
-function sn243_order_enroll($order_id){if(!function_exists('wc_get_order'))return;$order=wc_get_order($order_id);if(!$order||!$order->is_paid()||!$order->get_customer_id())return;foreach($order->get_items() as $item){if(sn243_is_library_product($item->get_product())||sn244_line_bundle_ids($item)){sn243_student_account((int)$order->get_customer_id());break;}}}
+function sn243_order_enroll($order_id){if(!function_exists('wc_get_order'))return;$order=wc_get_order($order_id);if(!$order||!$order->is_paid()||!$order->get_customer_id())return;foreach($order->get_items() as $item){if(sn243_requires_resource_account($item->get_product())||sn244_line_bundle_ids($item)){sn243_student_account((int)$order->get_customer_id());break;}}}
 add_action('woocommerce_payment_complete','sn243_order_enroll',20);add_action('woocommerce_order_status_processing','sn243_order_enroll',20);add_action('woocommerce_order_status_completed','sn243_order_enroll',20);
 // Redirect only the authenticated owner of a paid, resource-only order. Retain the receipt for mixed orders.
 add_action('template_redirect',function(){
@@ -59,7 +75,7 @@ add_action('template_redirect',function(){
  foreach($order->get_items() as $item)if(!sn243_is_library_product($item->get_product()))return;
  sn243_order_enroll($id);if(spinach_system_panel()==='student'){wp_safe_redirect(sn243_my_url(['paid_order'=>$id]),303);exit;}
 },5);
-add_action('woocommerce_thankyou',function($id){if(!is_user_logged_in()||!function_exists('wc_get_order'))return;$order=wc_get_order($id);if(!$order||!$order->is_paid()||(int)$order->get_customer_id()!==get_current_user_id())return;foreach($order->get_items() as $item){if(sn243_is_library_product($item->get_product())||sn244_line_bundle_ids($item)){echo '<p><a class="sn-button" href="'.esc_url(sn243_my_url()).'">مشاهده منابع من</a></p>';break;}}},20);
+add_action('woocommerce_thankyou',function($id){if(!is_user_logged_in()||!function_exists('wc_get_order'))return;$order=wc_get_order($id);if(!$order||!$order->is_paid()||(int)$order->get_customer_id()!==get_current_user_id())return;foreach($order->get_items() as $item){if(sn243_requires_resource_account($item->get_product())||sn244_line_bundle_ids($item)){echo '<p><a class="sn-button" href="'.esc_url(sn243_my_url()).'">مشاهده منابع من</a></p>';break;}}},20);
 
 function sn243_slider_settings(){return wp_parse_args((array)get_option('sn243_slider_settings',[]),['seconds'=>5,'auto'=>true,'loop'=>true,'hover'=>true]);}
 function sn243_feature_selection(){

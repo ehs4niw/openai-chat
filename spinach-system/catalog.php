@@ -159,8 +159,8 @@ function spinach_catalog_student_course($id, $user) {
     ], 'product_cat', $id))) {
         return null;
     }
-    $free = has_term(['spinach-free-courses', 'دوره رایگان'], 'product_cat', $id) && (float) $product->get_price() === 0.0;
-    if ($free || wc_customer_bought_product($user->user_email, $user->ID, $id)) {
+    $free = $product->get_price() !== '' && has_term(['spinach-free-courses', 'دوره رایگان'], 'product_cat', $id) && (float) $product->get_price() === 0.0;
+    if ($free || isset(sn243_paid_items($user->ID)[$id]) || in_array((int) $id, sn_package_entitlements('course', $user->ID), true)) {
         return $product;
     }
     $packages = get_posts(['post_type'=>'product','post_status'=>'publish','numberposts'=>-1,'fields'=>'ids',
@@ -168,8 +168,8 @@ function spinach_catalog_student_course($id, $user) {
     foreach ($packages as $package_id) {
         $package = wc_get_product($package_id);
         if ($package && in_array($id, array_map('intval', (array) $package->get_meta('_sn_package_courses')), true)
-            && (wc_customer_bought_product($user->user_email, $user->ID, $package->get_id())
-                || ((float) $package->get_price() === 0.0 && has_term(['spinach-free-courses','دوره رایگان'], 'product_cat', $package->get_id())))) {
+            && $package->get_price() !== '' && (float) $package->get_price() === 0.0
+            && has_term(['spinach-free-courses','دوره رایگان'], 'product_cat', $package->get_id())) {
             return $product;
         }
     }
