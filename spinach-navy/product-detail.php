@@ -90,7 +90,7 @@ $specs = array_filter($specs, static function ($key) use ($product) { return $pr
                 <?php if (count($samples) > 1) : ?><button class="sn-book-arrow" type="button" data-sn-reader-prev aria-label="نمونهٔ قبلی" disabled>›</button><?php endif; ?>
                 <div class="sn-book-reader-pages" style="--sn-sample-count:<?php echo esc_attr(min(4, count($samples))); ?>">
                     <?php foreach (array_values($samples) as $index => $sample) : ?>
-                        <figure><button type="button" class="sn-sample-open" data-sn-open-sample="<?php echo esc_attr($index); ?>" aria-label="<?php echo esc_attr('بزرگ‌نمایی نمونهٔ '.($index+1)); ?>"><?php echo wp_get_attachment_image($sample, 'large', false, ['alt'=>'نمونهٔ صفحهٔ ' . ($index + 1)]); ?></button></figure>
+                        <figure><button type="button" class="sn-sample-open" data-sn-open-sample="<?php echo esc_attr($index); ?>" aria-label="<?php echo esc_attr('بزرگ‌نمایی نمونهٔ '.($index+1)); ?>"><?php echo wp_get_attachment_image($sample, 'large', false, ['alt'=>'نمونهٔ صفحهٔ ' . ($index + 1), 'data-sn-sample-full'=>wp_get_attachment_image_url($sample, 'full')]); ?></button></figure>
                     <?php endforeach; ?>
                 </div>
                 <?php if (count($samples) > 1) : ?><button class="sn-book-arrow" type="button" data-sn-reader-next aria-label="نمونهٔ بعدی">‹</button><?php endif; ?>
