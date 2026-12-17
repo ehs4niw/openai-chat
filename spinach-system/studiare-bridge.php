@@ -287,3 +287,19 @@ function sn_studiare_sync_teacher($user_id) {
         delete_option($lock);
     }
 }
+
+// Core 13.4 registers its roadmap metabox on all wp-admin requests, including admin-post.
+add_action('after_setup_theme', static function () {
+    if (!class_exists('Studiare_Studi_Roadmap') || function_exists('st_get_products_list')) return;
+
+    function st_get_products_list() {
+        $products = get_posts([
+            'post_type' => 'product',
+            'post_status' => 'publish',
+            'posts_per_page' => -1,
+            'update_post_meta_cache' => false,
+            'update_post_term_cache' => false,
+        ]);
+        return wp_list_pluck($products, 'post_title', 'ID');
+    }
+});

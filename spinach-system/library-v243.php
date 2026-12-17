@@ -48,7 +48,19 @@ add_action('admin_post_sn243_claim',function(){
  if(!is_user_logged_in())wp_die('ابتدا وارد حساب شوید.','',['response'=>403]);$id=absint($_POST['id']??0);check_admin_referer('sn243_claim_'.$id);
  $r=sn242_resource($id);if(!$r||!sn243_claimable($r))wp_die('دریافت رایگان این منبع امکان‌پذیر نیست.','',['response'=>403]);
  if(!sn243_student_account(get_current_user_id())||spinach_system_panel()!=='student')wp_die('این عملیات فقط در حساب دانش‌آموز انجام می‌شود.','',['response'=>403]);
- if(!sn243_claimed($id))add_user_meta(get_current_user_id(),'_sn243_claim_'.$id,time(),true);
+ $uid = get_current_user_id();
+ if (!sn243_claimed($id, $uid)) {
+     $lock = 'sn_claim_lock_' . $uid . '_' . $id;
+     if (add_option($lock, time(), '', 'no')) {
+         try {
+             if (!sn243_claimed($id, $uid)) add_user_meta($uid, '_sn243_claim_' . $id, time(), true);
+         } finally {
+             delete_option($lock);
+         }
+     } elseif (!sn243_claimed($id, $uid)) {
+         wp_die('درخواست دیگری در حال ثبت این منبع است. چند لحظه بعد دوباره بررسی کنید.', '', ['response'=>409]);
+     }
+ }
  if(!sn243_claimed($id))wp_die('ثبت منبع انجام نشد. دوباره تلاش کنید.','',['response'=>500]);
  wp_safe_redirect(sn243_my_url(['received'=>1]),303);exit;
 });
