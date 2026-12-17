@@ -23,7 +23,7 @@ $registration_error = $GLOBALS['spinach_registration_error'] ?? null;
     <div class="spinach-auth-art" aria-hidden="true"></div>
     <section class="spinach-auth-content" aria-labelledby="spinach-auth-title">
         <a class="spinach-auth-brand" href="<?php echo esc_url(home_url('/')); ?>">
-            <?php if (function_exists('sn_asset')) : ?><img src="<?php echo esc_url(sn_asset('logo.webp')); ?>" width="40" height="40" alt=""><?php endif; ?>
+            <img src="<?php echo esc_url(function_exists('sn_asset') ? sn_asset('logo.webp') : plugins_url('panel-assets/logo.webp', __FILE__)); ?>" width="40" height="40" alt="">
             آکادمی اسپیناچ
         </a>
         <header class="spinach-auth-heading">

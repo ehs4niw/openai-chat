@@ -551,3 +551,7 @@ body:has(.sn-mobile-drawer[open]) {overflow: hidden;}
 
 .sn-local-preview{display:grid;gap:8px;overflow-wrap:anywhere;padding:8px}.sn-local-preview img{width:100px;height:140px;object-fit:contain;border-radius:8px}
 .sn-facet-admin-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-block:18px}.sn-facet-edit{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-block:12px}.sn-facet-edit input:not([type=hidden]){flex:1;min-width:100px;border:1px solid #b6c8dc;border-radius:8px;padding:8px;font:inherit}.sn-facet-field select{width:100%;min-height:96px;font:inherit}.sn-facet-field small{display:block;color:#52677b;font-size:.8rem}@media(max-width:850px){.sn-facet-admin-grid{grid-template-columns:1fr}}
+
+/* Studiare 13.4.2 normalizes dialog to display:block. Closed Spinach dialogs must stay hidden. */
+dialog.sn-mobile-drawer:not([open]),
+dialog.sn-teacher-dialog:not([open]) { display: none !important; }

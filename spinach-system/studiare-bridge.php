@@ -8,8 +8,28 @@ defined('ABSPATH') || exit;
 function sn244_core_ready() {
     return class_exists('Studiare_Core') && class_exists('Studiare_Studi_Lesson') && post_type_exists('studi_lesson');
 }
+function sn_is_native_course($id) {
+    return get_post_meta($id, '_studiare_course', true) === 'yes' && get_post_type($id) === 'product';
+}
+
 function sn244_course_kind($p) {
-    return in_array($p->get_meta('_sn_catalog_kind'), ['course','package'], true);
+    $kind = $p->get_meta('_sn_catalog_kind');
+    return $kind === '' ? sn_is_native_course($p->get_id()) : in_array($kind, ['course','package'], true);
+}
+
+function sn_unmanaged_curriculum($product) {
+    return $product && sn244_core_ready() && sn_is_native_course($product->get_id()) &&
+        $product->get_meta('lessons_group') && !$product->get_meta('_sn244_native_lesson_map');
+}
+
+function sn_native_curriculum_revision($product) {
+    $groups = $product->get_meta('lessons_group');
+    $revision = [$groups, $product->get_meta('_studiare_course_teachers')];
+    foreach (sn244_bridge_group_ids($groups) as $id) {
+        $revision[] = [get_post_status($id), wp_get_post_parent_id($id), get_post_field('post_title',$id,'raw'),
+            get_post_field('post_content',$id,'raw'), get_post_meta($id,'lesson_data',true)];
+    }
+    return hash('sha256', serialize($revision));
 }
 function sn244_text($key) {
     return isset($_POST[$key]) && is_string($_POST[$key]) ? sanitize_text_field(wp_unslash($_POST[$key])) : '';
@@ -107,17 +127,22 @@ function sn244_sync_studiare($product) {
 }
 // Mapped native records supply shared content; stable Spinach keys, specialized fields and the access guard remain unchanged.
 function sn244_native_lessons($product,$fallback) {
-    if (!sn244_core_ready() || $product->get_meta('_sn244_native_ready')!=='yes') return $fallback;
+    if (!sn244_core_ready()) return $fallback;
+    if (sn_unmanaged_curriculum($product)) {
+        $plan = sn_studiare_curriculum_plan($product, false);
+        return is_wp_error($plan) ? [] : $plan['lessons'];
+    }
+    if ($product->get_meta('_sn244_native_ready') !== 'yes') return $fallback;
     $raw_map=$product->get_meta('_sn244_native_lesson_map');$map=is_array($raw_map)?$raw_map:[];
     $groups=(array)$product->get_meta('lessons_group'); $result=[]; $seen=[];
     foreach($groups as $g) {
-        if(!is_array($g)) return $fallback;
+        if(!is_array($g)) return [];
         foreach((array)($g['lessons_list']??[]) as $id) {
             $id=absint($id);$key=array_search($id,array_map('absint',$map),true);
-            if($key===false||isset($seen[$key])||!isset($fallback[$key])||!sn244_native_lesson_valid($id,$product->get_id(),$key)) return $fallback;
+            if($key===false||isset($seen[$key])||!isset($fallback[$key])||!sn244_native_lesson_valid($id,$product->get_id(),$key)) continue;
             $data=get_post_meta($id,'lesson_data',true);$native=$data[0]??null;
             // The connected lesson still uses the native buyer-only privacy setting.
-            if(!is_array($native)||!in_array($native['private_lesson']??'',['lesson_protected','on'],true)) return $fallback;
+            if(!is_array($native)||!in_array($native['private_lesson']??'',['lesson_protected','on'],true)) continue;
             $schedule = sn_studiare_lesson_schedule($native);
             // Invalid native values must never turn a scheduled session into an unlocked one.
             $row = array_replace($fallback[$key], $schedule ?? ['available_date'=>'invalid']);
@@ -131,14 +156,21 @@ function sn244_native_lessons($product,$fallback) {
             $result[$key]=$row;$seen[$key]=true;
         }
     }
-    return count($result)===count($fallback)?$result:$fallback;
+    return $result;
 }
 function sn244_after_product_save($p,$tab) {
     if($tab!=='manage-courses'||!sn244_course_kind($p))return '';
-    if(!sn244_core_ready())return '';
+    if(!sn244_core_ready() || sn_unmanaged_curriculum($p))return '';
     // Existing native courses with independent content are never adopted silently.
-    if(isset($_POST['sn244_native_present'])&&sn244_text('sn244_enable_native')!=='1'){$p->update_meta_data('_sn244_native_enabled','no');$p->update_meta_data('_sn244_native_ready','no');$p->save_meta_data();return '';}
-    if(sn244_text('sn244_enable_native')!=='1'&&$p->get_meta('_sn244_native_enabled')!=='yes')return '';
+    $connected = (bool) $p->get_meta('_sn244_native_lesson_map');
+    $new = absint(sn244_text('id')) === 0;
+    $selected = sn244_text('sn244_enable_native') === '1';
+    if (!$connected && !$new && !$selected && isset($_POST['sn244_native_present'])) {
+        $p->update_meta_data('_sn244_native_enabled','no');
+        $p->save_meta_data();
+        return '';
+    }
+    if (!$connected && !$new && !$selected && $p->get_meta('_sn244_native_enabled') !== 'yes') return '';
     $p->update_meta_data('_sn244_native_enabled','yes');$p->save_meta_data();
     $r=sn244_sync_studiare($p);
     return is_wp_error($r)?'failed':'ok';
@@ -149,6 +181,7 @@ add_action('admin_post_sn244_sync_course',function(){
     check_admin_referer('sn244_sync_course_'.$id);
     $p=function_exists('wc_get_product')?wc_get_product($id):false;
     if(!$p||!sn244_course_kind($p))wp_die('دوره معتبر نیست.','',['response'=>400]);
+    if (sn_unmanaged_curriculum($p)) wp_die('ابتدا پیش‌نمایش انتقال را بررسی و تأیید کنید.', '', ['response'=>409]);
     $r=sn244_sync_studiare($p);
     if(!is_wp_error($r)){$p->update_meta_data('_sn244_native_enabled','yes');$p->save_meta_data();}
     $url=add_query_arg(['edit'=>$id,'sn244_sync'=>is_wp_error($r)?'failed':'ok'],spinach_system_panel_url('manage-courses'));
@@ -163,6 +196,53 @@ function sn_studiare_can_import($product) {
         is_array($product->get_meta('lessons_group')) && $product->get_meta('lessons_group');
 }
 
+function sn_studiare_curriculum_plan($product, $check_permissions) {
+    $product_id = $product->get_id();
+    $lessons = [];
+    $map = [];
+    $previous_chapter = null;
+    $unsupported = new WP_Error('unsupported', 'ساختار یا دسترسی یکی از جلسات با فرم اسپیناچ سازگار نیست. ');
+    $groups = $product->get_meta('lessons_group');
+    foreach ($groups as $group) {
+        if (!is_array($group) || empty($group['lessons_list']) || !is_array($group['lessons_list'])) return $unsupported;
+        $chapter = sanitize_text_field($group['title'] ?? '');
+        if ($chapter === $previous_chapter) return $unsupported;
+        $previous_chapter = $chapter;
+        foreach ($group['lessons_list'] as $value) {
+            $id = absint($value);
+            $key = 'studi-' . $id;
+            $post = get_post($id);
+            if (!$post || $post->post_type !== 'studi_lesson' || !in_array($post->post_status, ['private','publish'], true) ||
+                (int) $post->post_parent !== $product_id || isset($map[$key]) ||
+                ($check_permissions && !current_user_can('edit_post', $id))) return $unsupported;
+            $owner = (int) get_post_meta($id, '_sn244_owner', true);
+            if ($owner && ($owner !== $product_id || get_post_meta($id, '_sn244_lesson_key', true) !== $key)) return $unsupported;
+            $data = get_post_meta($id, 'lesson_data', true);
+            $row = $data[0] ?? null;
+            if (!is_array($row) || count($data) !== 1 ||
+                !in_array($row['private_lesson'] ?? '', ['lesson_protected','on'], true) ||
+                !in_array($row['sc_file_type'] ?? 'none', ['external','none',''], true)) return $unsupported;
+            if (($row['sc_file_type'] ?? '') === 'external' && ($row['sc_download_access'] ?? '') !== 'protected_dl') return $unsupported;
+            $video = esc_url_raw($row['lesson_video'] ?? '', ['http','https']);
+            $preview = esc_url_raw($row['preview_video'] ?? '', ['http','https']);
+            $subtitle = $row['lesson_subtitle'] ?? '';
+            if (($preview !== '' && $preview !== $video) || ($subtitle !== '' && !ctype_digit((string) $subtitle))) return $unsupported;
+            $title = sanitize_text_field($row['lesson_title'] ?? $post->post_title);
+            if ($title === '' || count($map) >= 100) return $unsupported;
+            $schedule = sn_studiare_lesson_schedule($row);
+            if ($schedule === null) return $unsupported;
+            $lessons[$key] = $schedule + [
+                'title'=>$title, 'chapter'=>$chapter, 'video'=>$video, 'duration'=>(string) $subtitle,
+                'notes'=>$post->post_content, 'preview'=>$preview !== '' ? '1' : '',
+                'resource'=>($row['sc_file_type'] ?? '') === 'external' ? esc_url_raw($row['sc_simple_link'] ?? '', ['http','https']) : '',
+            ];
+            $map[$key] = $id;
+        }
+    }
+    if (!$map) return $unsupported;
+    return ['lessons'=>$lessons, 'map'=>$map];
+}
+
 function sn_studiare_import_curriculum($product) {
     if (!sn_studiare_can_import($product) || !current_user_can('manage_options') ||
         !current_user_can('edit_post', $product->get_id())) {
@@ -172,48 +252,10 @@ function sn_studiare_import_curriculum($product) {
     $lock = 'sn244_sync_lock_' . $product_id;
     if (!add_option($lock, time(), '', 'no')) return new WP_Error('busy', 'ویرایش دیگری برای این دوره در جریان است.');
     try {
-        $lessons = [];
-        $map = [];
-        $previous_chapter = null;
-        $unsupported = new WP_Error('unsupported', 'ساختار یا دسترسی یکی از جلسات با فرم اسپیناچ سازگار نیست. داده‌های دوره تغییر نکرد.');
-        $groups = $product->get_meta('lessons_group');
-        foreach ($groups as $group) {
-            if (!is_array($group) || empty($group['lessons_list']) || !is_array($group['lessons_list'])) return $unsupported;
-            $chapter = sanitize_text_field($group['title'] ?? '');
-            if ($chapter === $previous_chapter) return $unsupported;
-            $previous_chapter = $chapter;
-            foreach ($group['lessons_list'] as $value) {
-                $id = absint($value);
-                $key = 'studi-' . $id;
-                $post = get_post($id);
-                if (!$post || $post->post_type !== 'studi_lesson' || !in_array($post->post_status, ['private','publish'], true) ||
-                    (int) $post->post_parent !== $product_id || isset($map[$key]) ||
-                    !current_user_can('edit_post', $id)) return $unsupported;
-                $owner = (int) get_post_meta($id, '_sn244_owner', true);
-                if ($owner && ($owner !== $product_id || get_post_meta($id, '_sn244_lesson_key', true) !== $key)) return $unsupported;
-                $data = get_post_meta($id, 'lesson_data', true);
-                $row = $data[0] ?? null;
-                if (!is_array($row) || count($data) !== 1 ||
-                    !in_array($row['private_lesson'] ?? '', ['lesson_protected','on'], true) ||
-                    !in_array($row['sc_file_type'] ?? 'none', ['external','none',''], true)) return $unsupported;
-                if (($row['sc_file_type'] ?? '') === 'external' && ($row['sc_download_access'] ?? '') !== 'protected_dl') return $unsupported;
-                $video = esc_url_raw($row['lesson_video'] ?? '', ['http','https']);
-                $preview = esc_url_raw($row['preview_video'] ?? '', ['http','https']);
-                $subtitle = $row['lesson_subtitle'] ?? '';
-                if (($preview !== '' && $preview !== $video) || ($subtitle !== '' && !ctype_digit((string) $subtitle))) return $unsupported;
-                $title = sanitize_text_field($row['lesson_title'] ?? $post->post_title);
-                if ($title === '' || count($map) >= 100) return $unsupported;
-                $schedule = sn_studiare_lesson_schedule($row);
-                if ($schedule === null) return $unsupported;
-                $lessons[$key] = $schedule + [
-                    'title'=>$title, 'chapter'=>$chapter, 'video'=>$video, 'duration'=>(string) $subtitle,
-                    'notes'=>$post->post_content, 'preview'=>$preview !== '' ? '1' : '',
-                    'resource'=>($row['sc_file_type'] ?? '') === 'external' ? esc_url_raw($row['sc_simple_link'] ?? '', ['http','https']) : '',
-                ];
-                $map[$key] = $id;
-            }
-        }
-        if (!$map) return $unsupported;
+        $plan = sn_studiare_curriculum_plan($product, true);
+        if (is_wp_error($plan)) return $plan;
+        $lessons = $plan['lessons'];
+        $map = $plan['map'];
         $category = spinach_system_admin_catalog_term('manage-courses');
         if (!$category) return new WP_Error('category', 'دستهٔ دوره‌های اسپیناچ در دسترس نیست.');
         foreach ($map as $key => $id) {

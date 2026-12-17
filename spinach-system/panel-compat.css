@@ -1,0 +1,23 @@
+/* Scoped base layout for Spinach panels hosted by another WordPress theme. */
+body.spinach-admin-body,
+body.spinach-student-body,
+body.spinach-signin { direction: rtl; text-align: start; font-family: var(--sn-font, Vazirmatn, Tahoma, sans-serif); }
+:is(.spinach-admin-layout,.sn-student-layout,.sn-student-top,.spinach-admin-top,.spinach-auth,.sn-mobile-drawer),
+:is(.spinach-admin-layout,.sn-student-layout,.sn-student-top,.spinach-admin-top,.spinach-auth,.sn-mobile-drawer) *,
+:is(.spinach-admin-layout,.sn-student-layout,.sn-student-top,.spinach-admin-top,.spinach-auth,.sn-mobile-drawer) *::before,
+:is(.spinach-admin-layout,.sn-student-layout,.sn-student-top,.spinach-admin-top,.spinach-auth,.sn-mobile-drawer) *::after { box-sizing: border-box; }
+:where(.spinach-admin-layout,.sn-student-layout,.sn-student-top,.spinach-admin-top,.spinach-auth,.sn-mobile-drawer) a { color: inherit; text-decoration: none; }
+:where(.spinach-admin-layout,.sn-student-layout,.sn-student-top,.spinach-admin-top,.spinach-auth,.sn-mobile-drawer) :is(input,textarea,select,button) { font-family: inherit; }
+:where(.spinach-admin-body,.spinach-student-body,.spinach-signin) .sn-icon { width: 1.4em; height: 1.4em; flex: none; vertical-align: middle; }
+.spinach-admin-main { min-width: 0; }
+.sn-role-brand img,.spinach-auth-brand img { object-fit: contain; flex: none; }
+@media (min-width: 761px) {
+  body.spinach-admin-body .spinach-admin-layout:has(.sn-manager-menu),
+  body.spinach-student-body .sn-student-layout:has(.sn-manager-menu) {
+    grid-template-columns: clamp(13.5rem, 18vw, 15.5rem) minmax(0, 1fr);
+  }
+  body.spinach-admin-body .sn-student-sidebar,
+  body.spinach-student-body .sn-student-sidebar { min-width: 0; }
+  body.spinach-admin-body .sn-panel-menu-toggle,
+  body.spinach-student-body .sn-panel-menu-toggle { display: none; }
+}

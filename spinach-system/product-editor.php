@@ -9,13 +9,24 @@ $linked = $item ? $item->get_upsell_ids() : [];
 $sn244_ready = sn244_core_ready();
 ?>
 <section id="sn-admin-editor" class="sn-editor-wizard sn-workflow sn-product-workflow <?php echo $book ? 'sn-book-workflow' : ''; ?>">
-    <?php if (!$book && sn_studiare_can_import($item)) : ?>
-        <form class="sn-student-card" method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
-            <?php wp_nonce_field('sn_studiare_import_' . $edit_id); ?>
-            <input type="hidden" name="action" value="sn_studiare_import">
-            <input type="hidden" name="product_id" value="<?php echo esc_attr($edit_id); ?>">
-            <button type="submit" class="sn-workspace-primary">اتصال فصل‌ها و جلسات موجود استادیار</button>
-        </form>
+    <?php if (!$book && sn_unmanaged_curriculum($item)) :
+        $plan = sn_studiare_can_import($item) ? sn_studiare_curriculum_plan($item, true) : new WP_Error('conflict','این دوره دارای دادهٔ مستقلی در اسپیناچ است و نیاز به بررسی دستی دارد.'); ?>
+        <section class="sn-student-card">
+            <h2>پیش‌نمایش اتصال دوره به استادیار</h2>
+            <?php if (is_wp_error($plan)) : ?><p role="status"><?php echo esc_html($plan->get_error_message()); ?></p>
+            <?php else : ?>
+                <p>شناسهٔ محصول <?php echo esc_html($edit_id); ?> و شناسه‌های درس در اتصال حفظ می‌شوند.</p>
+                <ol><?php foreach ($plan['lessons'] as $key => $row) : ?>
+                    <li><?php echo esc_html($row['chapter'] . ' · ' . $row['title'] . ' · ' . $plan['map'][$key]); ?></li>
+                <?php endforeach; ?></ol>
+                <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
+                    <?php wp_nonce_field('sn_studiare_import_' . $edit_id); ?>
+                    <input type="hidden" name="action" value="sn_studiare_import">
+                    <input type="hidden" name="product_id" value="<?php echo esc_attr($edit_id); ?>">
+                    <button type="submit" class="sn-workspace-primary">اتصال فصل‌ها و جلسات موجود استادیار</button>
+                </form>
+            <?php endif; ?>
+        </section>
     <?php endif; ?>
     <form action="<?php echo esc_url(add_query_arg('action', 'spinach_admin_save', $action)); ?>" class="sn-workspace-form" method="post" enctype="multipart/form-data" data-sn-product-editor data-sn-workflow data-upload-max-files="<?php echo esc_attr((int) ini_get('max_file_uploads')); ?>" data-upload-max-size="<?php echo esc_attr(wp_max_upload_size()); ?>" data-post-max-size="<?php echo esc_attr(wp_convert_hr_to_bytes(ini_get('post_max_size'))); ?>" data-has-cover="<?php echo $item && $item->get_image_id() ? '1' : '0'; ?>">
         <?php wp_nonce_field('spinach_admin_save_' . $tab . '_' . $edit_id); ?>
@@ -23,6 +34,9 @@ $sn244_ready = sn244_core_ready();
         <header class="sn-workflow-heading"><div><?php spinach_system_admin_icon($book ? 'book' : 'archive'); ?><h1><?php echo esc_html(($record ? 'ویرایش ' : 'افزودن ') . ($book ? 'کتاب' : 'دوره یا پکیج')); ?></h1></div>
             <a class="sn-student-button" href="<?php echo esc_url($book?add_query_arg('resource_view','books',spinach_system_panel_url('manage-handouts')):$url); ?>">بازگشت به فهرست</a>
         </header>
+        <?php if (!$book && $item && $item->get_meta('_sn244_native_lesson_map')) : ?>
+            <input type="hidden" name="sn_native_revision" value="<?php echo esc_attr(sn_native_curriculum_revision($item)); ?>">
+        <?php endif; ?>
         <nav class="sn-design-tabs sn-workflow-steps" aria-label="مراحل ثبت محصول"><?php foreach ($steps as $step => $caption) : ?>
             <button type="button" class="sn-student-button" data-sn-step="<?php echo esc_attr($step); ?>"><?php echo esc_html(number_format_i18n($step + 1) . '. ' . $caption); ?></button>
         <?php endforeach; ?></nav>
@@ -30,7 +44,13 @@ $sn244_ready = sn244_core_ready();
             <div>
                 <section class="sn-student-card" data-sn-stage>
                     <?php if(!$book): ?><div class="sn244-bridge-box"><strong>زیرساخت دوره: ووکامرس و استادیار</strong><p>شناسه محصول، سفارش‌ها و پیشرفت دانش‌آموز حفظ می‌شوند.</p><?php if($sn244_ready): ?>
-                    <input type="hidden" name="sn244_native_present" value="1"><label class="sn244-check"><input type="checkbox" name="sn244_enable_native" value="1" <?php checked(!$item||$item->get_meta('_sn244_native_enabled')==='yes'||($item->get_meta('_sn244_native_enabled')===''&&$item->get_meta('lessons_group')==='')); ?>> اتصال فصل‌ها و درس‌ها به Studiare Core هنگام ذخیره</label>
+                    <input type="hidden" name="sn244_native_present" value="1">
+                    <?php if (!$item || $item->get_meta('_sn244_native_lesson_map')) : ?>
+                        <input type="hidden" name="sn244_enable_native" value="1">
+                        <p>فصل‌ها و جلسات با ساختار بومی استادیار ذخیره می‌شوند.</p>
+                    <?php elseif (!sn_unmanaged_curriculum($item)) : ?>
+                        <label class="sn244-check"><input type="checkbox" name="sn244_enable_native" value="1" <?php checked($item->get_meta('_sn244_native_enabled') !== 'no'); ?>> اتصال فصل‌ها و درس‌ها به Studiare Core هنگام ذخیره</label>
+                    <?php endif; ?>
                     <?php if($item&&$item->get_meta('_sn244_native_ready')==='yes'): ?><p class="sn244-native-status">اتصال درس‌ها ثبت شده است.</p><?php endif; ?>
                     <?php if(isset($_GET['sn244_sync'])): ?><p class="sn244-native-status <?php echo $_GET['sn244_sync']==='ok'?'':'is-error'; ?>"><?php echo $_GET['sn244_sync']==='ok'?'همگام‌سازی درس‌های استادیار انجام شد.':'همگام‌سازی کامل نشد؛ اطلاعات اصلی اسپیناچ محفوظ است.'; ?></p><?php endif; ?>
                     <?php else: ?><p>Studiare Core در این نصب فعال نیست؛ ثبت دوره با ووکامرس و منطق قبلی اسپیناچ انجام می‌شود.</p><?php endif; ?></div><?php endif; ?>

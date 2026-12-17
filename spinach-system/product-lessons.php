@@ -1,6 +1,10 @@
 <?php
 defined('ABSPATH') || exit;
 $exams = get_posts(['post_type'=>'spinach_mock_exam','post_status'=>'private','numberposts'=>-1,'orderby'=>'title','order'=>'ASC']);
+if (sn_unmanaged_curriculum($item)) : ?>
+    <p>برای ویرایش یا افزودن جلسه، ابتدا اتصال دورهٔ بومی را در ابتدای فرم بررسی و تأیید کنید.</p>
+    <?php return;
+endif;
 ?>
 <input type="hidden" name="sn244_lessons_present" value="1">
 <div class="sn-course-builder">

@@ -28,6 +28,7 @@ function sn_catalog_options($meta) {
 function sn_catalog_kind($id) {
     $kind = get_post_meta($id, '_sn_catalog_kind', true);
     if ($kind) return $kind;
+    if (get_post_meta($id, '_studiare_course', true) === 'yes') return 'course';
     if (has_term(['spinach-books','کتاب‌ها'], 'product_cat', $id)) return 'book';
     if (has_term(['spinach-courses','spinach-free-courses','دوره‌های آموزشی','دوره رایگان'], 'product_cat', $id)) return 'course';
     return 'product';

@@ -19,7 +19,7 @@ function spinach_is_course_detail() {
     $id = get_queried_object_id();
     $kind = get_post_meta($id, '_sn_catalog_kind', true);
     if ($kind !== '') return in_array($kind, ['course','package'], true);
-    return has_term(['spinach-courses','spinach-free-courses','دوره‌های آموزشی','دوره رایگان'], 'product_cat', $id);
+    return sn_is_native_course($id) || has_term(['spinach-courses','spinach-free-courses','دوره‌های آموزشی','دوره رایگان'], 'product_cat', $id);
 }
 
 add_filter('template_include', function ($template) {

@@ -219,6 +219,12 @@ add_action('admin_post_spinach_admin_save', function () {
             if (!$product || !taxonomy_exists('product_cat')) {
                 wp_die('محصول یا ووکامرس در دسترس نیست.', '', ['response' => 400]);
             }
+            if ($tab === 'manage-courses' && $id && $product->get_meta('_sn244_native_lesson_map') && isset($_POST['sn_editor'])) {
+                $revision = $field('sn_native_revision');
+                if (!sn244_core_ready() || !$revision || !hash_equals(sn_native_curriculum_revision($product), $revision)) {
+                    wp_die('سرفصل بومی از زمان باز شدن فرم تغییر کرده یا افزونهٔ استادیار در دسترس نیست. فرم را دوباره باز کنید.', '', ['response'=>409,'back_link'=>true]);
+                }
+            }
             if ($save_media && $id) {
                 if ($product->get_meta('_sn_catalog_kind') &&
                     !in_array($product->get_meta('_sn_catalog_kind'), ['book','digital-book'], true)) {

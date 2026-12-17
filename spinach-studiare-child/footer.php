@@ -1,3 +1,9 @@
+<?php
+if (!sn_child_uses_spinach_layout()) {
+    require get_parent_theme_file_path('/footer.php');
+    return;
+}
+?>
 <?php $sn_footer_book = function_exists('is_product') && is_product() && function_exists('sn_catalog_kind') && in_array(sn_catalog_kind(get_queried_object_id()), ['book','digital-book'], true); ?>
 <?php if(function_exists('sn_view')&&sn_view()==='reader'&&empty($_GET['sn_read'])): ?><footer class="sn242-library-footer"><div><strong><img src="<?php echo esc_url(sn_asset('logo.webp')); ?>" alt=""> آکادمی اسپیناچ</strong><nav aria-label="پیوندهای کتابخانه"><?php sn_link('reader','کتابخانه');sn_link('school-textbooks','کتاب‌های درسی');sn_link('shop','فروشگاه'); ?><a href="<?php echo esc_url(home_url('/#sn-faq')); ?>">پرسش‌های متداول</a><a href="mailto:spinach@gmail.com">ارتباط با ما</a></nav><small>تمامی حقوق محفوظ است</small></div></footer><?php else: ?>
 <footer class="sn-footer sn-footer-framed"><div class="sn-frame sn-columns">

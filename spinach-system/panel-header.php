@@ -14,7 +14,7 @@ $panel_profile = $panel_role === 'advisor' ? spinach_consultation_profile($panel
 ?>
 <header class="sn-student-top sn-role-top">
     <a class="sn-role-brand" href="<?php echo esc_url(home_url('/')); ?>">
-        <?php if (function_exists('sn_asset')) : ?><img src="<?php echo esc_url(sn_asset('logo.webp')); ?>" width="40" height="40" alt=""><?php endif; ?>
+        <img src="<?php echo esc_url(function_exists('sn_asset') ? sn_asset('logo.webp') : plugins_url('panel-assets/logo.webp', __FILE__)); ?>" width="40" height="40" alt="">
         <strong>اسپیناچ</strong>
     </a>
     <div class="sn-role-title"><?php if ($panel_role==='student' && spinach_system_tab()==='learning' && !empty($_GET['course'])): ?><label class="sn-learning-search"><input type="search" data-sn-lesson-search aria-label="جستجوی درس و فصل" placeholder="جستجوی درس و فصل…"><?php spinach_system_admin_icon('search'); ?></label><?php elseif (in_array(spinach_system_tab(),['assign','builder','admin-builder','exams','manage-books','manage-courses','reports'],true)): ?>

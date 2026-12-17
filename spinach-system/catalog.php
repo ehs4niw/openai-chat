@@ -131,7 +131,7 @@ function spinach_catalog_save_images($product, $tab) {
 }
 
 function spinach_catalog_save_lessons($product) {
-        if (!isset($_POST['sn_lessons']) && !isset($_POST['sn244_lessons_present'])) return;
+        if (sn_unmanaged_curriculum($product) || (!isset($_POST['sn_lessons']) && !isset($_POST['sn244_lessons_present']))) return;
         $product->update_meta_data('_sn244_native_ready','no');
         $lessons = [];
         $submitted = isset($_POST['sn_lessons']) && is_array($_POST['sn_lessons']) ? wp_unslash($_POST['sn_lessons']) : [];
@@ -157,7 +157,7 @@ function spinach_catalog_student_course($id, $user) {
         return null;
     }
     $product = wc_get_product($id);
-    if (!$product || $product->get_status() !== 'publish' || (!in_array($product->get_meta('_sn_catalog_kind'), ['course','package'], true) && !has_term([
+    if (!$product || $product->get_status() !== 'publish' || (!sn244_course_kind($product) && !has_term([
         'spinach-courses', 'spinach-free-courses', 'دوره‌های آموزشی', 'دوره رایگان',
     ], 'product_cat', $id))) {
         return null;

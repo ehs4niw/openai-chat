@@ -32,6 +32,11 @@
         foreach ($selected_types as $selected_type) {
             $kinds = $selected_type === 'book' ? ['book','digital-book'] : [$selected_type];
             $matching = array_merge($matching, get_posts(['post_type'=>'product','post_status'=>'publish','numberposts'=>-1,'fields'=>'ids','meta_query'=>[['key'=>'_sn_catalog_kind','value'=>$kinds,'compare'=>'IN']]]));
+            if ($selected_type === 'course') {
+                $matching = array_merge($matching, get_posts(['post_type'=>'product','post_status'=>'publish','numberposts'=>-1,'fields'=>'ids',
+                    'meta_query'=>[['key'=>'_studiare_course','value'=>'yes'], ['relation'=>'OR',
+                        ['key'=>'_sn_catalog_kind','compare'=>'NOT EXISTS'], ['key'=>'_sn_catalog_kind','value'=>'']]]]));
+            }
             $legacy = ['book'=>['spinach-books','کتاب‌ها'],'course'=>['spinach-courses','spinach-free-courses','دوره‌های آموزشی','دوره رایگان']];
             if (isset($legacy[$selected_type])) $matching = array_merge($matching,get_posts(['post_type'=>'product','post_status'=>'publish','numberposts'=>-1,'fields'=>'ids','meta_query'=>[['key'=>'_sn_catalog_kind','compare'=>'NOT EXISTS']],'tax_query'=>[['taxonomy'=>'product_cat','field'=>'slug','terms'=>array_map('sanitize_title',$legacy[$selected_type])]]]));
         }
