@@ -82,30 +82,30 @@ add_action('after_setup_theme', function () {
     register_nav_menus(array('primary' => 'منوی اصلی اسپیناچ'));
 });
 add_action('wp_enqueue_scripts', function () {
-    wp_enqueue_style('spinach-layout', sn_asset('style.css'), array(), '2.1.4');
-    wp_enqueue_style('spinach-navy', sn_asset('navy.css'), array('spinach-layout'), '2.1.4');
-    wp_enqueue_style('spinach-typography', sn_asset('typography.css'), array('spinach-navy'), '2.1.4');
-    wp_enqueue_style('spinach-catalog', sn_asset('catalog.css'), array('spinach-typography'), '2.1.4');
-    if (in_array(sn_view(), ['shop','school-textbooks'], true)) wp_enqueue_style('spinach-store-reference', sn_asset('store-reference.css'), array('spinach-catalog'), '2.1.4');
-    if (function_exists('is_product') && is_product()) wp_enqueue_style('spinach-book-reference', sn_asset('book-reference.css'), array('spinach-catalog'), '2.1.4');
+    wp_enqueue_style('spinach-layout', sn_asset('style.css'), array(), '2.2.0');
+    wp_enqueue_style('spinach-navy', sn_asset('navy.css'), array('spinach-layout'), '2.2.0');
+    wp_enqueue_style('spinach-typography', sn_asset('typography.css'), array('spinach-navy'), '2.2.0');
+    wp_enqueue_style('spinach-catalog', sn_asset('catalog.css'), array('spinach-typography'), '2.2.0');
+    if (in_array(sn_view(), ['shop','school-textbooks'], true)) wp_enqueue_style('spinach-store-reference', sn_asset('store-reference.css'), array('spinach-catalog'), '2.2.0');
+    if (function_exists('is_product') && is_product()) wp_enqueue_style('spinach-book-reference', sn_asset('book-reference.css'), array('spinach-catalog'), '2.2.0');
     if (in_array(sn_view(), ['shop','school-textbooks'], true) || (function_exists('is_product') && is_product() && in_array(sn_catalog_kind(get_queried_object_id()), ['book','digital-book','course','package'], true))) {
-        wp_enqueue_style('spinach-reference-chrome', sn_asset('reference-chrome.css'), ['spinach-commerce-layout'], '2.1.4');
+        wp_enqueue_style('spinach-reference-chrome', sn_asset('reference-chrome.css'), ['spinach-commerce-layout'], '2.2.0');
     }
-    wp_enqueue_style('spinach-commerce-layout', sn_asset('commerce-layout.css'), ['spinach-catalog'], '2.1.4');
-    if ((!sn_view() && is_front_page()) || sn_view() === 'home') wp_enqueue_style('spinach-home', sn_asset('home-layout.css'), ['spinach-commerce-layout'], '2.1.4');
+    wp_enqueue_style('spinach-commerce-layout', sn_asset('commerce-layout.css'), ['spinach-catalog'], '2.2.0');
+    if ((!sn_view() && is_front_page()) || sn_view() === 'home') wp_enqueue_style('spinach-home', sn_asset('home-layout.css'), ['spinach-commerce-layout'], '2.2.0');
     if (sn_view() === 'reader' && isset($_GET['sn_read'])) {
-        wp_enqueue_style('spinach-reader', sn_asset('reader.css'), ['spinach-commerce-layout'], '2.1.4');
-        wp_enqueue_script('spinach-reader', sn_asset('reader.js'), [], '2.1.4', true);
+        wp_enqueue_style('spinach-reader', sn_asset('reader.css'), ['spinach-commerce-layout'], '2.2.0');
+        wp_enqueue_script('spinach-reader', sn_asset('reader.js'), [], '2.2.0', true);
     }
     // Load the header layout after page-specific chrome, to avoid earlier wrap rules.
     $header_deps = ['spinach-commerce-layout'];
     foreach (['spinach-store-reference','spinach-book-reference','spinach-reference-chrome','spinach-home'] as $handle) {
         if (wp_style_is($handle, 'enqueued')) $header_deps[] = $handle;
     }
-    wp_enqueue_style('spinach-header-v211', sn_asset('header-v211.css'), $header_deps, '2.1.4');
-    if(function_exists('is_product') && is_product()) wp_enqueue_style('sn242-reviews',sn_asset('reviews-v242.css'),['spinach-commerce-layout'],'2.1.4');
-    if(sn_view()==='reader') wp_enqueue_style('sn242-library',sn_asset('library-v242.css'),['spinach-commerce-layout'],'2.1.4');
-    wp_enqueue_script('spinach-ui', sn_asset('interface.js'), array(), '2.1.4', true);
+    wp_enqueue_style('spinach-header-v211', sn_asset('header-v211.css'), $header_deps, '2.2.0');
+    if(function_exists('is_product') && is_product()) wp_enqueue_style('sn242-reviews',sn_asset('reviews-v242.css'),['spinach-commerce-layout'],'2.2.0');
+    if(sn_view()==='reader') wp_enqueue_style('sn242-library',sn_asset('library-v242.css'),['spinach-commerce-layout'],'2.2.0');
+    wp_enqueue_script('spinach-ui', sn_asset('interface.js'), array(), '2.2.0', true);
 });
 
 add_action('admin_menu', function () {
