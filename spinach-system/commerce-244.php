@@ -96,7 +96,6 @@ function sn244_commerce_apply($product,$tab,$system_term) {
         $product->update_meta_data('_sn244_resource_type',in_array(sn244_text('sn244_resource_type'),['handout','pdf','free-book'],true)?sn244_text('sn244_resource_type'):'pdf');
         $product->update_meta_data('_sn_catalog_author',sn244_text('sn_author'));
         $product->update_meta_data('_sn_catalog_pages',absint(sn244_text('sn_pages')));
-        $product->update_meta_data('_sn_catalog_track',sn244_text('sn_track'));
         $product->set_virtual(true);$product->set_manage_stock(false);
         $product->set_slug(sanitize_title(sn244_text('sn_slug'))?:$product->get_slug());
         $file=sn244_pdf_file($product);

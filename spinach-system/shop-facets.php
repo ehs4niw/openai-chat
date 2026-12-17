@@ -1,6 +1,6 @@
 <?php
 defined('ABSPATH') || exit;
-function sn_shop_facets(){return ['grade'=>'پایه تحصیلی','subject'=>'درس','category'=>'دسته‌بندی'];}
+function sn_shop_facets(){return ['grade'=>'پایه تحصیلی','track'=>'رشته تحصیلی','subject'=>'درس','category'=>'دسته‌بندی'];}
 add_action('init',function(){foreach(sn_shop_facets() as $key=>$label) register_taxonomy('sn_shop_'.$key,['product','spinach_handout','spinach_textbook'],['label'=>$label,'public'=>false,'show_ui'=>false,'hierarchical'=>false,'rewrite'=>false,'query_var'=>false]);},20);
 function sn_shop_facet_terms($key){$terms=get_terms(['taxonomy'=>'sn_shop_'.$key,'hide_empty'=>false]);return is_wp_error($terms)?[]:$terms;}
 function sn_shop_facet_field($key,$id=0,$legacy=''){

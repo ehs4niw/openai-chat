@@ -25,7 +25,7 @@ add_action('admin_post_spinach_resource_save', function(){
  $result=wp_insert_post(wp_slash(['ID'=>$id,'post_type'=>$type,'post_title'=>$val('title'),'post_content'=>sanitize_textarea_field(wp_unslash($_POST['content']??'')),'post_status'=>$status]),true);
  if(is_wp_error($result)||!$result) wp_die('ذخیره انجام نشد.');
  sn_shop_facet_save($result,$legacy_facets);
- foreach(['track','year','resource_kind'] as $k) update_post_meta($result,'_sn_catalog_'.$k,$val($k));
+ foreach(['year','resource_kind'] as $k) update_post_meta($result,'_sn_catalog_'.$k,$val($k));
  if($type==='spinach_handout'&&isset($_POST['resource_author']))update_post_meta($result,'_sn_catalog_author',$val('resource_author'));
  update_post_meta($result,'_sn_catalog_file',$file); if($cover) set_post_thumbnail($result,$cover[0]);
  wp_safe_redirect(add_query_arg(['saved'=>1,'edit'=>$result],spinach_system_panel_url($type==='spinach_textbook'?'manage-textbooks':'manage-handouts')),303); exit;
