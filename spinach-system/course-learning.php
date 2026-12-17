@@ -37,12 +37,19 @@ $upcoming=array_values(array_filter($assigned,static function($entry)use($user){
         <p><?php echo esc_html($fa($complete)); ?> از <?php echo esc_html($fa(count($lessons))); ?> جلسه تکمیل شده</p></div></div>
     </section>
 </div>
-<?php if ($course->get_meta('_sn_catalog_kind') === 'package') : ?>
-    <section class="sn-student-card"><h2>دوره‌های داخل پکیج</h2><div class="sn-workspace-nav">
-        <?php foreach (array_filter((array) $course->get_meta('_sn_package_courses')) as $member) : if (get_post_status($member) !== 'publish') continue; ?>
-            <a class="sn-student-button" href="<?php echo esc_url(add_query_arg('course', $member, spinach_system_panel_url('learning'))); ?>"><?php echo esc_html(get_the_title($member)); ?></a>
-        <?php endforeach; ?>
-    </div></section>
+<?php if ($course->get_meta('_sn_catalog_kind') === 'package') :
+    $members = sn_package_entitlements('course', $user->ID, (int) $course_id);
+    $is_free_package = $course->get_price() !== '' && (float) $course->get_price() === 0.0
+        && has_term(['spinach-free-courses', 'دوره رایگان'], 'product_cat', $course_id);
+    if ($is_free_package) $members = array_unique(array_merge($members, sn_package_course_ids($course)));
+    $members = array_filter($members, static function ($member) { return get_post_status($member) === 'publish'; });
+    if ($members) : ?>
+        <section class="sn-student-card"><h2>دوره‌های داخل پکیج</h2><div class="sn-workspace-nav">
+            <?php foreach ($members as $member) : ?>
+                <a class="sn-student-button" href="<?php echo esc_url(add_query_arg('course', $member, spinach_system_panel_url('learning'))); ?>"><?php echo esc_html(get_the_title($member)); ?></a>
+            <?php endforeach; ?>
+        </div></section>
+    <?php endif; ?>
 <?php endif; ?>
 <?php if (!$selected) : ?><p class="sn-student-empty">هنوز جلسه‌ای به این دوره اضافه نشده است.</p></div><?php return; endif;
 $current = $lessons[$selected];

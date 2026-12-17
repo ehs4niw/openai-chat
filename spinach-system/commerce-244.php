@@ -157,17 +157,18 @@ function sn244_bundle_entitlements($uid = 0) {
     return sn_package_entitlements('digital', $uid);
 }
 
-function sn_package_entitlements($kind, $uid = 0) {
+function sn_package_entitlements($kind, $uid = 0, $package_id = 0) {
     static $cache = [];
     $uid = $uid ?: get_current_user_id();
     if (!$uid) return [];
-    if (isset($cache[$uid][$kind])) return $cache[$uid][$kind];
+    if (isset($cache[$uid][$kind][$package_id])) return $cache[$uid][$kind][$package_id];
 
     $ids = [];
     foreach (sn243_paid_orders($uid) as $order) {
         if (!$order->is_paid() || (int) $order->get_customer_id() !== $uid) continue;
         if ($kind === 'digital' && !$order->is_download_permitted()) continue;
         foreach ($order->get_items() as $item) {
+            if ($package_id && $package_id !== (int) $item->get_product_id()) continue;
             if (!sn_paid_line_is_active($order, $item)) continue;
             if ($kind === 'digital') {
                 $ids = array_merge($ids, sn244_line_bundle_ids($item));
@@ -182,5 +183,5 @@ function sn_package_entitlements($kind, $uid = 0) {
             }
         }
     }
-    return $cache[$uid][$kind] = array_values(array_unique($ids));
+    return $cache[$uid][$kind][$package_id] = array_values(array_unique($ids));
 }
