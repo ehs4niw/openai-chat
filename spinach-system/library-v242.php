@@ -20,7 +20,7 @@ function sn242_resource($id,$owned_view=false){
    $user=wp_get_current_user();$allowed=false;
    if($user->exists()&&function_exists('wc_get_customer_available_downloads')){static $cache=[];if(!isset($cache[$user->ID]))$cache[$user->ID]=wc_get_customer_available_downloads($user->ID);foreach($cache[$user->ID] as $d){if((int)$d['product_id']===$id&&in_array((int)$d['order_id'],$paid_orders,true)&&isset($downloads[$d['download_id']])){$file=$downloads[$d['download_id']]->get_file();$allowed=true;$owned=true;break;}}}
    if(sn243_claimed($id)||$bundle){$file=$candidate;$allowed=true;}
-   $file=sn_private_pdf_path($file) ?: (sn_product_requires_private_pdf($product) ? '' : esc_url_raw($file,['http','https']));$access=sn243_is_student()&&$allowed&&$file!=='';
+   $file=sn_private_pdf_path($file) ?: (sn_product_requires_private_pdf($product,$file) ? '' : esc_url_raw($file,['http','https']));$access=sn243_is_student()&&$allowed&&$file!=='';
   }
  }else return null;
  $r=['id'=>$id,'post'=>$p,'kind'=>$kind,'title'=>$p->post_title,'description'=>wp_strip_all_tags($type==='product'?$product->get_short_description():$p->post_content),'grade'=>get_post_meta($id,'_sn_catalog_grade',true),'track'=>get_post_meta($id,'_sn_catalog_track',true),'subject'=>get_post_meta($id,'_sn_catalog_subject',true),'free'=>$free,'access'=>$access,'owned'=>$owned,'digital'=>$digital,'physical'=>$type==='product'&&!$product->is_virtual(),'claimable'=>$claimable,'file'=>$access?$file:'','price'=>$price];

@@ -121,12 +121,12 @@ if ($course->is_type('simple') && $course->get_price() !== '' && in_array(get_wo
             <?php foreach ($chapters as $chapter => $items) : ?>
                 <details <?php if (isset($items[$sample_key]) || !$sample_key) echo 'open'; ?>>
                     <summary><span><?php echo esc_html($chapter); ?></span><small><?php echo esc_html(number_format_i18n(count($items))); ?> جلسه</small></summary>
-                    <?php foreach ($items as $key => $lesson) : ?>
+                    <?php foreach ($items as $key => $lesson) : $can_open = $access && sn_lesson_is_available($lesson, $id, $user->ID); ?>
                         <div class="sn-detail-row" <?php if ($key === $sample_key) echo 'aria-current="true"'; ?>>
-                            <span><?php spinach_system_admin_icon(($access || isset($samples[$key])) ? 'play' : 'lock'); ?> <?php echo esc_html($lesson['title']); ?> <?php if(!empty($lesson['duration'])): ?><small><?php echo esc_html($fa($lesson['duration'])); ?> دقیقه</small><?php endif; ?></span>
-                            <?php if ($access) : ?><a href="<?php echo esc_url(add_query_arg('lesson', $key, $learning)); ?>">باز کردن</a>
+                            <span><?php spinach_system_admin_icon(($can_open || isset($samples[$key])) ? 'play' : 'lock'); ?> <?php echo esc_html($lesson['title']); ?> <?php if(!empty($lesson['duration'])): ?><small><?php echo esc_html($fa($lesson['duration'])); ?> دقیقه</small><?php endif; ?></span>
+                            <?php if ($can_open) : ?><a href="<?php echo esc_url(add_query_arg('lesson', $key, $learning)); ?>">باز کردن</a>
                             <?php elseif (isset($samples[$key])) : ?><a href="<?php echo esc_url(add_query_arg('sample', $key, $course->get_permalink()) . '#sn-detail-sample'); ?>">تماشای نمونه</a>
-                            <?php else : ?><small><?php echo $free ? 'پس از ورود' : 'پس از ثبت‌نام'; ?></small><?php endif; ?>
+                            <?php else : ?><small><?php echo $access ? 'هنوز در دسترس نیست' : ($free ? 'پس از ورود' : 'پس از ثبت‌نام'); ?></small><?php endif; ?>
                         </div>
                     <?php endforeach; ?>
                 </details>

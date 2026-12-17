@@ -16,6 +16,11 @@ foreach ($lessons as $key => $lesson) {
     $complete += (bool) get_user_meta($user->ID, 'spinach_lesson_done_' . $course_id . '_' . $key, true);
 }
 $selected = isset($_GET['lesson']) && is_string($_GET['lesson']) ? sanitize_key($_GET['lesson']) : '';
+if (isset($all_lessons[$selected]) && !isset($lessons[$selected])) : ?>
+    <section class="sn-student-card"><h2>این جلسه هنوز در دسترس نیست</h2>
+        <a class="sn-student-button" href="<?php echo esc_url(add_query_arg('course', $course_id, spinach_system_panel_url('learning'))); ?>">بازگشت به جلسات فعال</a>
+    </section>
+<?php return; endif;
 if (!isset($lessons[$selected])) {
     $last = get_user_meta($user->ID, 'spinach_course_last_' . $course_id, true);
     $selected = isset($lessons[$last]) ? $last : array_key_first($lessons);

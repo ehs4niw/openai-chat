@@ -46,14 +46,16 @@ function sn_store_uploaded_pdf($upload) {
     return $target;
 }
 
-function sn_product_requires_private_pdf($product) {
+function sn_product_requires_private_pdf($product, $path) {
     $price = $product->get_price();
-    return sn243_is_library_product($product) && $product->is_downloadable() &&
+    $is_pdf = $product->get_meta('_sn_catalog_kind') === 'pdf' ||
+        strtolower(pathinfo((string) wp_parse_url($path, PHP_URL_PATH), PATHINFO_EXTENSION)) === 'pdf';
+    return $is_pdf && sn243_is_library_product($product) && $product->is_downloadable() &&
         ($price === '' || (float) $price !== 0.0 || (float) $product->get_regular_price() > 0);
 }
 
 add_filter('woocommerce_download_product_filepath', static function ($path, $email, $order, $product) {
-    if (!sn_product_requires_private_pdf($product)) return $path;
+    if (!sn_product_requires_private_pdf($product, $path)) return $path;
     $user = get_current_user_id();
     $orders = $user ? (sn243_paid_items($user)[$product->get_id()]['order_ids'] ?? []) : [];
     if (!$order || !in_array((int) $order->get_id(), $orders, true) || !sn_private_pdf_path($path)) {

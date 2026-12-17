@@ -2,7 +2,7 @@
 /**
  * Plugin Name: سامانه اسپیناچ
  * Description: پیشخوان‌ها و مدیریت دسترسی آکادمی اسپیناچ
- * Version: 2.25.0
+ * Version: 2.25.1
  * Requires PHP: 7.4
  */
 defined('ABSPATH') || exit;
@@ -257,26 +257,26 @@ add_action('wp_enqueue_scripts', function () {
         }
     }
     if (($_GET['spinach_signin'] ?? '') === '1') {
-        wp_enqueue_style('spinach-panel-typography', plugins_url('typography.css', __FILE__), [], '2.25.0');
-        wp_enqueue_style('spinach-signin', plugins_url('signin.css', __FILE__), ['spinach-panel-typography'], '2.25.0');
+        wp_enqueue_style('spinach-panel-typography', plugins_url('typography.css', __FILE__), [], '2.25.1');
+        wp_enqueue_style('spinach-signin', plugins_url('signin.css', __FILE__), ['spinach-panel-typography'], '2.25.1');
     } elseif (($_GET['spinach_panel'] ?? '') === '1') {
-        wp_enqueue_style('spinach-panel-typography', plugins_url('typography.css', __FILE__), [], '2.25.0');
-        wp_enqueue_style('spinach-system', plugins_url('panel.css', __FILE__), ['spinach-panel-typography'], '2.25.0');
+        wp_enqueue_style('spinach-panel-typography', plugins_url('typography.css', __FILE__), [], '2.25.1');
+        wp_enqueue_style('spinach-system', plugins_url('panel.css', __FILE__), ['spinach-panel-typography'], '2.25.1');
         if (in_array(spinach_system_panel(), ['student', 'admin', 'advisor', 'parent', 'teacher'], true)) {
-            wp_enqueue_style('spinach-student', plugins_url('student.css', __FILE__), ['spinach-system'], '2.25.0');
-            wp_enqueue_style('spinach-advisor', plugins_url('advisor.css', __FILE__), ['spinach-student'], '2.25.0');
-            wp_enqueue_style('spinach-workspace', plugins_url('workspace.css', __FILE__), ['spinach-student'], '2.25.0');
-            wp_enqueue_script('sn-online-classes', plugins_url('online-classes.js', __FILE__), [], '2.25.0', true);
-            wp_enqueue_style('spinach-reference-admin', plugins_url('reference-admin.css', __FILE__), ['spinach-workspace'], '2.25.0');
+            wp_enqueue_style('spinach-student', plugins_url('student.css', __FILE__), ['spinach-system'], '2.25.1');
+            wp_enqueue_style('spinach-advisor', plugins_url('advisor.css', __FILE__), ['spinach-student'], '2.25.1');
+            wp_enqueue_style('spinach-workspace', plugins_url('workspace.css', __FILE__), ['spinach-student'], '2.25.1');
+            wp_enqueue_script('sn-online-classes', plugins_url('online-classes.js', __FILE__), [], '2.25.1', true);
+            wp_enqueue_style('spinach-reference-admin', plugins_url('reference-admin.css', __FILE__), ['spinach-workspace'], '2.25.1');
             if (spinach_system_panel() === 'admin') {
-                wp_enqueue_style('spinach-workflow', plugins_url('workflow-editor.css', __FILE__), ['spinach-workspace'], '2.25.0');
-                wp_enqueue_script('spinach-workflow', plugins_url('workflow-editor.js', __FILE__), [], '2.25.0', true);
-                if (in_array(spinach_system_tab(), ['manage-books','manage-courses','manage-products'],true)) wp_enqueue_style('sn244-commerce',plugins_url('commerce-244.css',__FILE__),['spinach-workflow'],'2.25.0');
+                wp_enqueue_style('spinach-workflow', plugins_url('workflow-editor.css', __FILE__), ['spinach-workspace'], '2.25.1');
+                wp_enqueue_script('spinach-workflow', plugins_url('workflow-editor.js', __FILE__), [], '2.25.1', true);
+                if (in_array(spinach_system_tab(), ['manage-books','manage-courses','manage-products'],true)) wp_enqueue_style('sn244-commerce',plugins_url('commerce-244.css',__FILE__),['spinach-workflow'],'2.25.1');
             }
-            wp_enqueue_style('spinach-panel-layout-v22', plugins_url('panel-layout-v22.css', __FILE__), ['spinach-reference-admin'], '2.25.0');
+            wp_enqueue_style('spinach-panel-layout-v22', plugins_url('panel-layout-v22.css', __FILE__), ['spinach-reference-admin'], '2.25.1');
             if (spinach_system_panel() === 'admin' && in_array(spinach_system_tab(), ['manage-classes','class-new','class-teachers','class-members','manage-handouts','advice'], true)) {
-                wp_enqueue_style('spinach-admin-v241', plugins_url('admin-v241.css', __FILE__), ['spinach-panel-layout-v22','spinach-workflow'], '2.25.0');
-                wp_enqueue_script('spinach-class-wizard', plugins_url('class-wizard.js', __FILE__), ['sn-online-classes'], '2.25.0', true);
+                wp_enqueue_style('spinach-admin-v241', plugins_url('admin-v241.css', __FILE__), ['spinach-panel-layout-v22','spinach-workflow'], '2.25.1');
+                wp_enqueue_script('spinach-class-wizard', plugins_url('class-wizard.js', __FILE__), ['sn-online-classes'], '2.25.1', true);
             }
             wp_enqueue_script('spinach-panel-menu', plugins_url('panel-menu.js', __FILE__), [], '2.12.1', true);
             if (in_array(spinach_system_tab(), ['plan', 'study'], true) && spinach_system_panel() === 'student') {
@@ -284,11 +284,11 @@ add_action('wp_enqueue_scripts', function () {
             }
             if (in_array(spinach_system_tab(), ['manage-courses', 'manage-books', 'manage-settings', 'learning'], true)) {
                 if (spinach_system_panel() === 'admin' && in_array(spinach_system_tab(), ['manage-courses', 'manage-books'], true)) {
-                    wp_enqueue_script('spinach-product-workflow', plugins_url('product-workflow.js', __FILE__), ['spinach-catalog', 'spinach-workflow'], '2.25.0', true);
+                    wp_enqueue_script('spinach-product-workflow', plugins_url('product-workflow.js', __FILE__), ['spinach-catalog', 'spinach-workflow'], '2.25.1', true);
                 }
-                wp_enqueue_script('spinach-catalog', plugins_url('catalog.js', __FILE__), [], '2.25.0', true);
+                wp_enqueue_script('spinach-catalog', plugins_url('catalog.js', __FILE__), [], '2.25.1', true);
             }
-            if(in_array(spinach_system_tab(),['library','library-featured'],true)){wp_enqueue_style('sn243-resources',plugins_url('library-v243.css',__FILE__),['spinach-panel-layout-v22'],'2.25.0');wp_enqueue_script('sn243-resources',plugins_url('library-v243.js',__FILE__),[],'2.25.0',true);}
+            if(in_array(spinach_system_tab(),['library','library-featured'],true)){wp_enqueue_style('sn243-resources',plugins_url('library-v243.css',__FILE__),['spinach-panel-layout-v22'],'2.25.1');wp_enqueue_script('sn243-resources',plugins_url('library-v243.js',__FILE__),[],'2.25.1',true);}
             if (spinach_system_tab() === 'assign' && spinach_system_panel() === 'admin') {
                 wp_enqueue_script('spinach-assignment', plugins_url('assignment.js', __FILE__), [], '2.12.1', true);
             }

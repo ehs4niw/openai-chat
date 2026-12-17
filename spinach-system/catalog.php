@@ -190,7 +190,7 @@ add_action('admin_post_spinach_finish_lesson', function () {
         wp_die('جلسه در دسترس نیست.', '', ['response' => 403]);
     }
     if (isset($_POST['save_checklist'])) {
-        $lesson_data = spinach_catalog_lessons($course)[$lesson];
+        $lesson_data = $lessons[$lesson];
         $tasks = spinach_catalog_lines($lesson_data['checklist'] ?? '');
         $selected = array_intersect(array_keys($tasks), array_map('absint', (array) ($_POST['lesson_task'] ?? [])));
         update_user_meta($user->ID, 'spinach_lesson_tasks_' . $id . '_' . $lesson, array_values($selected));
