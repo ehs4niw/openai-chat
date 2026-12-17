@@ -1,0 +1,158 @@
+{
+  "home": {
+    "title": "صفحهٔ اصلی",
+    "reference": "00-approved-homepage.png",
+    "template": true,
+    "private": false
+  },
+  "student": {
+    "title": "پیشخوان دانش‌آموز",
+    "reference": "01-03-student-dashboard.png",
+    "template": true,
+    "private": true
+  },
+  "exam-report": {
+    "title": "کارنامهٔ تحلیلی",
+    "reference": "02-05-exam-report.png",
+    "template": false,
+    "private": true
+  },
+  "exam-assignment": {
+    "title": "تخصیص آزمون",
+    "reference": "03-06-exam-assignment.png",
+    "template": true,
+    "private": true
+  },
+  "assignment-approved": {
+    "title": "تخصیص آزمون · نسخهٔ تأییدشده",
+    "reference": "04-07-exam-assignment-approved.png",
+    "template": true,
+    "private": true
+  },
+  "mock-exams": {
+    "title": "آزمون‌های آزمایشی",
+    "reference": "05-mock-exams.png",
+    "template": true,
+    "private": false
+  },
+  "book": {
+    "title": "خرید کتاب",
+    "reference": "07-03-book-purchase.png",
+    "template": true,
+    "private": false
+  },
+  "lesson": {
+    "title": "درس و چک‌لیست یادگیری",
+    "reference": "08-04-learning-checklist.png",
+    "template": true,
+    "private": true
+  },
+  "personal-builder": {
+    "title": "آزمون‌ساز شخصی",
+    "reference": "09-personal-exam-builder.png",
+    "template": true,
+    "private": true
+  },
+  "student-alt": {
+    "title": "پیشخوان دانش‌آموز · طرح دوم",
+    "reference": "10-student-dashboard-alternative.png",
+    "template": true,
+    "private": true
+  },
+  "planner": {
+    "title": "دفتر برنامه‌ریزی و ثبت ساعت مطالعه",
+    "reference": "11-free-study-planner.png",
+    "template": true,
+    "private": true
+  },
+  "notebook": {
+    "title": "دفترچهٔ شخصی",
+    "reference": "12-personal-notebook.png",
+    "template": false,
+    "private": true
+  },
+  "advisor": {
+    "title": "پنل مشاور",
+    "reference": "13-counselor-panel.png",
+    "template": true,
+    "private": true
+  },
+  "parent": {
+    "title": "پنل والدین",
+    "reference": "14-15-parent-panel.png",
+    "template": true,
+    "private": true
+  },
+  "shop": {
+    "title": "فروشگاه اسپیناچ",
+    "reference": "15-02-store.png",
+    "template": true,
+    "private": false
+  },
+  "product": {
+    "title": "جزئیات محصول",
+    "reference": "16-03-product.png",
+    "template": true,
+    "private": false
+  },
+  "checkout": {
+    "title": "سبد خرید و تسویه‌حساب",
+    "reference": "17-04-cart-checkout.png",
+    "template": true,
+    "private": false
+  },
+  "reader": {
+    "title": "کتاب‌خوان",
+    "reference": "18-06-reader.png",
+    "template": true,
+    "private": true
+  },
+  "exam-center": {
+    "title": "مرکز آزمون",
+    "reference": "19-07-exam-center.png",
+    "template": true,
+    "private": false
+  },
+  "exam-builder": {
+    "title": "آزمون‌ساز · طرح دوم",
+    "reference": "20-08-exam-builder.png",
+    "template": true,
+    "private": true
+  },
+  "live": {
+    "title": "کلاس‌های آنلاین",
+    "reference": "21-09-live-classes.png",
+    "template": true,
+    "private": false
+  },
+  "counseling": {
+    "title": "مرکز مشاوره",
+    "reference": "22-10-counseling.png",
+    "template": true,
+    "private": false
+  },
+  "student-third": {
+    "title": "پیشخوان دانش‌آموز · طرح سوم",
+    "reference": "23-12-student-dashboard.png",
+    "template": true,
+    "private": true
+  },
+  "study-plan": {
+    "title": "برنامهٔ مطالعه",
+    "reference": "24-13-study-plan.png",
+    "template": true,
+    "private": true
+  },
+  "booking": {
+    "title": "رزرو جلسهٔ معارفه",
+    "reference": "25-11-1-free-intro-booking.png",
+    "template": true,
+    "private": false
+  },
+  "advisor-requests": {
+    "title": "درخواست‌های مشاوره",
+    "reference": "26-11-3-advisor-requests.png",
+    "template": true,
+    "private": true
+  }
+}

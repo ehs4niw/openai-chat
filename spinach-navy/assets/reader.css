@@ -1,0 +1,213 @@
+.sn-site .sn-frame.sn-library:has(.sn-reader-layout) {
+  width: min(98%, 1510px);
+  padding: 12px 0;
+}
+.sn-reader-layout {
+  display: grid;
+  grid-template-columns: 25% minmax(0, 1fr) 11%;
+  gap: 22px;
+  align-items: start;
+  color: var(--sn-ink);
+  background: #edf4fb;
+  padding: 4px 6px 18px;
+  min-width: 0;
+}
+.sn-reader-layout:fullscreen {
+  overflow: auto;
+}
+.sn-reader-layout aside,
+.sn-reader-layout nav > *,
+.sn-reader-tools,
+.sn-reader-scroll {
+  border: 1px solid var(--sn-border);
+  background: var(--sn-surface);
+  box-shadow: 0 3px 9px #152d4812;
+  border-radius: 15px;
+}
+.sn-reader-layout aside {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  overflow-wrap: anywhere;
+}
+.sn-reader-layout header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.sn-reader-layout header img {
+  width: 30%;
+  height: auto;
+  border-radius: 8px;
+}
+.sn-reader-layout h1,
+.sn-reader-layout h2 {
+  margin: 0;
+  font-size: clamp(15px, 1.4vw, 22px);
+  font-weight: 900;
+}
+.sn-reader-layout h2 {
+  background: var(--sn-navy);
+  color: white;
+  padding: 10px 14px;
+  border-radius: 9px;
+  font-size: 17px;
+}
+.sn-reader-layout .sn-icon {
+  width: 21px;
+  height: 21px;
+  vertical-align: middle;
+}
+.sn-reader-layout :is(button, input, textarea) {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  min-height: 36px;
+}
+.sn-reader-layout textarea {
+  width: 100%;
+  border: 1px solid var(--sn-border);
+  cursor: text;
+}
+.sn-reader-layout summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+.sn-reader-layout :is(.sn-reader-chapters, .sn-reader-marks) {
+  display: grid;
+  max-height: 33vh;
+  overflow: auto;
+}
+.sn-reader-layout aside button {
+  text-align: right;
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--sn-border);
+}
+.sn-reader-layout aside button:is(:hover, [aria-current="true"]) {
+  background: #d9f1e2;
+}
+.sn-reader-layout nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-weight: 700;
+  margin-bottom: 13px;
+}
+.sn-reader-layout nav > * {
+  display: flex;
+  align-items: center;
+  padding: 2px 8px;
+  gap: 4px;
+  min-height: 44px;
+}
+.sn-reader-layout nav form {
+  flex: 1 1 170px;
+}
+.sn-reader-layout nav input {
+  cursor: text;
+  width: 100%;
+}
+.sn-reader-layout nav input[type="number"] {
+  width: 54px;
+  appearance: textfield;
+  text-align: center;
+}
+.sn-reader-layout nav button {
+  font-size: 21px;
+  min-width: 31px;
+}
+.sn-reader-layout button:disabled {
+  opacity: 0.38;
+  cursor: default;
+}
+.sn-reader-layout [role="status"]:empty {
+  display: none;
+}
+.sn-reader-scroll {
+  max-height: calc(100dvh - 165px);
+  padding: 12px 16px;
+  overflow: auto;
+  direction: ltr;
+  background: #e1ebf5;
+}
+.sn-reader-sheet {
+  width: 100%;
+  position: relative;
+  box-shadow: 0 2px 7px #10243a24;
+}
+.sn-reader-sheet canvas {
+  width: 100%;
+  display: block;
+}
+.sn-reader-sheet canvas + canvas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.sn-reader-sheet.drawing canvas + canvas {
+  pointer-events: auto;
+  touch-action: none;
+  cursor: crosshair;
+}
+.sn-reader-sheet.night canvas:first-child {
+  filter: invert(0.89) hue-rotate(180deg);
+}
+.sn-reader-tools {
+  display: grid;
+  padding: 12px;
+  background: linear-gradient(135deg, #162f4b, #0a1b30);
+  color: white;
+  justify-items: center;
+  margin-top: 59px;
+}
+.sn-reader-tools button {
+  width: 100%;
+  border-radius: 12px;
+  font-weight: 600;
+  display: grid;
+  justify-items: center;
+  padding: 15px 2px;
+  gap: 5px;
+}
+.sn-reader-tools button:is(:hover, [aria-pressed="true"]) {
+  background: #405776;
+}
+.sn-reader-tools input {
+  width: 70%;
+}
+@media (max-width: 960px) {
+  .sn-reader-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .sn-reader-layout aside {
+    order: 3;
+  }
+  .sn-reader-tools {
+    margin: 0;
+    grid-template-columns: repeat(7, 1fr);
+    padding: 5px;
+    font-size: 12px;
+  }
+  .sn-reader-tools button {
+    padding: 6px 1px;
+  }
+  .sn-reader-layout nav {
+    font-size: 13px;
+  }
+  .sn-reader-scroll {
+    padding: 6px;
+  }
+}
+@media (max-width: 545px) {
+  .sn-reader-tools {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .sn-reader-layout nav form {
+    flex-basis: 100%;
+  }
+}
