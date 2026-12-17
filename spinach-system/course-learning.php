@@ -5,7 +5,10 @@ $course = spinach_catalog_student_course($course_id, $user);
 if (!$course) : ?>
     <p class="sn-student-empty">این دوره برای حساب شما در دسترس نیست.</p>
 <?php return; endif;
-$lessons = spinach_catalog_lessons($course);
+$all_lessons = spinach_catalog_lessons($course);
+$lessons = array_filter($all_lessons, static function ($lesson) use ($course_id, $user) {
+    return sn_lesson_is_available($lesson, $course_id, $user->ID);
+});
 $chapters = [];
 $complete = 0;
 foreach ($lessons as $key => $lesson) {
@@ -51,7 +54,7 @@ $upcoming=array_values(array_filter($assigned,static function($entry)use($user){
         </div></section>
     <?php endif; ?>
 <?php endif; ?>
-<?php if (!$selected) : ?><p class="sn-student-empty">هنوز جلسه‌ای به این دوره اضافه نشده است.</p></div><?php return; endif;
+<?php if (!$selected) : ?><p class="sn-student-empty">هنوز جلسه‌ای برای مطالعه در دسترس نیست.</p></div><?php return; endif;
 $current = $lessons[$selected];
 if(get_user_meta($user->ID,'spinach_course_last_'.$course_id,true)!==$selected) update_user_meta($user->ID,'spinach_course_last_'.$course_id,$selected);
 if((int)get_user_meta($user->ID,'spinach_last_course',true)!==$course_id) update_user_meta($user->ID,'spinach_last_course',$course_id);

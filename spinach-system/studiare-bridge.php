@@ -29,7 +29,9 @@ function sn244_native_lesson_payload($row,$previous=[]) {
         'preview_video'=>!empty($row['preview'])?$video:'',
         'private_lesson'=>'lesson_protected', 'sc_file_type'=>$resource?'external':'none',
         'sc_simple_link'=>$resource, 'sc_download_access'=>'protected_dl','sc_pls'=>'on',
-        'enable_lesson_schedule'=>'',
+        'enable_lesson_schedule'=>!empty($row['available_date']) || !empty($row['available_after_days']) ? 'on' : '',
+        'lesson_available_date'=>$row['available_date'] ?? '',
+        'lesson_available_after_days'=>(string) ($row['available_after_days'] ?? ''),
     ]);
 }
 function sn244_bridge_group_ids($groups) {
@@ -114,9 +116,11 @@ function sn244_native_lessons($product,$fallback) {
             $id=absint($id);$key=array_search($id,array_map('absint',$map),true);
             if($key===false||isset($seen[$key])||!isset($fallback[$key])||!sn244_native_lesson_valid($id,$product->get_id(),$key)) return $fallback;
             $data=get_post_meta($id,'lesson_data',true);$native=$data[0]??null;
-            // The supported subset is the private lesson model managed by Spinach. Unsupported external schedules remain outside this bridge.
-            if(!is_array($native)||!in_array($native['private_lesson']??'',['lesson_protected','on'],true)||!empty($native['enable_lesson_schedule'])) return $fallback;
-            $row=$fallback[$key];
+            // The connected lesson still uses the native buyer-only privacy setting.
+            if(!is_array($native)||!in_array($native['private_lesson']??'',['lesson_protected','on'],true)) return $fallback;
+            $schedule = sn_studiare_lesson_schedule($native);
+            // Invalid native values must never turn a scheduled session into an unlocked one.
+            $row = array_replace($fallback[$key], $schedule ?? ['available_date'=>'invalid']);
             $row['chapter']=sanitize_text_field($g['title']??'');
             $row['title']=sanitize_text_field($native['lesson_title']??$row['title']);
             $row['video']=esc_url_raw($native['lesson_video']??'', ['http','https']);
@@ -189,7 +193,7 @@ function sn_studiare_import_curriculum($product) {
                 if ($owner && ($owner !== $product_id || get_post_meta($id, '_sn244_lesson_key', true) !== $key)) return $unsupported;
                 $data = get_post_meta($id, 'lesson_data', true);
                 $row = $data[0] ?? null;
-                if (!is_array($row) || count($data) !== 1 || !empty($row['enable_lesson_schedule']) ||
+                if (!is_array($row) || count($data) !== 1 ||
                     !in_array($row['private_lesson'] ?? '', ['lesson_protected','on'], true) ||
                     !in_array($row['sc_file_type'] ?? 'none', ['external','none',''], true)) return $unsupported;
                 if (($row['sc_file_type'] ?? '') === 'external' && ($row['sc_download_access'] ?? '') !== 'protected_dl') return $unsupported;
@@ -199,7 +203,9 @@ function sn_studiare_import_curriculum($product) {
                 if (($preview !== '' && $preview !== $video) || ($subtitle !== '' && !ctype_digit((string) $subtitle))) return $unsupported;
                 $title = sanitize_text_field($row['lesson_title'] ?? $post->post_title);
                 if ($title === '' || count($map) >= 100) return $unsupported;
-                $lessons[$key] = [
+                $schedule = sn_studiare_lesson_schedule($row);
+                if ($schedule === null) return $unsupported;
+                $lessons[$key] = $schedule + [
                     'title'=>$title, 'chapter'=>$chapter, 'video'=>$video, 'duration'=>(string) $subtitle,
                     'notes'=>$post->post_content, 'preview'=>$preview !== '' ? '1' : '',
                     'resource'=>($row['sc_file_type'] ?? '') === 'external' ? esc_url_raw($row['sc_simple_link'] ?? '', ['http','https']) : '',
@@ -303,3 +309,8 @@ add_action('after_setup_theme', static function () {
         return wp_list_pluck($products, 'post_title', 'ID');
     }
 });
+
+function sn_studiare_lesson_schedule($native) {
+    if (empty($native['enable_lesson_schedule'])) return sn_lesson_schedule('', '');
+    return sn_lesson_schedule($native['lesson_available_date'] ?? '', $native['lesson_available_after_days'] ?? '');
+}

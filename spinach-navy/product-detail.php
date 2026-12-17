@@ -111,7 +111,7 @@ $specs = array_filter($specs, static function ($key) use ($product) { return $pr
     <?php $lessons = function_exists('spinach_catalog_lessons')?spinach_catalog_lessons($product):$product->get_meta('_sn_course_lessons');
     if ($is_course && is_array($lessons)) :
         foreach ($lessons as $lesson) :
-            if (empty($lesson['preview']) || empty($lesson['video'])) continue;
+            if (empty($lesson['preview']) || empty($lesson['video']) || (function_exists('sn_lesson_is_available') && !sn_lesson_is_available($lesson))) continue;
             $preview_url = esc_url($lesson['video']);
             if (!$preview_url) continue;
             ?>

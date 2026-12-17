@@ -15,12 +15,12 @@ function sn242_resource($id,$owned_view=false){
   $paid_orders=sn243_paid_items()[$id]['order_ids']??[];$paid=(bool)$paid_orders;$bundle=in_array($id,sn244_bundle_entitlements(),true)&&sn244_bundle_eligible($product);$owned=$paid||sn243_claimed($id)||$bundle;
   if(!in_array($product->get_catalog_visibility(),['visible','catalog'],true)&&!($owned_view&&$owned))return null;
   $kind=$product->get_meta('_sn_catalog_kind')==='pdf'&&$product->get_meta('_sn244_resource_type')!=='free-book'?'handout':'book';$price=$product->get_price();$free=$price!==''&&(float)$price===0.0;$digital=$product->is_downloadable();
-  if($digital){$downloads=$product->get_downloads();$first=$downloads?reset($downloads):null;$candidate=$first?esc_url_raw($first->get_file(),['http','https']):'';
+  if($digital){$downloads=$product->get_downloads();$first=$downloads?reset($downloads):null;$candidate=$first?(sn_private_pdf_path($first->get_file()) ?: esc_url_raw($first->get_file(),['http','https'])):'';
    $claimable=$free&&$product->is_virtual()&&$candidate!==''&&$product->is_type('simple')&&$product->is_purchasable()&&$product->is_in_stock();
    $user=wp_get_current_user();$allowed=false;
    if($user->exists()&&function_exists('wc_get_customer_available_downloads')){static $cache=[];if(!isset($cache[$user->ID]))$cache[$user->ID]=wc_get_customer_available_downloads($user->ID);foreach($cache[$user->ID] as $d){if((int)$d['product_id']===$id&&in_array((int)$d['order_id'],$paid_orders,true)&&isset($downloads[$d['download_id']])){$file=$downloads[$d['download_id']]->get_file();$allowed=true;$owned=true;break;}}}
    if(sn243_claimed($id)||$bundle){$file=$candidate;$allowed=true;}
-   $file=esc_url_raw($file,['http','https']);$access=sn243_is_student()&&$allowed&&$file!=='';
+   $file=sn_private_pdf_path($file) ?: (sn_product_requires_private_pdf($product) ? '' : esc_url_raw($file,['http','https']));$access=sn243_is_student()&&$allowed&&$file!=='';
   }
  }else return null;
  $r=['id'=>$id,'post'=>$p,'kind'=>$kind,'title'=>$p->post_title,'description'=>wp_strip_all_tags($type==='product'?$product->get_short_description():$p->post_content),'grade'=>get_post_meta($id,'_sn_catalog_grade',true),'track'=>get_post_meta($id,'_sn_catalog_track',true),'subject'=>get_post_meta($id,'_sn_catalog_subject',true),'free'=>$free,'access'=>$access,'owned'=>$owned,'digital'=>$digital,'physical'=>$type==='product'&&!$product->is_virtual(),'claimable'=>$claimable,'file'=>$access?$file:'','price'=>$price];
@@ -39,7 +39,7 @@ function sn242_reader_resource($id,$source='',$lesson='',$index=0){
   $class=sn_oc_class($id);if(!$class||!sn_oc_access($id))return null;if(!in_array($index,array_map('absint',(array)get_post_meta($id,'_sn_oc_handouts',true)),true))return null;$p=get_post($index);if(!$p||$p->post_type!=='spinach_handout'||!in_array($p->post_status,['publish','private'],true)||$p->post_password!=='')return null;$file=esc_url_raw(get_post_meta($index,'_sn_catalog_file',true),['http','https']);if(!$file)return null;return ['id'=>$id,'title'=>$p->post_title,'file'=>$file,'access'=>true,'free'=>false,'key'=>'class-'.$id.'-'.$index,'back'=>spinach_system_panel_url('live')];
  }
  if($source==='course'){
-  $course=spinach_catalog_student_course($id,wp_get_current_user());if(!$course)return null;$lessons=spinach_catalog_lessons($course);if(!isset($lessons[$lesson]))return null;$l=$lessons[$lesson];
+  $course=spinach_catalog_student_course($id,wp_get_current_user());if(!$course)return null;$lessons=spinach_catalog_lessons($course);if(!isset($lessons[$lesson])||!sn_lesson_is_available($lessons[$lesson],$id,get_current_user_id()))return null;$l=$lessons[$lesson];
   $urls=array_merge([$l['resource']??''],spinach_catalog_lines($l['resources']??''));$file=esc_url_raw($urls[$index]??'',['http','https']);if(!$file)return null;
   return ['id'=>$id,'title'=>$course->get_name().' · '.$l['title'].' · جزوه '.sn242_fa($index+1),'file'=>$file,'access'=>true,'free'=>false,'key'=>'course-'.$id.'-'.$lesson.'-'.$index,'back'=>add_query_arg(['course'=>$id,'lesson'=>$lesson],spinach_system_panel_url('learning')).'#sn-course-resources'];
  }
@@ -74,6 +74,7 @@ add_action('admin_post_sn242_favorite',function(){if(!is_user_logged_in())wp_die
 // Reader HTML contains per-account annotations; it must not be cached publicly.
 add_action('template_redirect',function(){if(function_exists('sn_view')&&sn_view()==='reader'&&(isset($_GET['sn_read'])||is_user_logged_in())){nocache_headers();}},1);
 function sn242_local_pdf_path($url){
+ if($private=sn_private_pdf_path($url))return $private;
  if(!is_string($url)||$url==='')return null;$u=wp_upload_dir();if(empty($u['basedir'])||empty($u['baseurl']))return null;
  $base=untrailingslashit($u['baseurl']).'/';if(strpos($url,$base)!==0)return null;
  $relative=rawurldecode(explode('?',substr($url,strlen($base)),2)[0]);if(strpos($relative,chr(0))!==false)return null;$root=realpath($u['basedir']);$file=realpath($u['basedir'].'/'.$relative);

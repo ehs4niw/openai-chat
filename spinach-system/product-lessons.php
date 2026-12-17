@@ -22,6 +22,8 @@ $exams = get_posts(['post_type'=>'spinach_mock_exam','post_status'=>'private','n
                 'reader_pages'=>['تصاویر صفحات درسنامه، هر خط یک نشانی تصویر به ترتیب صفحات','textarea'],
                 'checklist'=>['چک‌لیست، هر کار در یک خط','textarea'],
                 'preview'=>['نمایش عمومی نمونهٔ این جلسه','checkbox'],
+                'available_date'=>['تاریخ دسترسی (به وقت سایت)','date'],
+                'available_after_days'=>['دسترسی چند روز پس از خرید','number'],
                 'practice'=>['تمرین','exam'], 'exam'=>['آزمون مبحثی','exam'],
                 'stage_exam'=>['آزمون مرحله‌ای','exam'],
             ] as $field => [$label, $type]) :

@@ -38,20 +38,12 @@ function sn244_pdf_file($product) {
         $file=esc_url_raw($url,['http','https']);
         if(!$file||!preg_match('/\.pdf$/i',(string)wp_parse_url($file,PHP_URL_PATH)))throw new WC_Data_Exception('sn244_pdf','نشانی فایل PDF معتبر نیست.');
     }
-    if(!empty($_FILES['sn244_pdf_upload']['name'])){
-        if(!current_user_can('upload_files'))throw new WC_Data_Exception('sn244_upload','مجوز بارگذاری ندارید.');
-        require_once ABSPATH.'wp-admin/includes/file.php';
-        $incoming=$_FILES['sn244_pdf_upload'];
-        if(!is_array($incoming)||!is_string($incoming['tmp_name']??null)||($incoming['error']??1)!==UPLOAD_ERR_OK||!is_uploaded_file($incoming['tmp_name']))throw new WC_Data_Exception('sn244_upload','بارگذاری فایل ناقص است.');
-        $fp=fopen($incoming['tmp_name'],'rb');$magic=$fp?fread($fp,5):'';if($fp)fclose($fp);
-        if($magic!=='%PDF-')throw new WC_Data_Exception('sn244_upload','فایل PDF معتبر نیست.');
-        // WooCommerce's protected downloads directory; server configuration must deny direct HTTP access.
-        $filter=static function($dirs){$dirs['subdir']='/woocommerce_uploads/spinach';$dirs['path']=$dirs['basedir'].$dirs['subdir'];$dirs['url']=$dirs['baseurl'].$dirs['subdir'];return $dirs;};
-        add_filter('upload_dir',$filter);
-        try{$uploaded=wp_handle_upload($incoming,['test_form'=>false,'mimes'=>['pdf'=>'application/pdf'],'unique_filename_callback'=>static function($dir,$name,$ext){return wp_generate_uuid4().'.pdf';}]);}
-        finally{remove_filter('upload_dir',$filter);}
-        if(isset($uploaded['error'])||empty($uploaded['url']))throw new WC_Data_Exception('sn244_upload','ذخیره فایل PDF انجام نشد.');
-        $file=$uploaded['url'];
+    if (isset($_FILES['sn244_pdf_upload']) && ($_FILES['sn244_pdf_upload']['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_NO_FILE) {
+        $file = sn_store_uploaded_pdf($_FILES['sn244_pdf_upload']);
+    }
+    // Preserve the legacy reference until the administrator replaces it. New paid URLs must never be public.
+    if ($url !== '' && (float) sn244_text('price') > 0 && !sn_private_pdf_path($file)) {
+        throw new WC_Data_Exception('sn244_pdf', 'برای محصول پولی، فایل PDF را در فضای خصوصی بارگذاری کنید.');
     }
     if($file==='')return '';
     // Preserve download ID, hence existing WC permissions. Do not remove any other downloads from an existing product.
@@ -172,16 +164,20 @@ function sn_package_entitlements($kind, $uid = 0, $package_id = 0) {
             if (!sn_paid_line_is_active($order, $item)) continue;
             if ($kind === 'digital') {
                 $ids = array_merge($ids, sn244_line_bundle_ids($item));
-            } elseif ($item->meta_exists('_sn_package_course_snapshot')) {
-                $ids = array_merge($ids, wp_parse_id_list($item->get_meta('_sn_package_course_snapshot', true)));
             } else {
-                // Older order lines have no immutable list. Retain their former package membership behavior.
-                $package = $item->get_product();
-                if ($package && $package->get_status() === 'publish' && $package->get_meta('_sn_catalog_kind') === 'package') {
-                    $ids = array_merge($ids, sn_package_course_ids($package));
-                }
+                $ids = array_merge($ids, sn_order_line_course_members($item));
             }
         }
     }
     return $cache[$uid][$kind][$package_id] = array_values(array_unique($ids));
+}
+
+function sn_order_line_course_members($item) {
+    if ($item->meta_exists('_sn_package_course_snapshot')) {
+        return wp_parse_id_list($item->get_meta('_sn_package_course_snapshot', true));
+    }
+    // Older purchases retain the package membership behavior they had before snapshots.
+    $package = $item->get_product();
+    return $package && $package->get_status() === 'publish' && $package->get_meta('_sn_catalog_kind') === 'package'
+        ? sn_package_course_ids($package) : [];
 }

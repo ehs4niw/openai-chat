@@ -22,9 +22,11 @@ require_once __DIR__ . '/online-classes.php';
 require_once __DIR__ . '/advisor.php';
 require_once __DIR__ . '/consultation.php';
 require_once __DIR__ . '/feedback.php';
+require_once __DIR__ . '/private-pdf.php';
 require_once __DIR__ . '/library-v242.php';
 require_once __DIR__ . '/library-v243.php';
 require_once __DIR__ . '/experiences-v242.php';
+require_once __DIR__ . '/lesson-schedule.php';
 require_once __DIR__ . '/studiare-bridge.php';
 require_once __DIR__ . '/commerce-244.php';
 

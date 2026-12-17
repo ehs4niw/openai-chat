@@ -86,7 +86,8 @@ $sn244_ready = sn244_core_ready();
                                     <button type="button" class="sn-student-button" data-sn-remove aria-label="حذف تصویر از فهرست">حذف</button>
                                 </div><?php endforeach; ?>
                             </div>
-                        <label>نشانی فایل کتاب دیجیتال <input type="url" name="sn_digital_file" value="<?php echo esc_attr($item && $item->get_downloads() ? array_values($item->get_downloads())[0]->get_file() : ''); ?>"></label>
+                        <label>بارگذاری فایل کتاب دیجیتال <input type="file" name="sn244_pdf_upload" accept="application/pdf"></label>
+                        <?php if ($item && $item->get_downloads()) : ?><p>فایل قبلی تا زمان بارگذاری فایل جایگزین حفظ می‌شود.</p><?php endif; ?>
                         </fieldset>
                     <fieldset data-sn-media-panel="gallery" hidden><legend>جلد و گالری کتاب</legend>
                     <label>تصویر جلد <input data-sn-image-input type="file" name="sn_cover[]" accept="image/jpeg,image/png,image/webp"></label>

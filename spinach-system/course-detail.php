@@ -19,7 +19,7 @@ foreach ($lessons as $key => $lesson) {
     $duration += max(0, (int) ($lesson['duration'] ?? 0));
     $resource_count += (int) !empty($lesson['resource']) + count(spinach_catalog_lines($lesson['resources'] ?? ''));
     foreach (['practice','exam','stage_exam'] as $field) $exam_count += (int) !empty($lesson[$field]);
-    if (!empty($lesson['preview']) && !empty($lesson['video'])) $samples[$key] = $lesson;
+    if (!empty($lesson['preview']) && !empty($lesson['video']) && sn_lesson_is_available($lesson)) $samples[$key] = $lesson;
 }
 $requested = isset($_GET['sample']) && is_string($_GET['sample']) ? sanitize_key($_GET['sample']) : '';
 $sample_key = isset($samples[$requested]) ? $requested : array_key_first($samples);

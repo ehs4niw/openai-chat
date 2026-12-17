@@ -140,7 +140,10 @@ function spinach_catalog_save_lessons($product) {
             if (!is_array($lesson) || !isset($lesson['title']) || !is_string($lesson['title']) || !trim($lesson['title'])) {
                 continue;
             }
+            $schedule = sn_lesson_schedule($lesson['available_date'] ?? '', $lesson['available_after_days'] ?? '');
+            if ($schedule === null) throw new WC_Data_Exception('sn_lesson_schedule', 'تاریخ یا فاصلهٔ انتشار جلسه معتبر نیست.');
             $key = isset($existing[$key]) ? $key : wp_generate_uuid4();
+            $lessons[$key] = $schedule;
             foreach (['chapter', 'title', 'video', 'resource', 'notes', 'duration', 'markers', 'resources', 'reader_pages', 'checklist', 'preview', 'practice', 'exam', 'stage_exam'] as $field) {
                 $value = isset($lesson[$field]) && is_string($lesson[$field]) ? $lesson[$field] : '';
                 $lessons[$key][$field] = in_array($field, ['video', 'resource'], true) ? esc_url_raw($value, ['http', 'https']) : sanitize_textarea_field($value);
@@ -182,7 +185,8 @@ add_action('admin_post_spinach_finish_lesson', function () {
     $user = wp_get_current_user();
     $course = spinach_catalog_student_course($id, $user);
     $lesson = isset($_POST['lesson']) && is_string($_POST['lesson']) ? sanitize_key($_POST['lesson']) : '';
-    if (!$course || !isset(spinach_catalog_lessons($course)[$lesson])) {
+    $lessons = $course ? spinach_catalog_lessons($course) : [];
+    if (!isset($lessons[$lesson]) || !sn_lesson_is_available($lessons[$lesson], $id, get_current_user_id())) {
         wp_die('جلسه در دسترس نیست.', '', ['response' => 403]);
     }
     if (isset($_POST['save_checklist'])) {
@@ -256,17 +260,11 @@ function spinach_catalog_save_editor($product, $tab) {
         $product->set_upsell_ids(array_values(array_filter(array_map('absint', (array) ($_POST['sn_related'] ?? [])), static function ($id) use ($product) {
             return $id !== $product->get_id() && get_post_type($id) === 'product' && get_post_status($id) === 'publish';
         })));
-        $file = spinach_catalog_value('url', 'digital_file');
-        if($kind==='digital-book' && $file==='' && $product->get_downloads()) { $downloads=array_values($product->get_downloads()); $file=$downloads[0]->get_file(); }
         $product->set_virtual($kind === 'digital-book');
-        $product->set_downloadable($kind === 'digital-book' && $file !== '');
-        if ($product->get_downloadable()) {
-            $download = new WC_Product_Download();
-            $existing = array_values($product->get_downloads());
-            $download->set_id($existing ? $existing[0]->get_id() : wp_generate_uuid4());
-            $download->set_name($product->get_name());
-            $download->set_file($file);
-            $downloads=$product->get_downloads(); $downloads[$download->get_id()]=$download; $product->set_downloads($downloads);
+        if ($kind === 'digital-book') {
+            if (sn244_pdf_file($product) === '') $product->set_downloadable(false);
+        } else {
+            $product->set_downloadable(false);
         }
     } else {
         $product->set_virtual(true);
