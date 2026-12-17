@@ -33,3 +33,20 @@ add_filter('template_include', static function ($template) {
     if (is_singular('post')) return __DIR__ . '/index.php';
     return $template;
 }, 30);
+
+add_filter('theme_mod_nav_menu_locations', static function ($locations) {
+    $locations = (array) $locations;
+    if (empty($locations['primary'])) {
+        $legacy = (array) get_option('theme_mods_spinach-navy', []);
+        $primary = (int) ($legacy['nav_menu_locations']['primary'] ?? 0);
+        if ($primary && wp_get_nav_menu_object($primary)) $locations['primary'] = $primary;
+    }
+    return $locations;
+});
+
+add_filter('theme_mod_custom_logo', static function ($logo) {
+    if ($logo) return $logo;
+    $legacy = (array) get_option('theme_mods_spinach-navy', []);
+    $attachment = (int) ($legacy['custom_logo'] ?? 0);
+    return $attachment && wp_attachment_is_image($attachment) ? $attachment : $logo;
+});
