@@ -1,0 +1,85 @@
+.book-top,.book-info,.quotes,.types,.sample,.order{display:grid;gap:18px}
+.book-top{grid-template-columns:45% 1fr;gap:16px;padding-inline:9px 13px;min-height:502px}
+.cover{height:376px;display:flex;justify-content:center}
+.cover img{width:100%;height:100%;object-fit:contain}
+.rail,.book-name,.count,.count>div,.shipping,.sample strong,#pages>div,.types span{display:flex;align-items:center;gap:15px}
+.rail{justify-content:center;margin-top:12px}
+.rail>div{display:grid;grid-auto-flow:column;grid-auto-columns:calc(25% - 11.25px);gap:15px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory;width:100%}
+.rail button[data-select]{scroll-snap-align:start}
+.rail button[data-select] img{width:100%;object-fit:cover;height:99px;background:white;padding:4px;border:1px solid #c9d8e9;border-radius:13px}
+.gallery [aria-current=true] img{border:2px solid #159c38!important}
+.book-name{justify-content:space-between;margin-top:16px}
+.book-copy{padding:0 12px;display:flex;flex-direction:column;gap:3px}
+.book-name em{font-style:normal;color:#248430}
+.book-name b,.count>div{border-radius:26px;background:#dce8f4;white-space:nowrap;padding:6px 15px}
+.book-name b svg{margin-left:5px}
+.book-copy .ratings{margin-top:3px}
+.book-copy .benefits{font-size:19px}
+.book-copy .purchase{margin:auto -12px 0;min-height:209px;padding:15px 23px;background:#f9fcff;display:grid;gap:12px}
+.price{flex-wrap:wrap;min-height:52px;font-weight:800;font-size:19px}
+.shipping{margin-right:auto;font-size:17px}
+.shipping small{display:block;font-weight:500;color:var(--mute)}
+.shipping svg{padding:10px;border-radius:14px;background:#e4eef9}
+.order{grid-template-columns:1fr 1.07fr .93fr;gap:13px}
+.order .btn{min-height:52px}
+.count{font-size:18px;font-weight:800;justify-content:space-around}
+.count>div{padding:7px;gap:3px;background:#eef4fc;border:1px solid var(--line);border-radius:18px}
+.count button{width:34px;height:34px;border-radius:50%;background:white;font:22px sans-serif}
+.count input{width:62px;text-align:center;appearance:textfield}
+.count input::-webkit-inner-spin-button{appearance:none}
+.sample{grid-template-columns:22% 1fr;margin-top:22px;padding:26px 20px;min-height:264px;gap:20px}
+.sample>div:first-child{border-left:1px solid var(--line);padding:3px 12px 5px 38px}
+.sample strong{margin:27px 5px 16px;font-size:18px}
+.sample p,.experiences>p{color:var(--mute)}
+.sample .rail{margin-top:0;gap:18px}
+.sample .rail>div{gap:24px;grid-auto-columns:calc(25% - 18px);font-size:16px;font-weight:750}
+.sample button[data-select] img{height:178px;object-fit:contain;margin-bottom:8px;box-shadow:0 5px 18px #204a7914}
+#pages>div img{width:calc(100% - 100px);height:auto;max-height:74dvh;object-fit:contain}
+.detail .experiences{margin-top:20px;background:#f6faffbb;text-align:center;padding:17px 28px 11px;min-height:334px}
+.experiences h2{justify-content:center;font-size:27px;gap:32px}
+.experiences>p{margin:10px auto 23px;font-size:16px}
+.quotes{grid-template-columns:repeat(3,1fr);gap:21px}
+.experiences blockquote.box{padding:18px 22px;min-height:145px;border-radius:16px;text-align:right;font-size:16px}
+.experiences blockquote strong{font-size:19px}
+.experiences svg:not(button svg,h2 svg),.sample strong svg{color:#168b24}
+.experiences blockquote small{float:left;background:#edf4fc;color:#526e8d;border-radius:20px;padding:2px 13px}
+.experiences blockquote svg{margin-left:17px}
+.experiences blockquote p{margin-top:14px}
+.experiences>.btn{margin:12px auto 0;min-height:40px;width:min(100%,296px);font-size:15px}
+.book-info{grid-template-columns:repeat(4,1fr);margin:22px 0 23px}
+.book-info>.box{min-height:376px;padding:17px 22px;display:flex;flex-direction:column}
+.book-info h2{margin-bottom:14px}
+.book-info .text{font-size:16px;line-height:1.93;margin-block:10px 19px}
+.types{grid-template-columns:repeat(3,1fr);gap:9px;margin-top:auto}
+.types span{flex-direction:column;gap:9px;font-size:14px;font-weight:700;background:#eef4fc;border-radius:13px;padding:14px 0}
+.types span:last-child{background:#e8f6f2}
+.book-info dl>div{font-size:15px;justify-content:space-between;min-height:41px;border-bottom:1px solid #dfeaf3}
+.book-info dd{font-weight:800;overflow-wrap:anywhere;direction:ltr}
+.book-info dt{color:var(--mute);white-space:nowrap}
+.book-info article{padding:10px 0;font-size:16px}
+.book-info article p{margin-top:12px}
+.book-info article span{float:left;font-size:20px}
+.book-info .btn{margin-top:auto}
+.book-info .related{max-height:286px;overflow:auto}
+.book-info .related a+a{border-top:1px solid var(--line)}
+@media(max-width:1280px){.book-info{grid-template-columns:repeat(2,1fr)}.book-top{grid-template-columns:41% 1fr}.book-copy .purchase{padding:14px}.count{gap:4px}.count input{width:36px}.book-copy .btn{font-size:15px;padding-inline:7px}.sample .rail>div{grid-auto-columns:calc(33.33% - 16px)}.benefits li{font-size:17px}}
+@media(max-width:1000px){.book-top,.sample{grid-template-columns:1fr}.gallery{width:min(670px,100%);margin:auto}.sample>div:first-child{border-left:0}.sample strong{margin:12px 0}.quotes{grid-template-columns:1fr}.experiences h2{font-size:22px}.book-copy .purchase{margin-top:10px}.book-top{padding:0}}
+@media(max-width:660px){.book-info{grid-template-columns:1fr}.book-info>.box{min-height:0;gap:12px}.cover{height:235px}.rail>div{grid-auto-columns:calc(33.33% - 5px);gap:7px}.rail{gap:5px}.gallery button[data-select] img{height:65px}.book-name{align-items:flex-start;flex-direction:column-reverse;gap:5px}.order{grid-template-columns:1fr 1fr;gap:7px}.count{grid-area:1/1/2/-1;justify-content:start;gap:24px}.price{font-size:16px}.shipping{font-size:14px;gap:6px}.sample .rail>div{grid-auto-columns:100%}.sample,.detail .experiences{padding:16px}.sample>div:first-child{padding:0}.experiences h2{font-size:19px;gap:12px}.book-copy .btn{font-size:14px}.sample button[data-select] img{height:auto}}
+@media(min-width:1281px){
+ .sample{padding-block:26px 24px;grid-template-columns:22.3% 1fr}
+ .sample .rail{padding-left:0;gap:18px}
+ .sample .rail>div{gap:24px}
+ .book-info{margin-top:23px}
+ .shipping{margin-left:7%}
+}
+@media(min-width:1450px){
+ .book-name h1{font-size:39px}
+ .book-copy .benefits li{margin-block:7px}
+ .gallery .cover{padding-inline-start:24px}
+ .gallery .rail{margin-top:13px}
+ .book-top{grid-template-columns:44.55% 1fr;gap:23px}
+ .sample{padding-inline:20px 24px;grid-template-columns:21.1% 1fr}
+ .sample .rail{padding-top:2px}
+ .sample .rail button[data-select] img{height:180px;margin-bottom:4px}
+ .sample .rail>div{gap:23px;grid-auto-columns:calc(25% - 17.25px)}
+}

@@ -120,7 +120,8 @@ function spinach_catalog_save_images($product, $tab) {
     } elseif ($gallery || isset($_POST['sn_clear_gallery'])) {
         $product->set_gallery_image_ids(array_merge(isset($_POST['sn_clear_gallery']) ? [] : $product->get_gallery_image_ids(), $gallery));
     }
-    if ($tab === 'manage-books') {
+    if ($tab === 'manage-books' || sn244_is_pdf_editor($tab)) {
+        spinach_catalog_validate_uploads('sn_samples',12);
         $samples = spinach_catalog_uploads('sn_samples', 12);
         $existing = array_filter((array) $product->get_meta('_sn_book_samples'));
         $selected = isset($_POST['sn_editor']) ? array_values(array_intersect(

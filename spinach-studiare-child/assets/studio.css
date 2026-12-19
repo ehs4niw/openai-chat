@@ -1,0 +1,30 @@
+.sn27-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px;margin:18px 0;padding:0;grid-column:1/-1}
+.sn27-facts>div{background:white;border:1px solid #d6e3ef;border-radius:16px;padding:14px 18px;box-shadow:0 6px 18px #102f5007}
+.sn27-facts dt{color:#516780;font-size:13px;font-weight:650;display:flex;align-items:center;gap:8px}
+.sn27-facts dt:before{content:'';width:5px;height:15px;border-radius:4px;background:var(--accent,#02795d)}
+.sn27-facts dd{margin:6px 0 0;color:#0c2039;font-size:16px;font-weight:850;overflow-wrap:anywhere}
+.sn-product-detail[data-source]{--tone:#268139}
+.sn-product-detail[data-source=digital-book]{--tone:#007e82}
+.sn-product-detail[data-source=pdf]{--tone:#bf424d}
+.sn-product-detail[data-source=handout]{--tone:#7241ae}
+.sn-product-detail[data-source=free-book]{--tone:#9c610a}
+.sn-product-detail[data-source] .sn-book-title-row em,.sn-product-detail[data-source] .sn-detail-tag{color:var(--tone)}
+.sn-product-detail[data-source] .sn-detail-tag{background:color-mix(in srgb,var(--tone) 9%,white);border-radius:11px;padding:7px 12px}
+.sn-product-detail[data-source] .sn-product-features li::marker{color:var(--tone)}
+.sn-product-detail[data-source] .sn-card,.sn-course-purchase .sn-detail-box,.sn243-resource-detail .sn243-detail-card{border:1px solid #cfdeed;border-radius:20px;box-shadow:0 5px 16px #16365807}
+.sn-product-detail[data-source] .sn-book-reader-pages img{object-fit:contain}
+.sn-product-detail[data-source] .sn-book-thumb-strip{scrollbar-width:none;scroll-snap-type:x proximity}
+.sn-product-detail[data-source] .sn-book-thumb-strip>*{scroll-snap-align:start}
+.sn-product-detail[data-source] .sn-book-thumb-strip::-webkit-scrollbar{display:none}
+.sn-product-detail[data-source] .sn-book-buy-now{background:linear-gradient(130deg,#203f60,#081b30);color:white}
+.sn-product-detail[data-source] .sn-book-price{font-weight:900;font-variant-numeric:tabular-nums}
+.sn-product-detail[data-source] h1,.sn-course-purchase h1{font-weight:900;line-height:1.45;text-wrap:balance}
+.sn-course-purchase[data-source=package] .sn-detail-access-label{background:#473794;color:white}
+.sn-course-purchase[data-source=package] .sn-detail-cover-photo{object-fit:contain;background:#f2effc}
+.sn-course-purchase .sn-detail-nav{margin-block:14px}
+.sn27-outline{background:#fff;border:1px solid #dae4ef;border-radius:18px;margin-block:16px;padding:20px;grid-column:1/-1}
+.sn27-outline h2{font-size:20px;margin:0 0 14px}
+.sn27-outline ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;list-style:none;padding:0;margin:0;counter-reset:chapter}
+.sn27-outline li{display:flex;align-items:center;gap:12px;background:#f3f7fc;padding:12px;border-radius:12px;counter-increment:chapter;overflow-wrap:anywhere}
+.sn27-outline li:before{content:counter(chapter,persian);color:var(--tone,#03785b);background:white;min-width:32px;text-align:center;border-radius:10px;font-weight:900}
+@media(max-width:680px){.sn27-outline ol,.sn27-facts{grid-template-columns:1fr}.sn27-facts>div{padding:10px 14px}.sn27-facts dd{font-size:14px}.sn27-outline{padding:14px}}

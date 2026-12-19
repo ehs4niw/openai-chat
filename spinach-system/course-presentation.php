@@ -1,12 +1,12 @@
 <?php
 defined('ABSPATH') || exit;
 
-function spinach_course_video($url, $cover, $id) {
+function spinach_course_video($url, $cover, $id, $lazy = false) {
     $url = esc_url($url, ['http', 'https']);
     $path = wp_parse_url($url, PHP_URL_PATH) ?: '';
     $host = strtolower(wp_parse_url($url, PHP_URL_HOST) ?: '');
     if (preg_match('/\.(mp4|webm|ogv)$/i', $path)) {
-        printf('<video id="%s" controls preload="metadata" poster="%s" src="%s"></video>', esc_attr($id), esc_url(wp_get_attachment_image_url($cover, 'large') ?: ''), $url);
+        printf('<video id="%s" controls preload="%s" poster="%s" src="%s"></video>', esc_attr($id), $lazy ? 'none' : 'metadata', esc_url(wp_get_attachment_image_url($cover, 'large') ?: ''), $url);
     } elseif (in_array($host, ['www.aparat.com','aparat.com'], true) && preg_match('~^/(?:v/|video/video/embed/videohash/)([a-zA-Z0-9]+)(?:/|$)~', $path, $match)) {
         printf('<iframe class="sn-aparat-player" src="%s" title="ویدیوی دوره" allowfullscreen loading="lazy"></iframe>', esc_url('https://www.aparat.com/video/video/embed/videohash/' . $match[1] . '/vt/frame'));
     } elseif ($url) {

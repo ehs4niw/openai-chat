@@ -1,0 +1,35 @@
+form[data-studio],.sn27-demos{--ac:#02795d;--ink:#0c2039;--line:#d9e3ef;color:var(--ink);direction:rtl}
+.sn27-demos{padding:18px 24px;margin-block:16px;background:white;border:1px solid var(--line);border-radius:18px}
+.sn27-demos summary{cursor:pointer;font-weight:850}
+.sn27-demos a,.sn27-demos summary{color:#02795d}
+body form[data-studio] .sn-workflow-steps,body form[data-studio] .sn-workflow-preview,body form[data-studio] [data-sn-stage],body form[data-studio] .sn-workflow-footer,body form[data-studio] .sn27-progress{background:white;border:1px solid var(--line);border-radius:18px;box-shadow:0 6px 20px #15386208;padding:clamp(14px,1.45vw,26px);min-width:0}
+body form[data-studio] .sn-workflow-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-block:18px;padding-block:0;overflow:visible}
+body form[data-studio] .sn-workflow-steps button{background:transparent!important;display:flex;align-items:center;justify-content:flex-start;gap:12px;border:0;border-bottom:3px solid transparent;border-radius:0;color:#586d85;min-height:84px;font:inherit;font-weight:800;position:relative;white-space:normal}
+body form[data-studio] .sn-workflow-steps button::before{content:attr(data-number);display:grid;place-items:center;flex:none;width:38px;height:38px;background:#edf3fa;border-radius:12px}
+body form[data-studio] .sn-workflow-steps button:not(:last-child)::after{content:'←';margin-inline-start:auto;color:#8da2b8}
+body form[data-studio] .sn-workflow-steps button[aria-current]{color:var(--ac);border-color:var(--ac)}
+body form[data-studio] .sn-workflow-steps button[aria-current]::before{background:var(--ac);color:white}
+body form[data-studio] .sn-workflow-steps .done::before{content:'✓';background:#e2f6ef;color:#02795d}
+body form[data-studio] [hidden]{display:none!important}
+body form[data-studio] .sn-workflow-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(245px,28%);align-items:start;gap:22px}
+form[data-studio] .sn-workflow-grid>*{min-width:0}
+body form[data-studio] .sn-workflow-preview{display:grid;gap:12px;align-content:start}
+form[data-studio] .sn-workflow-preview>img{width:100%;height:auto;max-height:240px;object-fit:contain;border-radius:14px}
+form[data-studio] fieldset.sn27-spec,form[data-studio] [data-sn-stage]>fieldset{min-width:0;border:0;padding:14px 0;margin:0;border-top:1px solid var(--line)}
+form[data-studio] legend,form[data-studio] h3{font-size:17px;font-weight:850;color:var(--ink);padding-inline:8px}
+form[data-studio] legend::before{content:'';display:inline-block;width:5px;height:16px;background:var(--ac);margin-inline-end:9px;border-radius:4px;vertical-align:middle}
+form[data-studio] .sn27-spec .sn-workflow-field-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:14px}
+form[data-studio] label{font-size:14px;font-weight:650;line-height:2}
+body form[data-studio] :is(input:not([type=radio],[type=checkbox],[type=hidden],[type=submit]),textarea,select){background:#fbfdff;border:1px solid #d5e0ee;border-radius:11px;min-height:45px;padding:9px 12px;width:100%;max-width:100%;box-sizing:border-box;font:inherit;color:#19344f}
+form[data-studio] :focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+form[data-studio] input::file-selector-button{border:0;border-radius:8px;padding:7px 12px;color:var(--ac);background:#edf4fa;font:inherit;cursor:pointer}
+body form[data-studio] .sn-workflow-footer{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:18px;direction:rtl;justify-content:flex-start}
+body form[data-studio] .sn-workflow-footer :is([data-sn-forward],[data-sn-publish]){order:10;margin-inline-start:auto;color:white;background:#112c48;min-width:164px;border-radius:11px;padding:12px 20px;border:0}
+body form[data-studio] .sn-workflow-footer [data-sn-publish]{background:var(--ac)}
+form[data-studio] [data-sn-forward]::after{content:' ←';margin-inline-start:12px}
+form[data-studio] [data-sn-back]::before{content:'→ ';margin-inline-end:12px}
+.sn27-progress header{display:flex;justify-content:space-between;font-weight:800}
+.sn27-progress progress{width:100%;height:10px;accent-color:var(--ac)}
+.sn27-progress ul{list-style:none;padding:0;margin:6px 0 0;line-height:2.4;color:#576e86;font-size:13px}
+.sn27-progress .done,.sn27-progress b{color:var(--ac)}
+@media(max-width:980px){body form[data-studio] .sn-workflow-grid{grid-template-columns:minmax(0,1fr)}body form[data-studio] .sn-workflow-preview{position:static}body form[data-studio] .sn-workflow-steps button{flex-direction:column;justify-content:center;gap:4px;font-size:12px;padding:8px 0}body form[data-studio] .sn-workflow-steps button::after{display:none}body form[data-studio] .sn-workflow-steps{gap:6px;padding:4px}body form[data-studio] .sn-workflow-footer button{font-size:13px;min-width:0!important}}

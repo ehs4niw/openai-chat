@@ -1,6 +1,7 @@
 <?php
 defined('ABSPATH') || exit;
-get_header();
+$sp_detail = ($GLOBALS['sn_priority_view'] ?? '') === 'course';
+if (!$sp_detail) get_header();
 the_post();
 $course = wc_get_product(get_the_ID());
 $id = $course->get_id();
@@ -40,6 +41,11 @@ $hero = $banner ?: $course->get_image_id();
 $teacher = $course->get_meta('_sn_catalog_teacher');
 $fa = static function($v){return strtr((string)$v,['0'=>'۰','1'=>'۱','2'=>'۲','3'=>'۳','4'=>'۴','5'=>'۵','6'=>'۶','7'=>'۷','8'=>'۸','9'=>'۹']);};
 $duration_label = $duration >= 60 ? $fa(intdiv($duration,60)).' ساعت'.($duration%60?' و '.$fa($duration%60).' دقیقه':'') : $fa($duration).' دقیقه';
+// Reuse the same ownership, schedule and preview decisions in the child layout.
+if ($sp_detail) {
+    require get_stylesheet_directory() . '/priority/course.php';
+    return;
+}
 $details = array_filter([
     'نوع محتوا' => $resource_count ? 'ویدیو + جزوه' : 'ویدیو آموزشی',
     'مدرس' => $teacher,
@@ -59,7 +65,7 @@ if ($course->is_type('simple') && $course->get_price() !== '' && in_array(get_wo
         : $current_price;
 }
 ?>
-<main class="sn-frame sn-content sn-detail-course sn-course-purchase" dir="rtl">
+<main data-source="<?php echo esc_attr($course->get_meta('_sn_catalog_kind')); ?>" class="sn-frame sn-content sn-detail-course sn-course-purchase" dir="rtl">
     <?php woocommerce_breadcrumb(); wc_print_notices(); ?>
     <div class="sn-course-design-three"><div class="sn-course-main"><div class="sn-detail-top sn-detail-cover sn-course-reference <?php echo $banner ? 'has-banner' : 'has-cover'; ?>">
         <div class="sn-course-cover-wrap"><?php if ($hero) echo wp_get_attachment_image($hero, 'full', false, ['class'=>'sn-detail-cover-photo','alt'=>'','fetchpriority'=>'high']); ?><?php if ($sample || $trailer): ?><a href="#sn-detail-sample" class="sn-course-cover-play" aria-label="تماشای نمونه"><?php spinach_system_admin_icon('play'); ?></a><?php endif; ?></div>
@@ -100,7 +106,8 @@ if ($course->is_type('simple') && $course->get_price() !== '' && in_array(get_wo
         <section class="sn-detail-box sn-course-rating"><h2><?php spinach_system_admin_icon('star-filled'); ?> امتیاز کاربران</h2><?php if($course->get_review_count()): ?><div class="sn-course-rating-row"><?php echo wp_kses_post(wc_get_rating_html($course->get_average_rating(),$course->get_rating_count())); ?><span><?php echo esc_html($fa($course->get_average_rating()).' از ۵ · '.$fa($course->get_review_count()).' نظر'); ?></span></div><?php else: ?><p>هنوز نظری ثبت نشده است.</p><?php endif; ?></section>
         <?php if($resource_count || $exam_count): ?><section class="sn-detail-box sn-course-bonus"><?php spinach_system_admin_icon('gift'); ?><div><?php if($resource_count): ?><strong><?php echo esc_html($fa($resource_count)); ?> درسنامه و جزوه</strong><?php endif; ?><?php if($exam_count): ?><strong><?php echo esc_html($fa($exam_count)); ?> تمرین و آزمون</strong><?php endif; ?></div></section><?php endif; ?>
         <?php $course_sidebar=ob_get_clean(); ?>
-    <nav class="sn-detail-nav" data-sn-course-tabs aria-label="جزئیات دوره"><a href="#sn-detail-intro"><?php spinach_system_admin_icon('info'); ?>معرفی دوره</a><a href="#sn-detail-lessons"><?php spinach_system_admin_icon('list'); ?>سرفصل‌ها</a><?php if($sample||$trailer): ?><a href="#sn-detail-sample"><?php spinach_system_admin_icon('video-alt3'); ?>نمونه جلسات</a><?php endif; ?><?php if($members): ?><a href="#sn-detail-members"><?php spinach_system_admin_icon('archive'); ?>دوره‌های پکیج</a><?php endif; ?><?php if(comments_open() || $course->get_review_count()): ?><a href="#sn-course-review-panel"><?php spinach_system_admin_icon('comment'); ?>نظرات کاربران</a><?php endif; ?></nav>
+    <?php if(function_exists('sn27_details'))sn27_details($course->get_id(),$course->get_meta('_sn_catalog_kind')); ?>
+    <nav class="sn-detail-nav"  data-sn-course-tabs aria-label="جزئیات دوره"><a href="#sn-detail-intro"><?php spinach_system_admin_icon('info'); ?>معرفی دوره</a><a href="#sn-detail-lessons"><?php spinach_system_admin_icon('list'); ?>سرفصل‌ها</a><?php if($sample||$trailer): ?><a href="#sn-detail-sample"><?php spinach_system_admin_icon('video-alt3'); ?>نمونه جلسات</a><?php endif; ?><?php if($members): ?><a href="#sn-detail-members"><?php spinach_system_admin_icon('archive'); ?>دوره‌های پکیج</a><?php endif; ?><?php if(comments_open() || $course->get_review_count()): ?><a href="#sn-course-review-panel"><?php spinach_system_admin_icon('comment'); ?>نظرات کاربران</a><?php endif; ?></nav>
     <div class="sn-detail-intro" id="sn-detail-intro" data-sn-course-tab-panel>
         <section class="sn-detail-box sn-course-intro-copy"><h2>درباره <?php echo esc_html($subject); ?></h2><?php echo wp_kses_post(wpautop($course->get_description())); ?><?php if($course->get_meta('_sn_catalog_grade')): ?><p class="sn-course-audience"><?php spinach_system_admin_icon('target'); ?> <span>مناسب برای: <?php echo esc_html($course->get_meta('_sn_catalog_grade')); ?></span></p><?php endif; ?>
         </section>

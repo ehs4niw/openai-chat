@@ -24,7 +24,8 @@ $specs = $is_pdf ? ['author'=>'تهیه‌کننده','pages'=>'تعداد صف�
 if($is_pdf) $spec_icons+=['grade'=>'graduate','subject'=>'book'];
 $specs = array_filter($specs, static function ($key) use ($product) { return $product->get_meta('_sn_catalog_' . $key) !== ''; }, ARRAY_FILTER_USE_KEY);
 ?>
-<article class="sn-product-detail <?php echo $is_book ? 'sn-book-detail' : ($is_course ? 'sn-course-detail' : ''); ?>">
+<?php $sn27_type=$is_pdf?($product->get_meta('_sn244_resource_type')?:'pdf'):sn_catalog_kind($product->get_id()); ?>
+<article data-source="<?php echo esc_attr($sn27_type); ?>" class="sn-product-detail <?php echo $is_book ? 'sn-book-detail' : ($is_course ? 'sn-course-detail' : ''); ?>">
     <?php woocommerce_breadcrumb(); wc_print_notices(); ?>
     <div class="sn-product-hero">
         <div class="sn-card sn-product-visual">
@@ -42,7 +43,7 @@ $specs = array_filter($specs, static function ($key) use ($product) { return $pr
         <section class="sn-product-summary">
             <?php if ($is_book) : ?><div class="sn-book-title-row"><?php endif; ?>
             <h1><?php echo esc_html($title_parts[0]); ?><?php if (isset($title_parts[1])) : ?><em><?php echo esc_html($subject); ?></em><?php echo esc_html($title_parts[1]); ?><?php endif; ?></h1>
-            <?php if ($is_book) : ?><span class="sn-detail-tag"><?php sn_home_icon('book'); echo $is_pdf ? ($product->get_meta('_sn244_resource_type')==='free-book'?'کتاب دیجیتال':'جزوه و PDF') : ($product->is_virtual() ? 'کتاب دیجیتال' : 'کتاب چاپی'); ?></span></div><?php endif; ?>
+            <?php if ($is_book) : ?><span class="sn-detail-tag"><?php sn_home_icon('book'); echo $is_pdf ? (['free-book'=>'کتاب دیجیتال رایگان','handout'=>'جزوه آموزشی','pdf'=>'فایل PDF'][$sn27_type]??'فایل PDF') : ($product->is_virtual() ? 'کتاب دیجیتال' : 'کتاب چاپی'); ?></span></div><?php endif; ?>
             <?php if ($is_book && $product->get_rating_count() && wc_review_ratings_enabled()) : ?>
                 <a class="sn-book-rating" href="#sn-product-reviews"><?php echo wp_kses_post(wc_get_rating_html($product->get_average_rating(), $product->get_rating_count())); ?> <strong><?php echo esc_html(sn_fa_display(number_format_i18n((float) $product->get_average_rating(), 1))); ?> از ۵</strong> <small>(<?php echo esc_html(sn_fa_display(number_format_i18n($product->get_review_count()))); ?> نظر)</small></a>
             <?php elseif (!$is_book) : woocommerce_template_single_rating(); endif; ?>
@@ -82,6 +83,7 @@ $specs = array_filter($specs, static function ($key) use ($product) { return $pr
             </div>
         </section>
     </div>
+    <?php if(function_exists('sn27_details'))sn27_details($product->get_id(),$sn27_type); if(function_exists('sn27_outline'))sn27_outline($product->get_id(),$sn27_type); ?>
     <?php if ($samples) : ?><section class="sn-card sn-book-samples" id="sn-book-samples"><header><h2>نمونه‌صفحات کتاب</h2><div class="sn-book-sample-guide">
         <strong><?php sn_home_icon('visibility'); ?> نمایش درون سایت</strong><p>فقط برای آشنایی با محتوای کتاب؛ بدون دکمهٔ دانلود.</p>
     </div></header>

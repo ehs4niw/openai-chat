@@ -5,6 +5,7 @@ $book = $tab === 'manage-books';
 $meta = static function ($key) use ($item) { return $item ? $item->get_meta('_sn_catalog_' . $key) : ''; };
 $steps = $book ? ['معرفی و مشخصات', 'تصاویر و نمونه‌صفحات', 'فروش و انتشار'] : ['مشخصات', 'محتوا و آزمون‌ها', 'فروش و انتشار'];
 $kind = $meta('kind') ?: ($book ? (($_GET['sn_kind']??'')==='digital-book'?'digital-book':'book') : (($_GET['sn_kind']??'')==='package'?'package':'course'));
+$steps=sn27_types()[$kind]['steps']??$steps;
 $linked = $item ? $item->get_upsell_ids() : [];
 $sn244_ready = sn244_core_ready();
 ?>
@@ -28,10 +29,10 @@ $sn244_ready = sn244_core_ready();
             <?php endif; ?>
         </section>
     <?php endif; ?>
-    <form action="<?php echo esc_url(add_query_arg('action', 'spinach_admin_save', $action)); ?>" class="sn-workspace-form" method="post" enctype="multipart/form-data" data-sn-product-editor data-sn-workflow data-upload-max-files="<?php echo esc_attr((int) ini_get('max_file_uploads')); ?>" data-upload-max-size="<?php echo esc_attr(wp_max_upload_size()); ?>" data-post-max-size="<?php echo esc_attr(wp_convert_hr_to_bytes(ini_get('post_max_size'))); ?>" data-has-cover="<?php echo $item && $item->get_image_id() ? '1' : '0'; ?>">
+    <form action="<?php echo esc_url(add_query_arg('action', 'spinach_admin_save', $action)); ?>" class="sn-workspace-form" method="post" enctype="multipart/form-data" data-studio="<?php echo esc_attr($kind); ?>" data-sn-product-editor data-sn-workflow data-upload-max-files="<?php echo esc_attr((int) ini_get('max_file_uploads')); ?>" data-upload-max-size="<?php echo esc_attr(wp_max_upload_size()); ?>" data-post-max-size="<?php echo esc_attr(wp_convert_hr_to_bytes(ini_get('post_max_size'))); ?>" data-has-cover="<?php echo $item && $item->get_image_id() ? '1' : '0'; ?>">
         <?php wp_nonce_field('spinach_admin_save_' . $tab . '_' . $edit_id); ?>
         <input type="hidden" name="action" value="spinach_admin_save"><input type="hidden" name="tab" value="<?php echo esc_attr($tab); ?>"><input type="hidden" name="id" value="<?php echo esc_attr($edit_id); ?>"><input type="hidden" name="sn_editor" value="1">
-        <header class="sn-workflow-heading"><div><?php spinach_system_admin_icon($book ? 'book' : 'archive'); ?><h1><?php echo esc_html(($record ? 'ویرایش ' : 'افزودن ') . ($book ? 'کتاب' : 'دوره یا پکیج')); ?></h1></div>
+        <header class="sn-workflow-heading"><div><?php spinach_system_admin_icon($book ? 'book' : 'archive'); ?><h1><?php echo esc_html(($record ? 'ویرایش ' : 'افزودن ') . (sn27_types()[$kind]['name']??'محصول')); ?></h1></div>
             <a class="sn-student-button" href="<?php echo esc_url($book?add_query_arg('resource_view','books',spinach_system_panel_url('manage-handouts')):$url); ?>">بازگشت به فهرست</a>
         </header>
         <?php if (!$book && $item && $item->get_meta('_sn244_native_lesson_map')) : ?>
@@ -82,7 +83,7 @@ $sn244_ready = sn244_core_ready();
                     <label>توضیحات کامل <textarea rows="4" name="content"><?php echo esc_textarea($record->post_content ?? ''); ?></textarea></label>
                     <label>ویژگی‌ها، هر ویژگی در یک خط <textarea rows="3" name="sn_features"><?php echo esc_textarea($meta('features')); ?></textarea></label>
                     </fieldset>
-                </section>
+                <?php sn27_inputs($kind,$edit_id); if($book)sn27_outline_input($edit_id); ?></section>
                 <section class="sn-student-card <?php echo $book ? 'sn-book-media-stage' : ''; ?>" data-sn-stage>
                     <?php if ($book) : ?>
                         <div class="sn-media-title"><span>تصاویر و نمونه‌صفحات</span><?php spinach_system_admin_icon('book'); ?></div>

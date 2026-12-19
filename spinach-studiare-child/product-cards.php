@@ -52,7 +52,12 @@ function sn_catalog_card($record, $view) {
     ?>
     <article class="sn-card sn-listing-card sn-kind-<?php echo esc_attr($kind); ?>">
         <a class="sn-listing-cover <?php if (in_array($kind, ['book','digital-book','pdf'], true)) echo 'sn-listing-book'; ?>" href="<?php echo esc_url($href); ?>">
-            <?php echo $product->get_image('medium_large', ['loading'=>'lazy']); ?>
+            <?php
+            $art = $view==='shop' ? absint($product->get_meta('_sn_ui_catalog_image')) : 0;
+            echo $art && wp_attachment_is_image($art)
+                ? wp_get_attachment_image($art,'medium_large',false,['loading'=>'lazy','alt'=>$product->get_name()])
+                : $product->get_image('medium_large', ['loading'=>'lazy']);
+            ?>
             <?php if ($view === 'free-videos') : ?><span class="sn-listing-play"><?php sn_home_icon('play'); ?></span><?php if ($duration) : ?><span class="sn-listing-duration"><?php echo esc_html(sn_fa_display(number_format_i18n($duration)) . ' دقیقه'); ?></span><?php endif; ?><?php endif; ?>
             <?php if (in_array($view, ['shop','courses'], true)) : ?><span class="sn-listing-kind"><?php sn_home_icon(in_array($kind,['book','digital-book'],true)?'book':($kind==='course'?'play':($kind==='package'?'archive':'media-document'))); echo esc_html($labels[$kind] ?? 'محصول'); ?></span><?php endif; ?>
         </a>

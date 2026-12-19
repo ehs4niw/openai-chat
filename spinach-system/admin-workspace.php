@@ -268,6 +268,9 @@ add_action('admin_post_spinach_admin_save', function () {
             $product->set_category_ids(array_unique(array_merge($categories, [$term_id])));
             try {
                 sn244_commerce_validate($product,$tab,$status);
+                if ($tab === 'manage-courses' && isset($_POST['sn_ui_course'])) {
+                    sn_course_ui_apply($product,$status);
+                }
                 spinach_catalog_save_product($product, $tab);
                 if ($product->is_type('simple')) {
                     $price = $tab === 'manage-courses' && isset($_POST['sn_free_course']) ? '0' : wc_format_decimal($field('price'));
@@ -283,6 +286,8 @@ add_action('admin_post_spinach_admin_save', function () {
                 sn244_commerce_apply($product,$tab,$term_id);
                 $product->save();
                 sn_shop_facet_save($product->get_id(),$legacy_facets);
+                $sn27_kind=$product->get_meta('_sn_catalog_kind');
+                sn27_save_specs($product->get_id(),$sn27_kind==='pdf'?($product->get_meta('_sn244_resource_type')?:'pdf'):$sn27_kind);
                 if (sn244_text('sn244_commerce')==='1') {
                     $sync=sn244_after_product_save($product,$tab);
                     $return=add_query_arg(['edit'=>$product->get_id()],$return);
