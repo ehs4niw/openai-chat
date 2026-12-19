@@ -1,6 +1,6 @@
 <?php
 defined('ABSPATH') || exit;
-$sp_detail = ($GLOBALS['sn_priority_view'] ?? '') === 'course';
+$sp_detail = in_array($GLOBALS['sn_priority_view'] ?? '', ['course','package'], true);
 if (!$sp_detail) get_header();
 the_post();
 $course = wc_get_product(get_the_ID());

@@ -18,7 +18,7 @@ add_filter('template_include', static function ($file) {
         $id=get_queried_object_id();
         $kind=sn_catalog_kind($id);
         $p=wc_get_product($id);
-        if ($p && $p->is_type('simple') && in_array($kind,['book','course'],true)) $view=$kind;
+        if ($p && $p->is_type('simple') && in_array($kind,['book','course','package'],true)) $view=$kind;
     }
     if (!$view || !is_readable(__DIR__."/$view.css")) return $file;
     $GLOBALS['sn_priority_view']=$view;
@@ -26,7 +26,11 @@ add_filter('template_include', static function ($file) {
         foreach (wp_styles()->queue as $key) {
             if ($key==='rtl-studiare-front' || preg_match('/^(spinach-|sn[-0-9]|woocommerce-(layout|general|smallscreen))/', $key)) wp_dequeue_style($key);
         }
-        foreach (in_array($view,['book','course'],true)?['base','product',$view]:['base',$view] as $style) {
+        $styles=['base'];
+        if ($view!=='learning' && $view!=='shop') $styles[]='product';
+        if ($view==='package') $styles[]='course';
+        $styles[]=$view;
+        foreach ($styles as $style) {
             wp_enqueue_style('sp-'.$style,get_theme_file_uri("priority/$style.css"),[],filemtime(__DIR__."/$style.css"));
         }
         wp_enqueue_script('sp-front',get_theme_file_uri('priority/front.js'),[],filemtime(__DIR__.'/front.js'),true);

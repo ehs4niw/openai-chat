@@ -31,7 +31,8 @@ $close='<button type="button" data-close>'.sn_course_icon('x').' بستن</butto
 $arrows=static function($prev){
     printf('<button type="button" class="round" data-shift="%d" aria-label="%s">%s</button>',$prev?-1:1,$prev?'قبلی':'بعدی',sn_course_icon($prev?'chevron-right':'chevron-left',18));
 };
-$facet=$view==='book'?['book','کتاب‌های چاپی']:['course','دوره‌های ویدیویی'];
+$facet=$view==='package'?['package','پکیج‌های کنکور']:
+    ($view==='book'?['book','کتاب‌های چاپی']:['course','دوره‌های ویدیویی']);
 ?>
 <main class="wrap detail" data-source="<?php echo esc_attr($view); ?>">
 <nav class="crumb"><a href="<?php echo esc_url(home_url('/')); ?>"><?php echo sn_course_icon('house'); ?> خانه</a>
@@ -41,7 +42,7 @@ $facet=$view==='book'?['book','کتاب‌های چاپی']:['course','دوره�
 <button data-favorite="<?php echo absint($id); ?>" aria-pressed="false" aria-label="ذخیره در این مرورگر"><?php echo sn_course_icon('bookmark'); ?></button>
 <button data-share aria-label="اشتراک‌گذاری"><?php echo sn_course_icon('share-2'); ?></button></nav>
 <?php wc_print_notices();
-if ($view==='course') {
+if ($view==='course'||$view==='package') {
     require sn_course_content_file('detail');
 } else require __DIR__.'/book.php'; ?>
 <dialog id="feedback" aria-label="دیدگاه‌ها"><?php echo $close; sn_render_product_reviews($product); ?></dialog>
